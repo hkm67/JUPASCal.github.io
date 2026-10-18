@@ -27,6 +27,11 @@ export const SLOT_BOOKKEEPING_KEY = /^(?:elective-[1-4]|cat-[bc]):subject$|^m12:
 // table). Only used to phrase the bonus as a "% of a full-marks subject" label.
 const UST_MAX_BASE_POINTS = 8.5;
 
+// HKUST's 6th-subject bonus table only lists rows for an equivalent score of 3+
+// (Cat-A Level 3, Cat-B Distinction I, Cat-C A2/N3/…). A subject below that earns
+// NO bonus, so the bonus base must ignore any unused candidate under this floor.
+const UST_BONUS_MIN_BASE = 3;
+
 function normalizeSubjectKey(name: string) {
   if (!name) return name;
   const n = name.toUpperCase();
@@ -165,7 +170,7 @@ function scoreHkustSteps(
         // hkust_weighted_best block below, which is best-base of the unused).
         let bonusBase = 0;
         if (bonusRate > 0) {
-          for (const c of avail) if (!inPool.has(c) && c.basePoints > bonusBase) bonusBase = c.basePoints;
+          for (const c of avail) if (!inPool.has(c) && c.basePoints >= UST_BONUS_MIN_BASE && c.basePoints > bonusBase) bonusBase = c.basePoints;
         }
         const total = slotSum + bonusRate * bonusBase;
         if (total > bestTotal) { bestTotal = total; bestPicks = chosen.slice(); }
@@ -444,7 +449,7 @@ export function calculateScore(
 
   const ustBonusConstraint = constraints.find((constraint) => constraint.type === "hkust_weighted_best");
   if (ustBonusConstraint && selectedSubjects.length === ustBonusConstraint.subject_count) {
-    const bonusSubject = candidates.filter((candidate) => !candidate.used).sort((a, b) => b.basePoints - a.basePoints)[0];
+    const bonusSubject = candidates.filter((candidate) => !candidate.used && candidate.basePoints >= UST_BONUS_MIN_BASE).sort((a, b) => b.basePoints - a.basePoints)[0];
     if (bonusSubject) {
       const bonusRate = Number(ustBonusConstraint.max_attainable_weighting || 5) * (Number(ustBonusConstraint.bonus_percentage || 5) / 100);
       const bonusPoints = bonusRate * bonusSubject.basePoints;
