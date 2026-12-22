@@ -21,14 +21,13 @@ This document is the single source of truth for all AI agents (Gemini, Claude, e
 - `src/lib/`: calculation, filtering/sorting, selection/non-academic requirement, analysis, i18n, profile, hash, and data-loading logic.
 - `src/styles.css` plus component CSS files: current Vanilla CSS styling. Keep CSS in the existing files/patterns unless a component already owns a CSS module-style file.
 - `scripts/*.mjs`: JS audit harnesses (`npm run audit*`, e.g. `audit`, `audit:apl`, `audit:analysis`, `audit:selection`).
-- `.github/workflows/deploy.yml`: GitHub Actions builds the app + bundles the runtime data and **auto-deploys to GitHub Pages on every push to `main`** (no manual build/copy step). See §5 Versioning & Deployment.
-- `js/`, `css/`: **legacy** vanilla prototype — no longer referenced by `index.html` or deployed; superseded by the React app.
+- `.github/workflows/deploy.yml`: GitHub Actions builds the app + bundles the runtime data and **auto-deploys to GitHub Pages on every push to `upstream main`** (no manual build/copy step). Push only with the owner's explicit approval. See §5 Versioning & Deployment.
 - `data/processed/JUPAS_2026_Unified_Data.json`: Master unified dataset.
 - `data/raw/`: Source files (Excel, PDF, JSON), `subject_mapping.json`, and `term_glossary.json`.
 - `scripts/extraction/`: University-specific scrapers and PDF parsers.
 - `scripts/utils/`: Core data processing, unification, and validation logic.
 - `docs/manuals/`: Detailed technical documentation and phase-specific learnings.
-- `Reference(2026)/`: Source PDFs and institutional raw data.
+- `Reference(2026)/`, `Reference(2025)/`: Source PDFs and institutional raw data for each year. Both are tracked in Git on purpose; the owner keeps all past references.
 - `Archives/`: Historical project files and legacy Excel versions.
 
 ---
@@ -42,12 +41,12 @@ This document is the single source of truth for all AI agents (Gemini, Claude, e
 
 ### 2. Full-Stack Developer
 - **Objective**: Transition legacy Excel logic into a modern, responsive web application.
-- **Key Files**: `index.html`, `src/`, `public/`, `vite.config.ts` (the React/TS app at the repo root; `js/`+`css/` are legacy). Auto-deploys to GitHub Pages on push to `main` via `.github/workflows/deploy.yml`.
+- **Key Files**: `index.html`, `src/`, `public/`, `vite.config.ts` (the React/TS app at the repo root).
 - **Mandate**: Prioritize Vanilla CSS and React (TypeScript) for the web app.
 
 ### 3. Archive Maintainer
 - **Objective**: Manage historical context and per-year university reference materials.
-- **Key Files**: `Archives/`, `Reference(2026)/`.
+- **Key Files**: `Archives/`, `Reference(2025)/`, `Reference(2026)/`.
 - **Mandate**: Strictly follow the Year Labeling Rule to prevent historical data drift.
 
 ---
@@ -108,18 +107,19 @@ This document is the single source of truth for all AI agents (Gemini, Claude, e
 - **Unification**: Always update `scripts/utils/unify_2026_data.py` and rerun the script to update the master JSON.
 
 ### Year Labeling Rule (Critical)
-- **Score Calculation**: Use **2025 logic** (formulas/weightings) to match the latest available admission scores.
+- **Score Calculation**: Use **2025 logic** (formulas/weightings) to match the latest available admission scores, except where `src/lib/scoreBasis.ts` says 2026 (the institution's benchmarks are already on the 2026 basis).
 - **Eligibility Checks**: Use **2026 requirements** for current applicants.
 - **Rationale**: Students compare their 2026 potential scores against 2025 admission benchmarks.
 
 ---
 
 ### Versioning — see [`VERSIONING.md`](VERSIONING.md) (authoritative)
-- **Do NOT bump the version on a routine push.** Every deploy is auto-identified by a build stamp (`__BUILD_SHA__` + `__BUILD_DATE__`, injected at build time and shown in the About footer). A normal change = just push to `main`.
-- **Bump `package.json` `"version"` (semver) ONLY when cutting a release**: pre-1.0 stay `0.1.0-beta.N`; set `1.0.0` at stable launch; then PATCH=fixes, MINOR=features (and the annual data refresh — also bump `"admissionCycle"`), MAJOR=overhauls. Tag releases (`vX.Y.Z`) + publish GitHub Release notes.
+- **Do NOT bump the version on a routine push.** Every deploy is auto-identified by a build stamp (`__BUILD_SHA__` + `__BUILD_DATE__`, injected at build time and shown in the About footer). A normal change ships with no version bump, once the owner approves the push.
+- **Bump `package.json` `"version"` (semver) ONLY when cutting a release**: PATCH=fixes, MINOR=features (and the annual data refresh — also bump `"admissionCycle"`), MAJOR=overhauls. Tag releases (`vX.Y.Z`) + publish GitHub Release notes.
 - **`"admissionCycle"`** (`package.json`, e.g. `"2026"`) is the JUPAS entry year the data targets — a separate axis, bumped only on a data refresh, surfaced as `__ADMISSION_CYCLE__`. This applies to ALL agents — read `VERSIONING.md` before any release push.
 
 ### Deployment (auto-deploy on push to `main`)
+- **Pushing `upstream main` deploys production (jupascal.com) and needs the owner's explicit approval each time.** Validate on the local dev server first and batch small changes. Local commits are fine without approval.
 - **`.github/workflows/deploy.yml`** builds the app, copies the runtime data files (`data/processed/JUPAS_2026_Unified_Data.json` + `.version`, `data/raw/subjects.canonical.json`) and `CNAME` into `dist/`, and publishes `dist/` to GitHub Pages. **A push to `main` is a production deploy** — there is no separate build/copy step and no committed bundle.
 - One-time GitHub setting (already configured): repo **Settings → Pages → Source = "GitHub Actions"**.
 - The app fetches its data at runtime via paths **relative** to `index.html` (`data/processed/…`), so any new runtime-fetched file MUST be added to the workflow's copy step or it will 404 in production.
