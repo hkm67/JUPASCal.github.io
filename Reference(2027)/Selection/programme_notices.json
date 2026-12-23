@@ -477,6 +477,24 @@
     },
     {
       "codes": [
+        "JS5300",
+        "JS5311",
+        "JS5312",
+        "JS5314",
+        "JS5315",
+        "JS5316",
+        "JS5317",
+        "JS5318"
+      ],
+      "status": "verified",
+      "sources": [
+        "https://bmundergrad.hkust.edu.hk/admissions/faqs/jupas"
+      ],
+      "check": "will be invited to engagement activities organized by HKUST Business School in May",
+      "note": "HKUST may invite selected Band A applicants to business activities in May or June 2027. Interviews are optional. A final Band A choice can earn bonus points for participation, outstanding OEA or a strong personal statement. This estimate excludes the bonus."
+    },
+    {
+      "codes": [
         "JS5313"
       ],
       "status": "verified",
@@ -508,6 +526,24 @@
           "when": "May–July 2027 for selected Band A applicants"
         }
       ]
+    },
+    {
+      "codes": [
+        "JS5313",
+        "JS5331",
+        "JS5332",
+        "JS5814",
+        "JS5822"
+      ],
+      "sources": [
+        "https://bmundergrad.hkust.edu.hk/admissions/faqs/jupas"
+      ],
+      "note": "Interview performance counts towards the final admission score. This estimate covers academic results only.",
+      "amend": {
+        "interview": {
+          "scored": true
+        }
+      }
     },
     {
       "codes": [

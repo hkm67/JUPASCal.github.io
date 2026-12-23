@@ -190,6 +190,24 @@ class SelectionTests(unittest.TestCase):
         self.assertIsNone(self.interview("JS5331")["timing"])
         self.assertIn("26 May", " ".join(self.rows["JS5712"]["selection_notes"]))
 
+    def test_hkust_business_activities_are_distinct_from_interview_dates(self):
+        faq = "https://bmundergrad.hkust.edu.hk/admissions/faqs/jupas"
+        for code in ("JS5300", "JS5311", "JS5312", "JS5314", "JS5315", "JS5316", "JS5317", "JS5318"):
+            with self.subTest(code=code):
+                row = self.rows[code]
+                self.assertEqual(row["selection_status"], "verified")
+                self.assertIn(faq, row["selection_sources"])
+                self.assertNotIn("interview", self.items(code))
+                self.assertIn("final Band A", " ".join(row["selection_notes"]))
+                self.assertRegex(self.details[code]["short_description"],
+                                 r"engagement activities organized by HKUST Business School in May[-–]June? 2027")
+        for code in ("JS5313", "JS5331", "JS5332", "JS5814", "JS5822"):
+            with self.subTest(code=code):
+                self.assertIn(faq, self.rows[code]["selection_sources"])
+                self.assertTrue(self.interview(code)["scored"])
+                self.assertEqual(self.interview(code)["salience"], "required")
+        self.assertNotIn(faq, self.rows["JS5811"]["selection_sources"])
+
     def test_hkmu_and_individual_sssdp_providers(self):
         self.assertEqual(self.interview("JS9530")["timing"], POST)
         self.assertFalse(self.items("JS9210"))

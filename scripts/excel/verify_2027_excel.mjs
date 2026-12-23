@@ -73,7 +73,7 @@ async function profiles() {
   add("two-languages", all("4", "4", "2", { Biology: "4", [ja]: "N1", [fr]: "C2" }), { detail: "JS2110" });
   add("language-only", all("3", "3", "2", { [ko]: "Grade 4", [de]: "B1", [es]: "C1", [ur]: "A++" }));
   add("language-ties", all("3", "4", "5", { [M1]: "4", [ja]: "N1", [es]: "C2", [fr]: "C2", [de]: "C2" }),
-    { detail: "JS5312", retaken: [ja, es] });
+    { detail: "JS5313", retaken: [ja, es] });
   add("language-and-apl", all("3", "3", "2", { [ja]: "N3", [fr]: "A2", [b1]: b4, [b2]: b3 }));
   add("full", all("5**", "4", "5*", { [M2]: "5*", ...sci, History: "5", [b1]: b4, [b2]: b3, [LS]: "5**",
     [ja]: "N1", [fr]: "C2", [ur]: "A++", [ko]: "Grade 6" }),
@@ -514,6 +514,16 @@ async function verify(profile, path) {
     check("A" + (i + 1) + " eligibility", landing["O" + row], choice?.status ?? "");
     (choice?.gaps ?? ["", "", ""]).forEach((gap, j) =>
       check("A" + (i + 1) + " gap " + j, landing["JKL"[j] + (row + 1)], gap));
+  }
+  if (profile.detail === "JS5312") {
+    check("Business engagement activities do not set interview dates", detail.J14, "—");
+    assert.match(detail.C48, /final Band A/);
+    assert.match(detail.C48, /excludes the bonus/);
+  }
+  if (profile.detail === "JS5313") {
+    check("Global Business interview", detail.J14, "放榜後 After");
+    assert.match(detail.C47, /Required and assessed/);
+    assert.match(detail.C48, /academic results only/);
   }
   const chosen = expected.get(profile.detail ?? choices[0]);
   check("All in One score", detail.G8, ready && chosen ? chosen.score : "");

@@ -279,7 +279,7 @@ targeted example. The 2027 filters identify 15 new codes, 18 programmes
 without a benchmark, 60 recalculated benchmarks and 63 separate entry
 estimates. A programme can appear in more than one filter. For selection
 activities, the report separates six cases of conflicting guidance from
-114 programmes awaiting an announcement. Each programme has links to the
+106 programmes awaiting an announcement. Each programme has links to the
 available references for review.
 
 Run `npm run test:reports` after generating both standard reports to test

@@ -24,7 +24,9 @@ const KIND = { interview: "面試 Interview", "written-test": "筆試 Written te
   "practical-test": "實務試 Practical test", oea: "其他經歷 OEA" };
 
 function selectionText(item) {
-  const importance = item.scored ? "院校計分 Assessed" : { required: "必須 Required", weighty: "重要 Important" }[item.salience];
+  const importance = item.salience === "required"
+    ? (item.scored ? "必須並計分 Required and assessed" : "必須 Required")
+    : item.scored ? "院校計分 Assessed" : item.salience === "weighty" ? "重要 Important" : null;
   return [KIND[item.type], importance, item.when, item.format].filter(Boolean).join("   ");
 }
 

@@ -93,7 +93,7 @@ def exercise(browser, file, width, screenshots):
     page.locator("#view").select_option("absent")
     expect(page.locator("#results button")).to_have_count(18 if year == "2027" else 11)
     if year == "2027":
-        for flag, count in (("newCode", 15), ("recalculated", 60), ("different", 63), ("review", 6), ("pending", 114)):
+        for flag, count in (("newCode", 15), ("recalculated", 60), ("different", 63), ("review", 6), ("pending", 106)):
             page.locator("#view").select_option(flag)
             expect(page.locator("#results button")).to_have_count(count)
     # Exercise the details of every programme, including the longest source notes.

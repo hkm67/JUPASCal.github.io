@@ -61,6 +61,10 @@ const NOTES_ZH = new Map<string, string>([
     "Band A 申請人會獲邀面試。學系規定申請人須參加面試方可獲取錄。"],
 
   // HKUST
+  ["HKUST may invite selected Band A applicants to business activities in May or June 2027. Interviews are optional. A final Band A choice can earn bonus points for participation, outstanding OEA or a strong personal statement. This estimate excludes the bonus.",
+    "科大商學院或會邀請獲選的 Band A 申請人參加2027年5月或6月的交流活動。面試並非必須。最終列入 Band A 的課程可因參與活動、其他經歷及成就（OEA）或個人自述表現出色而獲加分。本估算不包括這些額外分數。"],
+  ["Interview performance counts towards the final admission score. This estimate covers academic results only.",
+    "面試表現會計入最終入學分數。本估算只包括學業成績。"],
   ["Selected Band A applicants may also be invited to engagement activities in early July.",
     "獲選的 Band A 申請人亦可能獲邀參加7月初的交流活動。"],
   ["Submit the Design and Technology Project experience document and attend the interview and team-based design challenge.",

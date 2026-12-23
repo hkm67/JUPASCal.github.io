@@ -23,7 +23,7 @@ with the university, especially for these cases.
 
 ## Review on 23 December 2026
 
-Of 432 programmes, 312 have a verified policy or schedule and 114 have
+Of 432 programmes, 320 have a verified policy or schedule and 106 have
 no published programme-specific decision. The other six have unresolved
 details. An applicant's invitation remains the source for the final time,
 format and required preparation.
@@ -41,6 +41,28 @@ tentatively places results on 14 July 2027. Prefer explicit before/after
 columns. Keep an unspecified July or continuous June–July range unclassified.
 Use `both` only for separate rounds on each side of release. Review date rules
 in `scripts/extraction/selection_2027.py` if the calendar changes.
+
+## HKUST Business School
+
+The [school's JUPAS FAQ](https://bmundergrad.hkust.edu.hk/admissions/faqs/jupas)
+distinguishes the five business programmes with compulsory, assessed interviews
+(JS5313, JS5331, JS5332, JS5814 and JS5822) from eight other business choices.
+The calculator shows the academic score. Interview performance and discretionary
+bonuses depend on the school's assessment.
+
+JUPAS lists May and June 2027 activities for selected Band A applicants to
+[JS5300](https://www.jupas.edu.hk/en/programme/hkust/JS5300/),
+[JS5311](https://www.jupas.edu.hk/en/programme/hkust/JS5311/),
+[JS5312](https://www.jupas.edu.hk/en/programme/hkust/JS5312/),
+[JS5314](https://www.jupas.edu.hk/en/programme/hkust/JS5314/),
+[JS5315](https://www.jupas.edu.hk/en/programme/hkust/JS5315/),
+[JS5316](https://www.jupas.edu.hk/en/programme/hkust/JS5316/),
+[JS5317](https://www.jupas.edu.hk/en/programme/hkust/JS5317/) and
+[JS5318](https://www.jupas.edu.hk/en/programme/hkust/JS5318/).
+Record the activity window in the programme notes. Only an explicit
+interview date qualifies for the interview filter. For these eight choices
+the school can award bonuses for participation, achievements or a personal
+statement if the programme remains in the applicant's final Band A.
 
 ## Refresh and verify
 
