@@ -654,7 +654,7 @@ export function ShareView({ mode: _mode = "advisor", profileName, results, profi
         <div className="share-panel-body">
         <div className="recap-card" ref={recapRef} aria-label={t("share.recapAria")}>
           <div className="recap-card-top">
-            <span>JUPASCal · 2026</span>
+            <span>JUPASCal · {__ADMISSION_CYCLE__}</span>
             <b>{profileName}</b>
           </div>
 
@@ -670,7 +670,7 @@ export function ShareView({ mode: _mode = "advisor", profileName, results, profi
                     <span className="recap-bar-slot">{slot}</span>
                     <strong>{result.programme.jupas_code}</strong>
                     <span className="recap-bar-inst">{institutionLabel(result.programme.institution)}</span>
-                    <b className={`band ${result.band}`}>{eligible ? t(bandLabelKey(result.band)) : t("compare.notEligible")}</b>
+                    <b className={`band ${result.band}`}>{eligible ? t(bandLabelKey(result.band, result)) : t("compare.notEligible")}</b>
                     <em className="recap-bar-name">
                       <span className="recap-bar-name-en">{shortenProgrammeName(pickName(result.programme, lang))}</span>
                       {(lang === "zh" ? result.programme.name_en : result.programme.name_zh) ? (

@@ -16,6 +16,25 @@ const { outputFiles } = await build({
 const { scoreCityU2027 } = await import("data:text/javascript;base64," +
   Buffer.from(outputFiles[0].contents).toString("base64"));
 
+const native = process.argv.includes("--native");
+let fullApp;
+if (native) {
+  const json = read("data/processed/JUPAS_2027_Unified_Data.json").filter(p => p.institution === "CityUHK");
+  assert.equal(json.length, data.length);
+  const appBundle = await build({
+    entryPoints: [fileURLToPath(new URL("src/lib/results.ts", root))],
+    bundle: true, write: false, platform: "node", format: "esm", define: { __ADMISSION_CYCLE__: '"2027"' },
+  });
+  const { buildProgrammeResult } = await import("data:text/javascript;base64," +
+    Buffer.from(appBundle.outputFiles[0].contents).toString("base64"));
+  const byCode = new Map(json.map(p => [p.jupas_code, p]));
+  fullApp = (code, grades) => {
+    const result = buildProgrammeResult(byCode.get(code), grades);
+    return { totalScore: result.calculation.incomplete ? null : result.calculation.totalScore,
+      eligible: result.eligibility.eligible };
+  };
+}
+
 const rows = new Map(data.map(r => [r.jupas_code, r]));
 assert.equal(rows.size, 60);
 assert.equal(data.length, 60);
@@ -163,9 +182,16 @@ for (let i = 0; i < n; i++) {
     const expected = maximum(row, allowed) || null;
     const a = scoreCityU2027(row, scale, grades);
     const b = scoreCityU2027(row, scale, reverse);
+    if (native) {
+      const actual = fullApp(row.jupas_code, grades);
+      if (actual.totalScore !== expected || actual.eligible !== a.eligible) {
+        throw new Error(JSON.stringify({ index: i, code: row.jupas_code, grades, expected, actual, eligible: a.eligible }));
+      }
+    }
     if (expected === null) incomplete++;
     if (a.totalScore !== expected || b.totalScore !== expected || a.eligible !== b.eligible || a.eligible === null)
       throw new Error(JSON.stringify({ index: i, code: row.jupas_code, grades, expected, a, b }));
   }
 }
 console.log(`PASS — CityUHK 2027 preview, ${checks} focused cases and ${n * rows.size} comparisons across ${rows.size} programmes, ${incomplete} incomplete selections`);
+if (native) console.log(`Full app matched the independent maximum on all ${n * rows.size} CityUHK cases.`);

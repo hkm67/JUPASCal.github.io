@@ -512,9 +512,9 @@ function toggleInstitution(selected: string[], institution: string) {
 function labelBand(t: Translate, band: BenchmarkBand) {
   return {
     "above-uq": t("bandLong.aboveUq"),
-    "above-median": t("bandLong.aboveMed"),
+    "above-median": t("band.central"),
     "above-lq": t("bandLong.aboveLq"),
-    "below-lq": t("bandLong.belowLq"),
+    "below-lq": t("band.low"),
     "no-score": t("bandLong.noScore"),
   }[band];
 }

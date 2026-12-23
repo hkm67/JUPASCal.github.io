@@ -89,9 +89,9 @@ export function AlternativeSuggestions({ results, allResults, onAdd, onSwap, onO
       <ul className="suggest-list" ref={listRef}>
             {visible.map((s) => {
               const p = s.result.programme;
-              const median = effectiveBenchmarks(p).median;
+              const { median, source } = effectiveBenchmarks(p);
               const score = s.result.calculation.totalScore;
-              const tagLabel = s.band === "uq" ? t("suggest.aboveUq") : t("suggest.aboveMed");
+              const tagLabel = s.band === "uq" ? t("suggest.aboveUq") : source === "mean" ? t("band.aboveMean") : t("suggest.aboveMed");
               return (
                 <li
                   key={p.jupas_code}
@@ -126,7 +126,7 @@ export function AlternativeSuggestions({ results, allResults, onAdd, onSwap, onO
                           </span>
                           <span className="suggest-stat-div" aria-hidden="true" />
                           <span className="suggest-stat-cell">
-                            <span className="suggest-stat-label">{t("suggest.median")}</span>
+                            <span className="suggest-stat-label">{t(source === "mean" ? "common.mean" : "suggest.median")}</span>
                             <span className="suggest-stat-med">{String(median)}</span>
                           </span>
                         </span>

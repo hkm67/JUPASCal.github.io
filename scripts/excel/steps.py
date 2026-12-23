@@ -12,13 +12,16 @@ column layout in layout.ENGINE_SLOTS. See BUILD_PLAN.md "Engine architecture".
 """
 from __future__ import annotations
 import json
-from layout import ENGINE_SLOTS, INST_SCALE_ROW, REGISTRY_JSON
+from layout import CSD_SUBJECT, ENGINE_SLOTS, INST_SCALE_ROW, REGISTRY_JSON
 
 # Category-A subjects = the inputtable elective vocabulary. A weighted subject
 # outside this set (Cat-C language, Cat-B/SSSDP vocational) can't be entered in
 # an elective slot, so it's correctly excluded from the conditional — and NOT a
 # coverage warning. Only a Cat-A subject missing an EN→ZH is a real gap.
-CATEGORY_A = set(json.load(open(REGISTRY_JSON, encoding="utf-8")).get("category_a") or [])
+with open(REGISTRY_JSON, encoding="utf-8") as registry:
+    _subjects = json.load(registry)
+CATEGORY_A = set(_subjects["category_a"])
+CATEGORY_C = set(_subjects["category_c"])
 
 # The no-bonus linear scale row (無加分制) — used by SSSDP and as the override for
 # the `medicine_conversion_scale` exception (5**=7 linear).
@@ -52,8 +55,8 @@ EN_TO_ZH = {
     "Business, Accounting and Financial Studies": "企業、會計與財務概論",
 }
 
-# Non-CSD slots, in engine column order. CSD is computed but never scored, so it
-# gets no weighted/boost/mask cell (EXCEL_LOGIC §4.6).
+# Standard scoring slots in engine column order. Programmes awarding CSD
+# points also include the pass/fail result when ranking subjects.
 SCORING_SLOTS = ["chi", "eng", "math", "m1m2", "x1", "x2", "x3", "x4", "lang"]
 ELECTIVE_SLOTS = ["x1", "x2", "x3", "x4"]
 
@@ -62,6 +65,7 @@ METHOD_N = {"best5": 5, "best4": 4, "best6": 6}
 # core subject canonical name -> slot (for required-subject flags)
 CORE_SUBJECT_SLOT = {
     "Chinese Language": "chi", "English Language": "eng",
+    CSD_SUBJECT: "csd",
     "Mathematics (Compulsory Part)": "math", "Mathematics Compulsory Part": "math",
     "Mathematics Extended Part (Module 1)": "m1m2",
     "Mathematics Extended Part (Module 2)": "m1m2",
@@ -108,28 +112,28 @@ def _elective_weight_formula(slot_col, elective_weights, warn):
 
 def emit_weights(ws, r, prog, warn):
     """weight step (default): cores from core_weights; electives subject-
-    conditional; lang default 1."""
+    conditional; languages use their programme's published multiplier."""
     cw = prog.core_weights
     ws[f"K{r}"] = cw.get("chi", 1)
     ws[f"L{r}"] = cw.get("eng", 1)
     ws[f"M{r}"] = cw.get("math", 1)
     # M1/2 weight is module-specific for a few programmes (M1 weight ≠ M2 weight);
     # 主頁!$D$12 (M1/M2 selector) picks which. A no-op where M1 == M2 (most programmes).
-    sw = prog.raw.get("subject_weights_2025") or {}
+    sw = prog.subject_weights
     m1w = sw.get("Mathematics Extended Part (Module 1)", 1)
     m2w = sw.get("Mathematics Extended Part (Module 2)", 1)
     ws[f"O{r}"] = m1w if m1w == m2w else f'=IF(主頁!$D$12="M2",{m2w:g},{m1w:g})'
     for slot in ELECTIVE_SLOTS:
         col = ENGINE_SLOTS[slot][0]
         ws[f"{col}{r}"] = _elective_weight_formula(col, prog.elective_weights, warn)
-    ws[f"T{r}"] = 1  # language slot weight (Cat-C); default 1
-
-
-def _pool_to_slots(subjects):
-    """(pool has M1/M2?, [ZH names of Cat-A pool subjects]) — used by compulsory pool."""
-    has_m = any("Module" in s for s in subjects)
-    zh = [EN_TO_ZH[s] for s in subjects if s in EN_TO_ZH]
-    return has_m, zh
+    # Dense programmes (PolyU) use the lowest Category A tier for languages
+    # without an explicit weight. Other institutions default to one.
+    academic = [sw[s] for s in CATEGORY_A if s in sw]
+    fallback = min(academic) if len(academic) >= 0.6 * len(CATEGORY_A) else 1
+    language_weights = {sw.get(s, fallback) for s in CATEGORY_C}
+    if len(language_weights) != 1:
+        raise ValueError(f"{prog.code}: languages require different weights")
+    ws[f"T{r}"] = language_weights.pop()
 
 
 # best-of helper regions (8 slots each: chi,eng,math,m1m2,x1,x2,x3,x4). Two regions
@@ -198,7 +202,7 @@ def emit_best_of(ws, r, prog, sr, warn):
     (Chi/Eng/Math), M1/2 and electives. Helper cells hold each candidate slot's
     unweighted converted grade (0 if not in the pool); a slot wins if its helper
     is in the pool's top-`count`. M1/2-only pools are trivial (one module taken)."""
-    rules = prog.raw.get("best_of_weights_2025") or []
+    rules = prog.best_of_weights
     if rules and rules[0].get("slot") == "elective-1":
         _emit_named_electives(ws, r, sr, rules)
         return
@@ -222,7 +226,11 @@ def emit_best_of(ws, r, prog, sr, warn):
             ws[f"{H[4 + k]}{r}"] = f"=IF({cond},{col}${sr},0)"
 
         def win(hc):
-            return f"AND({hc}{r}>0.5,{hc}{r}>=LARGE({rng},{cnt}))"
+            # A tie at the boundary must not award extra multipliers. Count
+            # earlier identical scores to choose the first eligible slot.
+            cell = f"{hc}{r}"
+            return (f"AND({cell}>0.5,RANK({cell},{rng},0)+"
+                    f"COUNTIF(${H[0]}{r}:{cell},{cell})-1<={cnt})")
 
         # weight = MAX(default, best_of-if-winner) — best_of only lifts, never lowers
         # a subject already weighted higher by subject_weights (mirrors calculator.ts).
@@ -255,18 +263,87 @@ def _maths_as_one_keep(prog):
     return True, None
 
 
+# Row 13 is shared with CUHK Medicine and uses that school's language table.
+# Match the decoded grade in AG11 to the actual 2026 policy (categoryC.ts).
+# The template decodes Korean levels as 6..3 and groups Urdu A, A+ and A++.
+_LANGUAGE_LEVELS = ("C2", "C1", "B2", "B1", "A2", "N1", "N2", "N3", "6", "5", "4", "3",
+                    "A", "B++", "B+", "B", "C", "D", "E")
+_HKMU_LANGUAGE_POINTS = (7, 6, 5, 4, 3, 7, 5, 4, 7, 6, 5, 4, 7, 6, 5, 5, 4, 3, 2)
+_SHUE_YAN_LANGUAGE_POINTS = (2, 2, 2, 0, 0, 2, 2, 0, 2, 2, 2, 0, 2, 2, 2, 2, 2, 0, 0)
+# The legacy approximate LOOKUP confuses C2 with B1, omits Urdu and uses
+# a separate CUHK Medicine table. Both score and entry use the exact level.
+_LANGUAGE_POINTS = {
+    "CityU": (7, 5.5, 4, 3, 3, 7, 5.5, 4, 7, 5.5, 4, 3, 7, 5.5, 5.5, 4, 4, 3, 3),
+    "LingU": (7, 7, 6, 5, 4, 7, 5, 4, 7, 6, 5, 4, 7, 6, 5, 4, 3, 2, 1),
+    "HKUST": (8.5, 7, 5.5, 4, 3, 8.5, 5.5, 3, 8.5, 5.5, 4, 3, 7, 5.5, 4, 3, 3, 2, 1),
+    "HKMU": _HKMU_LANGUAGE_POINTS,
+    "EdUHK": _HKMU_LANGUAGE_POINTS,
+    "PolyU": (8.5, 7, 5.5, 4, 3, 8.5, 5.5, 3, 8.5, 7, 4, 3, 7, 5.5, 5.5, 4, 3, 2, 2),
+    "HKBU": (7, 7, 5.5, 5.5, 4, 7, 5.5, 4, 7, 5.5, 5.5, 4, 7, 5.5, 4, 4, 2.5, 2.5, 1),
+    "HKU": (8.5, 8.5, 7, 5.5, 4, 8.5, 7, 4, 8.5, 7, 5.5, 4, 8.5, 7, 5.5, 4, 3, 2, 1),
+}
+
+
+def language_points(prog, sheet=""):
+    """Converted points for one valid Category C result."""
+    if prog.inst_xlsx == "CUHK":
+        # CUHK's 2026 handbook pp. 1 and 10 gives C2 / N1 / Grade 6 /
+        # Urdu A the 5* rate and the next band the 5 rate. They are 6
+        # and 5 for JS4501/02, compared with 7 and 5.5 elsewhere.
+        scale = prog.raw["score_conversion_table"]["category_a"]
+        top, second = scale["5*"], scale["5"]
+        points = (top, second, 4, 3, 3, top, second, 4, top, second, 4, 3,
+                  top, second, second, second, 4, 3, 3)
+    elif prog.inst_xlsx in _LANGUAGE_POINTS:
+        points = _LANGUAGE_POINTS[prog.inst_xlsx]
+    elif prog.code.startswith(("JSSU", "JSSA", "JSSV", "JSST")):
+        points = _HKMU_LANGUAGE_POINTS
+    elif prog.code.startswith("JSSY"):
+        points = _SHUE_YAN_LANGUAGE_POINTS
+    elif prog.inst_xlsx == "SSSDP":
+        table = prog.raw["score_conversion_table"].get("category_c", {})
+        points = [table.get(level, 0) for level in _LANGUAGE_LEVELS]
+    else:
+        raise ValueError(f"{prog.code}: no language conversion for {prog.inst_xlsx}")
+    grades = ",".join(f'"{level}"' for level in _LANGUAGE_LEVELS)
+    scores = ",".join(f"{point:g}" for point in points)
+    return f"IFERROR(CHOOSE(MATCH({sheet}$AG$11,{{{grades}}},0),{scores}),0)"
+
+
 # --- weighted-score cells (given weights + scale row) ------------------------
 def emit_weighted(ws, r, sr, prog):
     """V:AE = scaleRow × weight, with M1/2 gated by G ('v') and lang by H ('E').
 
     maths_m1m2_as_one: only ONE of Math / M1·2 may count — zero the other's
     weighted score so the Best-N picks a replacement (mirrors calculator.ts)."""
+    # Preserve the template's 1/0 CSD flag for entry checks. THEi requires
+    # its converted score. Shue Yan and Tung Wah may select it in Best 5.
+    scale = prog.raw["score_conversion_table"]["category_a"]
+    csd_points = scale.get("A", 0)
+    slots = tuple(ENGINE_SLOTS) if csd_points else SCORING_SLOTS
+
+    def base(col):
+        value = f"{col}${sr}"
+        # Level 1 receives no points under some 2025 comparison tables.
+        # Keep the original grade available to the separate entrance checks.
+        return f"IF({value}>1.5,{value},0)" if scale.get("1") == 0 else value
+
     as_one, keep = _maths_as_one_keep(prog)
-    mathraw = f"M${sr}*M{r}"
-    m12g = f'IF(G{r}="v",O${sr}*O{r},0)'   # gated M1/2 weighted (0 if M1/2 off/absent)
-    for slot in SCORING_SLOTS:
+    mathraw = f"{base('M')}*M{r}"
+    m12g = f'IF(G{r}="v",{base("O")}*O{r},0)'
+    language = f'IF(H{r}="E",{language_points(prog)}*T{r},0)'
+    if any(c["type"] == "best_of_math_extended_or_category_c"
+           for c in prog.raw["calculation_constraints"]):
+        # HKU footnote a. Zero the lower contribution before selecting the
+        # main subjects and the bonus. Resolve a tie in favour of the module.
+        m12g, language = (f"IF({m12g}>={language},{m12g},0)",
+                          f"IF({m12g}<{language},{language},0)")
+    for slot in slots:
         wcol, vcol, *_ = ENGINE_SLOTS[slot]
-        if slot == "math":
+        if slot == "csd":
+            ws[f"{wcol}{r}"] = prog.core_weights.get("csd", 1)
+            ws[f"{vcol}{r}"] = f"={wcol}${sr}*{csd_points:g}*{wcol}{r}"
+        elif slot == "math":
             if not as_one or keep == "math":
                 ws[f"{vcol}{r}"] = f"={mathraw}"
             elif keep == "m12":                    # drop Math only if M1/2 counts
@@ -281,9 +358,10 @@ def emit_weighted(ws, r, sr, prog):
             else:
                 ws[f"{vcol}{r}"] = f"=IF({mathraw}>={m12g},0,{m12g})"
         elif slot == "lang":
-            ws[f"{vcol}{r}"] = f'=IF(H{r}="E",{wcol}${sr}*{wcol}{r},0)'
+            ws[f"{vcol}{r}"] = f"={language}"
         else:
-            ws[f"{vcol}{r}"] = f"={wcol}${sr}*{wcol}{r}"
+            ws[f"{vcol}{r}"] = f"={base(wcol)}*{wcol}{r}"
+    return slots
 
 
 # max_weighted rank-key helpers (reuse CB:CJ — max_weighted progs aren't HKUST)
@@ -292,19 +370,27 @@ MAX_WEIGHT_HELPER = ["CB", "CC", "CD", "CE", "CF", "CG", "CH", "CI", "CJ"]
 
 def emit_max_weighted(ws, r, prog, sr, limit):
     """max_weighted_subjects: only the `limit` highest-weighted PRESENT subjects
-    keep their weight; the rest count at ×1. Rank by multiplier, then base
-    (larger contribution at equal multiplier), then slot. Runs AFTER emit_weighted
+    keep their weight. The rest count at ×1. JS4601 ranks the weighted
+    contributions first, breaking ties by multiplier. Runs after emit_weighted
     (and best_of) so it sees the final weights in K:T."""
     rng = f"$CB{r}:$CJ{r}"
+    # JS4601 can score a language without accepting it for entry. The
+    # cap must preserve the exact language conversion from emit_weighted.
+    bases = {slot: language_points(prog) if slot == "lang" else f"{ENGINE_SLOTS[slot][0]}${sr}"
+             for slot in SCORING_SLOTS}
+    by_points = any(c.get("type") == "max_weighted_subjects" and c.get("order") == "weighted_score"
+                    for c in prog.raw["calculation_constraints"])
     for i, slot in enumerate(SCORING_SLOTS):
         wc = ENGINE_SLOTS[slot][0]
+        ranking = (f"ROUND({wc}{r}*{bases[slot]},6)*1000+{wc}{r}"
+                   if by_points else f"{wc}{r}*1000+{bases[slot]}")
         ws[f"{MAX_WEIGHT_HELPER[i]}{r}"] = (
-            f"=IF(AND({wc}{r}>1,{wc}${sr}>0.5),{wc}{r}*1000+{wc}${sr}-{i}*0.000001,-1)")
+            f"=IF(AND({wc}{r}>1,{bases[slot]}>0.5),{ranking}-{i}*0.000001,-1)")
     for i, slot in enumerate(SCORING_SLOTS):
         wc, vc, *_ = ENGINE_SLOTS[slot]
         hk = f"{MAX_WEIGHT_HELPER[i]}{r}"
         capped = f"IF(AND({hk}>-1,{hk}>=LARGE({rng},{limit})),{wc}{r},1)"
-        val = f"{wc}${sr}*({capped})"
+        val = f"{bases[slot]}*({capped})"
         if slot == "m1m2":
             ws[f"{vc}{r}"] = f'=IF(G{r}="v",{val},0)'
         elif slot == "lang":
@@ -314,7 +400,7 @@ def emit_max_weighted(ws, r, prog, sr, limit):
 
 
 # --- select step (required flags + boost + Best-N mask) ----------------------
-# compulsory-pool helper columns (best-of-pool forcing): m1m2, x1, x2, x3, x4
+# CK counts empty reserved positions. CL:CP rank m1m2 and the four electives.
 COMP_POOL_HELPER = ["CL", "CM", "CN", "CO", "CP"]
 
 
@@ -325,7 +411,8 @@ def emit_required(ws, r, prog, sr):
       flag on whichever elective slot holds that subject.
     - compulsory_subject_pool (best `count` from a pool must be included) → a
       helper (CL:CP) forces the best-`count` pool members' slots.
-    A forced subject is only actually selected if PRESENT (emit_mask checks >0.5)."""
+    Return a cell reference for any reserved positions left empty by the pool.
+    Other pools leave unused positions available for ordinary Best-N picks."""
     cons = prog.raw.get("calculation_constraints") or []
     core_req = set()
     elective_zh = set()                       # specific compulsory electives
@@ -337,18 +424,29 @@ def emit_required(ws, r, prog, sr):
                     core_req.add(slot)
                 elif EN_TO_ZH.get(subj):
                     elective_zh.add(EN_TO_ZH[subj])
-    # per-elective-slot OR-conditions that force the slot
+    # Per-slot conditions. A module in a mixed pool must compete for a place.
     force = {c: [f'{c}1="{z}"' for z in sorted(elective_zh)] for c in ("P", "Q", "R", "S")}
+    force["M"] = []
+    force["O"] = []
+    vacancies = []
     # compulsory_subject_pool → best `count` of the pool (one helper region)
     pool_used = False
     for c in cons:
         if not (isinstance(c, dict) and c.get("type") == "compulsory_subject_pool"):
             continue
-        has_m, zh = _pool_to_slots(c.get("subjects") or [])
-        if pool_used or (not zh and not has_m):
+        cores, has_m, zh = _pool_members(c["subjects"])
+        if cores == ["math"] and has_m and not zh and c["count"] == 1:
+            # JS6858 requires the better Maths result in addition to a
+            # science. Compare the weighted scores, leaving CL:CP for science.
+            force["M"].append(f"AND(X{r}>0.5,X{r}>=Z{r})")
+            force["O"].append(f"Z{r}>X{r}")
+            if c.get("reserve"):
+                vacancies.append(f"IF(MAX(X{r},Z{r})>0.5,0,1)")
             continue
+        if pool_used or cores or (not zh and not has_m):
+            raise ValueError(f"{prog.code}: unsupported compulsory pool {c}")
         pool_used = True
-        rules = prog.raw.get("best_of_weights_2025") or []
+        rules = prog.best_of_weights
         if rules and rules[0].get("slot") == "elective-1" and rules[0]["subjects"] == c["subjects"]:
             # Require exactly the science already claimed, even when grades tie.
             for k, col in enumerate(("P", "Q", "R", "S")):
@@ -356,31 +454,39 @@ def emit_required(ws, r, prog, sr):
             continue
         cnt = c.get("count", 1)
         rng = f"$CL{r}:$CP{r}"
-        ws[f"CL{r}"] = f"=O${sr}" if has_m else 0
-        for k, col in enumerate(("P", "Q", "R", "S")):
-            cond = "OR(" + ",".join(f'{col}1="{z}"' for z in zh) + ")" if zh else "FALSE"
-            ws[f"{COMP_POOL_HELPER[k + 1]}{r}"] = f"=IF({cond},{col}${sr},0)"
-        if has_m:
-            core_req.add("m1m2")   # if M1/2 is in the pool it's the only maths ext — force it
-        for k, col in enumerate(("P", "Q", "R", "S")):
-            force[col].append(f"AND({COMP_POOL_HELPER[k + 1]}{r}>0,"
-                              f"{COMP_POOL_HELPER[k + 1]}{r}>=LARGE({rng},{cnt}))")
+        for i, slot in enumerate(("m1m2", *ELECTIVE_SLOTS)):
+            col, value, *_ = ENGINE_SLOTS[slot]
+            key = f"{COMP_POOL_HELPER[i]}{r}"
+            if slot == "m1m2":
+                member = "TRUE" if has_m else "FALSE"
+            else:
+                member = "OR(" + ",".join(f'{col}1="{z}"' for z in zh) + ")" if zh else "FALSE"
+            # The weighted score already enforces the M1/M2 gate. Ignore
+            # blank-slot offsets and use input order only to break equal scores.
+            ws[key] = (f"=IF(AND({member},{value}{r}>0.5),"
+                       f"ROUND({value}{r},6)-{i}*0.000001,0)")
+            force[col].append(f"AND({key}>0,{key}>=LARGE({rng},{cnt}))")
+        if c.get("reserve"):
+            vacancies.append(f'MAX(0,{cnt}-COUNTIF({rng},">0"))')
+    if vacancies:
+        ws[f"CK{r}"] = "=" + "+".join(vacancies)
     # emit flags
-    for slot in SCORING_SLOTS:
+    for slot in ENGINE_SLOTS:
+        col, _, _, _, flag = ENGINE_SLOTS[slot]
         if slot in core_req:
-            ws[f"{ENGINE_SLOTS[slot][4]}{r}"] = True
-    for slot, col in (("x1", "P"), ("x2", "Q"), ("x3", "R"), ("x4", "S")):
-        if force[col]:
-            ws[f"{ENGINE_SLOTS[slot][4]}{r}"] = "=IF(OR(" + ",".join(force[col]) + "),TRUE,FALSE)"
+            ws[f"{flag}{r}"] = True
+        elif force.get(col):
+            ws[f"{flag}{r}"] = "=OR(" + ",".join(force[col]) + ")"
+    return f"$CK{r}" if vacancies else None
 
 
-def emit_boost(ws, r, m1m2_excluded=False, polyu_scale_row=None):
+def emit_boost(ws, r, m1m2_excluded=False, polyu_scale_row=None, slots=SCORING_SLOTS):
     """AF:AO = +99 when the slot is required AND present (score > 0.5), forcing it
     into the Best-N ranking without polluting the sum. An ABSENT required subject
     is NOT force-selected. If m1m2_excluded (half-replacement), M1/2's boost is set
     very low so it never enters the Best-N ranking (its weighted Z is still kept
     for the half-replacement step)."""
-    for i, slot in enumerate(SCORING_SLOTS):
+    for i, slot in enumerate(slots):
         wcol, vcol, bcol, _, flagcol = ENGINE_SLOTS[slot]
         if m1m2_excluded and slot == "m1m2":
             ws[f"{bcol}{r}"] = -999
@@ -389,28 +495,34 @@ def emit_boost(ws, r, m1m2_excluded=False, polyu_scale_row=None):
         # weighted score resolve in input order (chi,eng,math,m1/2,x1..) — matching
         # calculator.ts's stable sort. 1e-6 is far below any real score granularity
         # and far above the scale's ~1e-10 decimals (which collide after weighting).
-        tie = (len(SCORING_SLOTS) - i) * 1e-6
+        tie = (len(slots) - i) * 1e-6
         # Prefer a bonus-ineligible subject at the cutoff so a tied Level 3+
         # can earn PolyU's bonus. Bigger than slot offsets, below grade steps.
-        priority = f"+IF({wcol}${polyu_scale_row}<=2.5,0.0001,0)" if polyu_scale_row else ""
+        priority = ""
+        if polyu_scale_row:
+            level = _polyu_level(slot, r, polyu_scale_row)
+            priority = f"+IF({level}<=2.5,0.0001,0)"
         ws[f"{bcol}{r}"] = (f"=IF(AND({flagcol}{r}=TRUE,{vcol}{r}>0.5),"
                             f"{vcol}{r}+99,{vcol}{r})+{tie:.8f}{priority}")
 
 
-def emit_mask(ws, r, n, m1m2_excluded=False):
+def emit_mask(ws, r, n, m1m2_excluded=False, reserved=None, slots=SCORING_SLOTS):
     """AP:AY Best-N selection: TRUE if required AND present (score > 0.5), or if the
     boosted score is in the top-N of the boosted vector (> the (N+1)th largest).
     An absent required subject is NOT force-selected. If m1m2_excluded (half-
     replacement programmes), M1/2 never enters Best-N — it can only feed the
     half-replacement step in emit_aggregate."""
     boost_range = f"$AF{r}:$AO{r}"
-    for slot in SCORING_SLOTS:
+    # A missing required subject can occupy a zero-point position. JS6688
+    # reserves two places. With just one science, only four grades can count.
+    cutoff = f"{n + 1}-{reserved}" if reserved else n + 1
+    for slot in slots:
         _, vcol, bcol, mcol, flagcol = ENGINE_SLOTS[slot]
         if m1m2_excluded and slot == "m1m2":
             ws[f"{mcol}{r}"] = False
         else:
-            ws[f"{mcol}{r}"] = (f"=IF(AND({flagcol}{r}=TRUE,{vcol}{r}>0.5),TRUE,"
-                                f"IF({bcol}{r}>LARGE({boost_range},{n + 1}),TRUE))")
+            ws[f"{mcol}{r}"] = (f"=AND({vcol}{r}>0.5,OR({flagcol}{r}=TRUE,"
+                                f"{bcol}{r}>LARGE({boost_range},{cutoff})))")
 
 
 # --- target-count + bonus (ported from src/lib/calculator.ts) -----------------
@@ -445,7 +557,7 @@ def get_bonus(prog):
     if "bonus_6th" in cons:
         return "weighted", float(cons["bonus_6th"].get("multiplier", 0))
     if "additional_bonus_6th" in cons:
-        return "weighted_l3", 0.1  # PolyU 6th-subject bonus — gated on raw level ≥ 3
+        return "weighted_l3", 0.1  # PolyU sixth-subject bonus at converted level ≥ 3
     return None, None
 
 
@@ -453,27 +565,30 @@ def get_bonus(prog):
 BASE_HELPER_COLS = ["CB", "CC", "CD", "CE", "CF", "CG", "CH", "CI", "CJ"]
 
 
+def _polyu_level(slot, r, sr):
+    # The language column contains a programme-specific conversion. Undo
+    # its positive multiplier to compare the level on the same scale.
+    wcol, vcol, *_ = ENGINE_SLOTS[slot]
+    return f"IFERROR({vcol}{r}/{wcol}{r},0)" if slot == "lang" else f"{wcol}${sr}"
+
+
 # --- aggregate step ----------------------------------------------------------
 def emit_aggregate(ws, r, n, sr, mode=None, rate=None, half_replace=False):
     """J = masked weighted Best-N sum, plus a next-best bonus:
-    - "weighted" (HKU/CUHK/PolyU 6th/7th): `rate × LARGE($AF:$AO, N+1)`. The
-      (N+1)th boosted = best unselected (unselected ⇒ no +99 ⇒ boosted = weighted).
-      Avoids MAXIFS (unreliable boolean criteria; needs Excel 2019+).
+    - "weighted" (HKU/CUHK/PolyU 6th/7th): use the best unselected contribution.
+      Empty reserved positions count towards the base, so the best unused
+      subject can be the sixth graded result for a seventh-position bonus.
     - "base" (HKUST): `rate × MAX(base of unselected slots)`. Per slot a helper
       cell holds the unweighted points of an unused subject worth at least 3."""
     terms = f"SUMIF(AP{r}:AY{r},TRUE,V{r}:AE{r})"
-    if mode == "weighted":
-        terms += f"+{rate:g}*LARGE($AF{r}:$AO{r},{n + 1})"
-    elif mode == "weighted_l3":   # PolyU additional_bonus_6th — 0.1 × the best
-        # UNSELECTED subject whose RAW DSE level ≥ 3 (base converted score > 2.5;
-        # level 2→2, level 3→3 in every scale, so the boundary is clean). Mirrors
-        # calculator.ts's polyu_style grade≥3 filter. MAX over unselected level-≥3
-        # slots = the highest-WEIGHTED qualifying candidate; 0 (no bonus) if none.
-        # Unlike plain "weighted"'s LARGE(N+1), this skips a level-<3 6th subject.
+    if mode in ("weighted", "weighted_l3"):
+        # The masks already account for vacancies. Reading the original
+        # contributions keeps the small ranking offsets out of the bonus.
         parts = []
         for slot in SCORING_SLOTS:
             wcol, vcol, _, mcol, _ = ENGINE_SLOTS[slot]
-            parts.append(f"IF(AND({mcol}{r}=FALSE,{wcol}${sr}>2.5,{vcol}{r}>0.5),{vcol}{r},0)")
+            threshold = f",{_polyu_level(slot, r, sr)}>2.5" if mode == "weighted_l3" else ""
+            parts.append(f"IF(AND({mcol}{r}=FALSE,{vcol}{r}>0.5{threshold}),{vcol}{r},0)")
         terms += f"+{rate:g}*MAX({','.join(parts)})"
     elif mode == "base":   # HKUST — match UST_BONUS_MIN_BASE in calculator.ts
         for i, slot in enumerate(SCORING_SLOTS):
@@ -482,11 +597,17 @@ def emit_aggregate(ws, r, n, sr, mode=None, rate=None, half_replace=False):
         rng = f"{BASE_HELPER_COLS[0]}{r}:{BASE_HELPER_COLS[-1]}{r}"
         terms += f"+{rate:g}*MAX({rng})"
     if half_replace:
-        # M1/2 (Z, not in Best-N) replaces the worst selected elective by half if
-        # that improves it: net += (M1/2 - worst)/2 when M1/2 > worst.
-        worst = (f"MIN(IF(AU{r}=TRUE,AA{r},999),IF(AV{r}=TRUE,AB{r},999),"
-                 f"IF(AW{r}=TRUE,AC{r},999),IF(AX{r}=TRUE,AD{r},999))")
-        terms += f"+IF(Z{r}>{worst},(Z{r}-{worst})/2,0)"
+        # CUHK Medicine adds half of M1/M2 to five graded subjects. With
+        # six, it can improve the weakest result, including a core subject.
+        # CSD is an entry requirement and never fills a graded position.
+        counted = f"COUNTIF(AP{r}:AY{r},TRUE)"
+        candidates = []
+        for slot in SCORING_SLOTS:
+            if slot != "m1m2":
+                _, value, _, mask, _ = ENGINE_SLOTS[slot]
+                candidates.append(f"IF({mask}{r},{value}{r},999)")
+        worst = f"MIN({','.join(candidates)})"
+        terms += f"+IF({counted}={n - 1},Z{r}/2,IF({counted}={n},MAX(0,Z{r}-{worst})/2,0))"
     ws[f"J{r}"] = f"={terms}"
 
 
@@ -505,7 +626,7 @@ def recipe_exceptions(prog):
     ex = set()
     if prog.method_id not in DEFAULT_METHODS:
         ex.add(f"method:{prog.method_id}")
-    if prog.raw.get("best_of_weights_2025"):
+    if prog.best_of_weights:
         ex.add("best_of_weights")
     for c in (prog.raw.get("calculation_constraints") or []):
         t = c.get("type") if isinstance(c, dict) else None

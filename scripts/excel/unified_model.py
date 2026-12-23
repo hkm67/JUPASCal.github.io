@@ -12,18 +12,17 @@ from dataclasses import dataclass, field
 
 from layout import (
     UNIFIED_JSON, INST_UNIFIED_TO_XLSX, INST_ORDER, INST_SCALE_ROW,
-    SCORING_WEIGHTS_KEY, SCORING_FORMULA_KEY, ELIGIBILITY_REQ_KEY,
-    BENCHMARK_SCORES_KEY,
+    ELIGIBILITY_REQ_KEY, BENCHMARK_SCORES_KEY, CSD_SUBJECT,
 )
 
 # Canonical subject name -> core engine slot (names verified against
 # subject_weights_2025 keys). Anything not here is an elective (x1..x4, assigned
-# positionally per programme). NB: CSD never appears in subject_weights — it is
-# computed for eligibility but NOT scored (EXCEL_LOGIC §4.6), so it has no weight.
+# positionally per programme). Only courses with a CSD conversion score it.
 CORE_SLOT_FOR_SUBJECT = {
     "Chinese Language": "chi",
     "English Language": "eng",
     "Mathematics (Compulsory Part)": "math",
+    CSD_SUBJECT: "csd",
     "Mathematics Extended Part (Module 1)": "m1m2",
     "Mathematics Extended Part (Module 2)": "m1m2",
 }
@@ -36,7 +35,9 @@ class Programme:
     name_zh: str
     inst_xlsx: str            # workbook short name (CityU, HKBU, ...)
     scale_row: int            # 計分版 grade-scale row for this institution
-    method_id: str            # formula_2025_id (Y-1 scoring)
+    method_id: str            # app's displayed formula, 2025 or 2026
+    subject_weights: dict
+    best_of_weights: list
     core_weights: dict        # slot -> weight, for chi/eng/math/csd/m1m2
     elective_weights: dict    # subject name -> weight (non-core)
     requirements: dict        # min_requirements_2026 (chi/eng/math/csd/elect1..)
@@ -68,18 +69,28 @@ def load_programmes() -> list[Programme]:
         if inst is None:
             # Unknown institution -> surface loudly rather than silently drop.
             raise ValueError(f"{r['jupas_code']}: unmapped institution {r['institution']!r}")
-        core, elect = _split_weights(r.get(SCORING_WEIGHTS_KEY) or {})
+        scores = r.get(BENCHMARK_SCORES_KEY) or {}
+        if r.get("comparison_mean_only"):
+            scores = {"mean": scores.get("mean")}
+        # Match results.ts buildProgrammeResult, including new programmes
+        # such as JS6626 with no published comparison and a Best 6 entry rule.
+        history = any(scores.get(key) for key in ("uq", "median", "lq", "mean"))
+        year = 2025 if history else 2026
+        weights = r.get(f"subject_weights_{year}") or {}
+        core, elect = _split_weights(weights)
         out.append(Programme(
             code=r["jupas_code"],
             name_en=r.get("name_en", ""),
             name_zh=r.get("name_zh", ""),
             inst_xlsx=inst,
             scale_row=INST_SCALE_ROW[inst],
-            method_id=r.get(SCORING_FORMULA_KEY) or "",
+            method_id=r.get(f"formula_{year}_id") or "",
+            subject_weights=weights,
+            best_of_weights=r.get(f"best_of_weights_{year}") or [],
             core_weights=core,
             elective_weights=elect,
             requirements=r.get(ELIGIBILITY_REQ_KEY) or {},
-            benchmarks=r.get(BENCHMARK_SCORES_KEY) or {},
+            benchmarks=scores,
             quota=r.get("quota"),
             offer_statistics=r.get("offer_statistics") or [],
             apl_policy=r.get("apl_policy", "none"),

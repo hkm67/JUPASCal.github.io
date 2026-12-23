@@ -1,3 +1,4 @@
+import { benchmarks } from "../lib/scoreBasis";
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import { institutionLabel } from "../lib/institutions";
@@ -271,7 +272,7 @@ export function ResultsView({ results, selectedCodes, activeCode, compact, delta
                 </td>
                 <td>{institutionLabel(result.programme.institution)}</td>
                 <td><QuotaBadge quota={result.programme.quota} compact label={false} /></td>
-                <td>{result.calculation.totalScore.toFixed(2)}</td>
+                <td>{result.calculation.incomplete ? "—" : result.calculation.totalScore.toFixed(2)}</td>
                 <td><BandBadge result={result} /></td>
                 <DeltaCell result={result} keyName="lq" deltaMode={deltaMode} />
                 <DeltaCell result={result} keyName="central" deltaMode={deltaMode} />
@@ -341,7 +342,7 @@ export function ResultsView({ results, selectedCodes, activeCode, compact, delta
                 : null}
             </div>
             <span className="compact-score-strip">
-              <b>{result.calculation.totalScore.toFixed(2)}</b>
+              <b>{result.calculation.incomplete ? "—" : result.calculation.totalScore.toFixed(2)}</b>
               <CompactBenchmark result={result} benchmarkKey="lq" label={t("common.lq")} deltaMode={deltaMode} />
               <CentralCompactBenchmark result={result} deltaMode={deltaMode} />
               <CompactBenchmark result={result} benchmarkKey="uq" label={t("common.uq")} deltaMode={deltaMode} />
@@ -349,7 +350,7 @@ export function ResultsView({ results, selectedCodes, activeCode, compact, delta
             <span className="card-score-row">
               <span>
                 <em>{t("results.yourScore")}</em>
-                <b>{result.calculation.totalScore.toFixed(2)}</b>
+                <b>{result.calculation.incomplete ? "—" : result.calculation.totalScore.toFixed(2)}</b>
               </span>
               <span className="card-score-badges">
                 <InterviewFlag programme={result.programme} compact />
@@ -433,7 +434,7 @@ function SortableHeader({
 // the student has no score yet — the school's LQ/median/UQ exist independently of the
 // student's input, so the list should never blank them out to "-".
 function refScore(result: ProgrammeResult, key: BenchmarkKey | "central"): number | null {
-  const s = result.programme.scores_2025 || {};
+  const s = benchmarks(result.programme);
   if (key === "central" || key === "median") return s.median ?? s.mean ?? s.expected_score ?? null;
   if (key === "mean") return s.mean ?? null;
   if (key === "lq") return s.lq ?? null;
@@ -449,7 +450,7 @@ function refScore(result: ProgrammeResult, key: BenchmarkKey | "central"): numbe
 function BandBadge({ result }: { result: ProgrammeResult }) {
   const { t } = useLang();
   if (result.band === "no-score" && result.hasScoreData) return null;
-  return <span className={`band ${result.band}`}>{t(bandLabelKey(result.band))}</span>;
+  return <span className={`band ${result.band}`}>{t(bandLabelKey(result.band, result))}</span>;
 }
 
 function DeltaCell({ result, keyName, deltaMode }: { result: ProgrammeResult; keyName: "lq" | "central" | "uq"; deltaMode: "points" | "percent" }) {

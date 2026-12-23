@@ -189,8 +189,31 @@ html:has(.advisor-console) body {
   letter-spacing: -0.02em;
 }
 
-.console-save-btn {
-  align-self: flex-start;
+/* Keep the received-plan action inside the fixed-height header. Stacking
+   it below the name lets the grade panel cover its click target. */
+.console-rail-profile:has(.console-save-btn) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.console-rail-profile:has(.console-save-btn) .profile-name-row {
+  min-width: 0;
+}
+
+.console-rail-profile:has(.console-save-btn) h2 {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.console-rail-profile .console-save-btn {
+  flex: none;
+  padding: 7px 10px;
+  white-space: nowrap;
+  font-size: 13px;
 }
 
 /* The grade column inside the rail drops the sticky/own-scroll it has in the
@@ -213,22 +236,15 @@ html:has(.advisor-console) body {
 }
 
 /* Collapse WORKS in the console (Done → compact summarized view, Edit → expand
-   back) — same as mobile. We only restyle the summary so it reads well in the
-   narrow rail: the desktop base lays the pills out repeat(5) (= 2 rows); force
-   all 10 onto ONE row here. Everything else (the collapse toggle, the footer
-   Done, the panel-body show/hide) is left to the shared desktop rules in
-   styles.css (~1220-1287). */
-/* Flex row so the pills always fill the width regardless of how many show
-   (E3/E4/Lang are dynamic) — each takes an equal share. */
+   back) — same as mobile. Use the shared wrapping summary with closer
+   spacing in the narrow rail. */
 .console-rail .desktop-grade-column .grade-title-summary {
-  display: flex;
   gap: 3px;
 }
 
 /* Shorter summary pills + their grade digit sized to match the grade chips
    below (was 0.92rem, bigger than the 0.72rem chips). */
 .console-rail .desktop-grade-column .grade-summary-cell {
-  flex: 1 1 0;
   padding: 3px 2px;
   gap: 1px;
   border-radius: 9px;

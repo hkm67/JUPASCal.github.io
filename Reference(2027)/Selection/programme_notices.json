@@ -1,0 +1,1389 @@
+{
+  "entry": 2027,
+  "retrieved": "2026-12-23",
+  "tentative_results": "2027-07-14",
+  "results_source": "https://www.hkeaa.edu.hk/DocLibrary/Circulars/HKDSE/HKDSE_Exam_Circular_No8_2027_Examination_Timetable_and_Date_of_Release_of_Results_E.pdf#page=2",
+  "hkbu_unscheduled": [
+    "JS2010",
+    "JS2025",
+    "JS2310",
+    "JS2510",
+    "JS2620",
+    "JS2910"
+  ],
+  "school_sources": {
+    "CUHK": [
+      "https://admission.cuhk.edu.hk/application/jupas/download-area-for-important-information/"
+    ],
+    "HKUST": [
+      "https://join.hkust.edu.hk/docs/ADMISSIONS%20REQUIREMENTS%20AND%20SCORE%20FORMULAE.pdf"
+    ],
+    "HKMU": [
+      "https://admissions.hkmu.edu.hk/ug/jupas-interview/"
+    ],
+    "LingnanU": [
+      "https://www.ln.edu.hk/admissions/ug/your-future-begins-now-apply/jupas-applicants/jupas-interview-arrangement"
+    ]
+  },
+  "notices": [
+    {
+      "codes": [
+        "JS1040",
+        "JS1041",
+        "JS1042",
+        "JS1043",
+        "JS1044"
+      ],
+      "sources": [
+        "https://www.scm.cityu.edu.hk/en/admissions/undergraduate/jupas"
+      ],
+      "check": "highly recommended to submit a portfolio",
+      "note": "Creative Media recommends a portfolio for Band A and B applicants. Other bands may also submit one.",
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "optional",
+          "timing": "pre-results",
+          "when": "20–29 May 2027"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS1801"
+      ],
+      "check": "situational judgement test (CASPer)",
+      "note": "Provide letters documenting 70 hours of animal work experience by mid-July. CityUHK SCOPE Animal Care graduates may apply for an exemption. Shortlisted applicants attend an English multiple mini interview.",
+      "items": [
+        {
+          "type": "aptitude-test",
+          "salience": "required",
+          "timing": null,
+          "when": "Complete Casper before the interview.",
+          "format": "Online situational judgement test"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS6004"
+      ],
+      "check": "required to submit a Portfolio",
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "required",
+          "timing": null,
+          "when": "Submit creative work as a PDF of up to five portrait A4 pages."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS6028"
+      ],
+      "sources": [
+        "https://www.arch.hku.hk/programmes/dla/bachelor-of-arts-in-landscape-studies/admissions/",
+        "https://admissions.hku.hk/sites/default/files/2026-09/HKU-JUPAS-Admissions-Information-2027.pdf#page=2",
+        "https://www.jupas.edu.hk/en/programme/hku/JS6028/"
+      ],
+      "status": "review",
+      "check": "required to take part in a Creative Design Response",
+      "note": "JUPAS requires a take-home Creative Design Response. HKU discusses creative samples separately. Watch for the faculty email if you add this choice during any mid-year modification.",
+      "items": [
+        {
+          "type": "practical-test",
+          "salience": "required",
+          "timing": null,
+          "when": "Submit the Creative Design Response online as instructed by HKU."
+        },
+        {
+          "type": "portfolio",
+          "salience": "optional",
+          "timing": null,
+          "when": "A separate creative portfolio is encouraged."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS6236"
+      ],
+      "check": "required to submit at least one example",
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "required",
+          "timing": null,
+          "when": "Submit at least one example of creative work digitally to the Faculty."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS6054",
+        "JS6133"
+      ],
+      "check": "may be interviewed",
+      "note": "HKU may interview applicants with more than one sitting or English Language at Level 3 and review them individually."
+    },
+    {
+      "codes": [
+        "JS6066",
+        "JS6092"
+      ],
+      "check": "personal statement in English",
+      "note": "HKU recommends an English personal statement on your interest in language and education, with supporting documents in OEA or SLP."
+    },
+    {
+      "codes": [
+        "JS6602"
+      ],
+      "check": "required to attend an individual interview",
+      "amend": {
+        "interview": {
+          "salience": "required",
+          "format": "Individual interview"
+        }
+      }
+    },
+    {
+      "codes": [
+        "JS6731"
+      ],
+      "note": "HKU gives one interview window from mid-June to late July. The individual date depends on the invitation."
+    },
+    {
+      "codes": [
+        "JS8001",
+        "JS8685"
+      ],
+      "check": "exempted from the audition",
+      "note": "Music at Level 4 or above exempts you from the audition. Bring your original identity card and music certificates and submit the applicant form.",
+      "items": [
+        {
+          "type": "audition",
+          "salience": "required",
+          "timing": null,
+          "when": "At the interview unless exempt"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS8002",
+        "JS8686"
+      ],
+      "check": "exempted from the practical test",
+      "note": "Visual Arts at Level 4 or above exempts you from the practical test. The portfolio interview is a separate step.",
+      "items": [
+        {
+          "type": "practical-test",
+          "salience": "required",
+          "timing": null,
+          "when": "At the interview unless exempt"
+        },
+        {
+          "type": "portfolio",
+          "salience": "required",
+          "timing": null,
+          "when": "Upload your artwork before the interview and present up to three works."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS8010"
+      ],
+      "check": "written examination, physical fitness test and aquatic test",
+      "note": "Submit the personal particulars form and supporting documents before the interview. The fitness assessment includes swimming.",
+      "items": [
+        {
+          "type": "written-test",
+          "salience": "required",
+          "timing": null,
+          "when": "At the interview"
+        },
+        {
+          "type": "physical-test",
+          "salience": "required",
+          "timing": null,
+          "when": "Fitness and aquatic tests"
+        }
+      ],
+      "amend": {
+        "interview": {
+          "salience": "required"
+        }
+      }
+    },
+    {
+      "codes": [
+        "JS2030",
+        "JS2050"
+      ],
+      "check": "examination/ interview/ audition",
+      "note": "The Academy may require a portfolio, examination, interview or audition, individually or in combination.",
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "optional",
+          "timing": null,
+          "when": "As specified by the Academy"
+        },
+        {
+          "type": "audition",
+          "salience": "optional",
+          "timing": null,
+          "when": "As specified by the Academy"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS2330"
+      ],
+      "check": "submit their portfolios",
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "required",
+          "timing": null,
+          "when": "Prepare a digital portfolio for submission before the interview or presentation to the panel."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS2340"
+      ],
+      "sources": [
+        "https://af.hkbu.edu.hk/en/programmes/bfa-ags.html"
+      ],
+      "check": "Shortlisted applicants will be invited to attend audition and interview",
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "required",
+          "timing": null,
+          "when": "Submit a discipline-related portfolio as instructed."
+        },
+        {
+          "type": "audition",
+          "salience": "required",
+          "timing": null,
+          "when": "For shortlisted applicants"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS2370"
+      ],
+      "check": "Letter of Intent and a digital Portfolio",
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "required",
+          "timing": null,
+          "when": "Prepare a digital portfolio and a letter of intent under 200 words."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS2660"
+      ],
+      "check": "language skills in addition to English and Chinese",
+      "note": "Interview invitations may be offered to applicants with language skills beyond English and Chinese."
+    },
+    {
+      "codes": [
+        "JS2810"
+      ],
+      "check": "required to submit practical tests",
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "required",
+          "timing": null,
+          "when": "For assessment"
+        },
+        {
+          "type": "practical-test",
+          "salience": "required",
+          "timing": null,
+          "when": "For shortlisted applicants"
+        }
+      ],
+      "amend": {
+        "interview": {
+          "salience": "required"
+        }
+      }
+    },
+    {
+      "codes": [
+        "JS2920",
+        "JS2930",
+        "JS2950"
+      ],
+      "check": "portfolio",
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "required",
+          "timing": null,
+          "when": "Required for admission"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS2950"
+      ],
+      "check": "and to attend an interview",
+      "amend": {
+        "interview": {
+          "salience": "required"
+        }
+      }
+    },
+    {
+      "codes": [
+        "JS3050"
+      ],
+      "note": "Band A applicants are scheduled for assessment. Strong performance can earn bonus points. Outstanding academic results may waive the interview.",
+      "amend": {
+        "interview": {
+          "salience": "weighty",
+          "scored": true
+        }
+      }
+    },
+    {
+      "codes": [
+        "JS3211"
+      ],
+      "note": "Only Band A or B applicants with identical admission scores are invited."
+    },
+    {
+      "codes": [
+        "JS3214"
+      ],
+      "sources": [
+        "https://www.polyu.edu.hk/study/ug/jupas/2027/js3214"
+      ],
+      "note": "Selected Band A applicants must provide a portfolio and may face an aptitude test, an interview or both.",
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "required",
+          "timing": "pre-results",
+          "when": "January–June 2027 for selected Band A applicants"
+        },
+        {
+          "type": "aptitude-test",
+          "salience": "optional",
+          "timing": "pre-results",
+          "when": "January–June 2027 for selected Band A applicants"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS3250",
+        "JS3624"
+      ],
+      "note": "Only Band A applicants are considered. Shortlisted applicants will receive arrangements directly."
+    },
+    {
+      "codes": [
+        "JS3310"
+      ],
+      "note": "The earlier round is for Band A applicants taking Tourism and Hospitality Studies. Other qualified applicants may be interviewed after results."
+    },
+    {
+      "codes": [
+        "JS3569"
+      ],
+      "note": "Only Band A applicants are considered. Top HKDSE performers may be exempted from June portfolio submission and interviewed later.",
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "required",
+          "timing": "pre-results",
+          "when": "Mid-June 2027 unless exempt"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS3624"
+      ],
+      "note": "The invitation may specify an interview, a test or both."
+    },
+    {
+      "codes": [
+        "JS3636"
+      ],
+      "sources": [
+        "https://www.polyu.edu.hk/study/ug/jupas/2027/js3636"
+      ],
+      "note": "The published assessment is an aptitude test. The early session is for shortlisted non-academic admission candidates only."
+    },
+    {
+      "codes": [
+        "JS9520"
+      ],
+      "status": "review",
+      "note": "HKMU lists a 45-minute face-to-face interview. Its calculator says one hour. Confirm the time and duration in your invitation.",
+      "amend": {
+        "interview": {
+          "format": "Face-to-face group interview"
+        }
+      }
+    },
+    {
+      "codes": [
+        "JSSU66",
+        "JSSU67"
+      ],
+      "status": "review",
+      "note": "HKMU lists a face-to-face group interview and a written test. Its 2027 calculator mentions only the interview. Prepare for both and check your invitation for the final arrangements.",
+      "items": [
+        {
+          "type": "written-test",
+          "salience": "optional",
+          "timing": null,
+          "when": "If shortlisted, check the invitation for written test details."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS5101",
+        "JS5118"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "required",
+          "timing": null,
+          "when": "Compulsory interview. Dates pending."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS5313"
+      ],
+      "status": "verified",
+      "check": "late July 2027",
+      "note": "Selected Band A applicants may also be invited to engagement activities in early July.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "required",
+          "timing": "post-results",
+          "when": "Final interviews in late July 2027"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS5331",
+        "JS5332",
+        "JS5814",
+        "JS5822"
+      ],
+      "status": "verified",
+      "check": "Interview is compulsory",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "required",
+          "timing": null,
+          "when": "May–July 2027 for selected Band A applicants"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS5901"
+      ],
+      "status": "verified",
+      "check": "May or July 2027",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "required",
+          "timing": null,
+          "when": "May or July 2027 for selected Band A applicants"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS5711"
+      ],
+      "status": "verified",
+      "check": "Design and Technology Project",
+      "note": "Submit the Design and Technology Project experience document and attend the interview and team-based design challenge.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "required",
+          "timing": null,
+          "when": "Mandatory interview and team-based design challenge"
+        }
+      ],
+      "programme_sources": {
+        "JS5711": "https://isd.hkust.edu.hk/academics/bsc-in-innovation-design-and-technology-idt/"
+      }
+    },
+    {
+      "codes": [
+        "JS5712"
+      ],
+      "sources": [
+        "https://emia.hkust.edu.hk/admission-ug-pba"
+      ],
+      "status": "verified",
+      "check": "Program Proposal is MANDATORY",
+      "note": "Upload the mandatory programme proposal by 26 May 2027. Applicants newly adding the programme on 14–16 July have a separate submission window on those dates.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "required",
+          "timing": null,
+          "when": "Compulsory interview for shortlisted applicants. Dates pending."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4044"
+      ],
+      "sources": [
+        "https://www.arts.cuhk.edu.hk/~fadept/wp-content/uploads/2026/10/Information-for-Info-Day-2026-JUPASnew.pdf#page=1"
+      ],
+      "status": "verified",
+      "note": "Fine Arts applicants may submit a personal statement in place of a creative portfolio.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "For eligible Band A applicants"
+        },
+        {
+          "type": "portfolio",
+          "salience": "optional",
+          "timing": null,
+          "when": "A PDF portfolio or personal statement"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4068"
+      ],
+      "sources": [
+        "https://www.jas.cuhk.edu.hk/programmes/ba-in-japanese-studies/admission/"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "post-results",
+          "when": "After the release of HKDSE results for shortlisted Band A applicants",
+          "format": "Group interview in English"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4082"
+      ],
+      "sources": [
+        "https://mus.cuhk.edu.hk/wp-content/uploads/2026/12/Guidelines_fo_-2027Entry.pdf"
+      ],
+      "status": "verified",
+      "check": "An audition video",
+      "note": "Include school reports, a 250–300 word English statement and evidence of musical proficiency. Check the individual invitation for the submission deadline.",
+      "items": [
+        {
+          "type": "audition",
+          "salience": "required",
+          "timing": null,
+          "when": "Submit an audition video of up to five minutes and supporting documents."
+        },
+        {
+          "type": "written-test",
+          "salience": "required",
+          "timing": "pre-results",
+          "when": "8 May 2027 for shortlisted applicants"
+        },
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "pre-results",
+          "when": "25–27 May 2027 for shortlisted JUPAS applicants",
+          "format": "In person"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4202"
+      ],
+      "sources": [
+        "https://ibba.bschool.cuhk.edu.hk/admissions/local-students-jupas-js4202/",
+        "https://ug.bschool.cuhk.edu.hk/admission-faqs/",
+        "https://ug.bschool.cuhk.edu.hk/jupas-admissions-interviews/"
+      ],
+      "status": "review",
+      "note": "CUHK Business School limits interview invitations to Band A applicants. Applicants without an invitation can still be considered for admission. The 2027 interview dates are unconfirmed.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "Band A applicants may be invited. Check the 2027 schedule when available."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4226"
+      ],
+      "sources": [
+        "https://hre.bschool.cuhk.edu.hk/admissions/"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "Group interview for shortlisted HKDSE applicants"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4252"
+      ],
+      "sources": [
+        "https://www.qfin.cuhk.edu.hk/admission/jupas/"
+      ],
+      "status": "verified",
+      "note": "The programme describes its regular JUPAS schedule. Confirm the exact 2027 appointment in the invitation.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "pre-results",
+          "when": "June for Band A applicants",
+          "format": "Group interview"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4264"
+      ],
+      "sources": [
+        "https://bba-jd.bschool.cuhk.edu.hk/en/admissions"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "Joint Business School and Law panel for selected applicants"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4276"
+      ],
+      "sources": [
+        "https://www.qfrm.cuhk.edu.hk/overview/admission/",
+        "https://www.sci.cuhk.edu.hk/prospectives/ug/faq/"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "both",
+          "when": "Before and after results on a selective basis"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4329"
+      ],
+      "sources": [
+        "https://spe.cuhk.edu.hk/programmes/bachelor-of-education-in-physical-education-exercise-science-and-health-js4329/",
+        "https://admission.cuhk.edu.hk/wp-content/uploads/2026/10/Useful-Information-for-JUPAS-Applicants-2027.pdf#page=4"
+      ],
+      "status": "review",
+      "check": "physical proficiency test",
+      "note": "The department requires an interview and a skills test. JUPAS and the CUHK handbook describe physical and written tests as conditional. Check the departmental invitation for the final requirements.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "required",
+          "timing": null,
+          "when": "Departmental interview"
+        },
+        {
+          "type": "physical-test",
+          "salience": "required",
+          "timing": null,
+          "when": "Skills proficiency test"
+        },
+        {
+          "type": "written-test",
+          "salience": "optional",
+          "timing": null,
+          "when": "If requested"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4331"
+      ],
+      "sources": [
+        "https://www.fed.cuhk.edu.hk/cled/zh-hk/admission/"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "post-results",
+          "when": "Late July 2027, tentative"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4343"
+      ],
+      "sources": [
+        "https://www.fed.cuhk.edu.hk/~ede4343/admissions/"
+      ],
+      "status": "verified",
+      "note": "Shortlisted applicants are required to attend. Performance is considered in selection.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "required",
+          "timing": "post-results",
+          "when": "After the release of HKDSE results"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4361"
+      ],
+      "sources": [
+        "https://www.fed.cuhk.edu.hk/bmed/admission/"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "weighty",
+          "timing": "post-results",
+          "when": "After the release of HKDSE results"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4386"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "Shortlisted applicants may be invited."
+        }
+      ],
+      "programme_sources": {
+        "JS4386": "https://www.fed.cuhk.edu.hk/ldte"
+      }
+    },
+    {
+      "codes": [
+        "JS4408"
+      ],
+      "sources": [
+        "https://www4.mae.cuhk.edu.hk/mechanical-and-automation-engineering/"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "On a selective basis"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4416"
+      ],
+      "sources": [
+        "https://www.cdas.cuhk.edu.hk/en/q_and_a"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "pre-results",
+          "when": "Mid to late May, tentative, for shortlisted Band A applicants"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4428"
+      ],
+      "sources": [
+        "https://fintech.se.cuhk.edu.hk/faq/will-applicants-be-interviewed-for-admission/"
+      ],
+      "status": "verified",
+      "note": "The department confirms that JUPAS applicants will not be interviewed for 2027 entry."
+    },
+    {
+      "codes": [
+        "JS4462",
+        "JS4472"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "On a selective basis"
+        }
+      ],
+      "programme_sources": {
+        "JS4462": "https://www4.mae.cuhk.edu.hk/energy-and-environmental-engineering/",
+        "JS4472": "https://www4.mae.cuhk.edu.hk/robotics/"
+      }
+    },
+    {
+      "codes": [
+        "JS4501",
+        "JS4502"
+      ],
+      "sources": [
+        "https://www.med.cuhk.edu.hk/study/prospective-students/undergraduate-study/programme-and-admission/mbchb-and-gps/admissions/interview"
+      ],
+      "status": "verified",
+      "note": "May interviews are for selected Band A applicants. A separate session on 11 June is reserved for JUPAS sub-schemes.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "weighty",
+          "timing": "both",
+          "when": "14, 21 or 28 May and 27 July 2027",
+          "before": "14, 21 or 28 May 2027",
+          "after": "27 July 2027",
+          "format": "Individual panel interview in English"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4525"
+      ],
+      "status": "verified",
+      "note": "Selected Band A applicants receive individual invitations.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "both",
+          "when": "14–17 June and 26 July 2027",
+          "before": "14–17 June 2027",
+          "after": "26 July 2027"
+        }
+      ],
+      "programme_sources": {
+        "JS4525": "https://www.pharmacy.cuhk.edu.hk/1/education/ug/bpharm/"
+      }
+    },
+    {
+      "codes": [
+        "JS4542"
+      ],
+      "sources": [
+        "https://www.scm.cuhk.edu.hk/en-gb/programs/bachelor-of-chinese-medicine/important-dates-for-admission/"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "both",
+          "when": "Late June and late July to early August 2027",
+          "before": "Late June 2027",
+          "after": "Late July to early August 2027"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4550"
+      ],
+      "sources": [
+        "https://biomedsci.sbs.cuhk.edu.hk/en/jupas"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "post-results",
+          "when": "After the release of HKDSE results for Band A applicants"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4801"
+      ],
+      "sources": [
+        "https://socsc.cuhk.edu.hk/social-science-broad-based/faq/"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "Selective for JUPAS special schemes and non-school applicants"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4601"
+      ],
+      "sources": [
+        "https://www.sci.cuhk.edu.hk/prospectives/ug/faq/"
+      ],
+      "status": "verified",
+      "note": "Only Band A applicants may be invited. The faculty plans to email invitations for the first round in February or March.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "both",
+          "when": "Before and after results for selected Band A applicants",
+          "before": "May, tentative",
+          "after": "After results"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4648",
+        "JS4682",
+        "JS4690",
+        "JS4760"
+      ],
+      "sources": [
+        "https://www.sci.cuhk.edu.hk/prospectives/ug/faq/"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "pre-results",
+          "when": "Before the release of HKDSE results"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4725"
+      ],
+      "sources": [
+        "https://www.sci.cuhk.edu.hk/prospectives/ug/faq/"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "post-results",
+          "when": "After the release of HKDSE results"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4750"
+      ],
+      "sources": [
+        "https://www.sci.cuhk.edu.hk/prospectives/ug/faq/",
+        "https://aseidm.cdmp.cuhk.edu.hk/admission.html"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "pre-results",
+          "when": "Before the release of HKDSE results for selected Band A applicants"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4719"
+      ],
+      "sources": [
+        "https://rmsc.sta.cuhk.edu.hk/admissions.php",
+        "https://www.sci.cuhk.edu.hk/prospectives/ug/faq/"
+      ],
+      "status": "verified",
+      "note": "Excellent interview performance can earn bonus points.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "weighty",
+          "timing": "pre-results",
+          "when": "Before the release of HKDSE results for Band A applicants",
+          "scored": true
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4812"
+      ],
+      "sources": [
+        "https://www.arch.cuhk.edu.hk/programmes/admissions/ug-architecture-studies/"
+      ],
+      "status": "verified",
+      "check": "submit a design portfolio",
+      "note": "Band A applicants must generate the question by 2 May and submit drawings within one week, by 9 May at the latest. First-round interview shortlisting uses Band A choices as of 26 May.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "both",
+          "when": "Late May or early June, with a possible further round after results",
+          "before": "Late May or early June 2027",
+          "after": "July 2027 after results, if arranged",
+          "format": "In person"
+        },
+        {
+          "type": "portfolio",
+          "salience": "required",
+          "timing": "pre-results",
+          "when": "Submit a design portfolio by 9 May 2027."
+        },
+        {
+          "type": "practical-test",
+          "salience": "required",
+          "timing": "pre-results",
+          "when": "Band A drawing test due by 9 May 2027"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4874"
+      ],
+      "sources": [
+        "https://web.swk.cuhk.edu.hk/en-gb/admission/undergraduate-programme"
+      ],
+      "status": "verified",
+      "note": "Band A applicants receive invitations. The department requires an interview for admission.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "required",
+          "timing": "post-results",
+          "when": "Late July 2027 after results"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JS4903"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "Shortlisted applicants may be invited."
+        }
+      ],
+      "programme_sources": {
+        "JS4903": "https://www.law.cuhk.edu.hk/app/study-with-us/bachelor-of-laws-llb/"
+      }
+    },
+    {
+      "codes": [
+        "JSSA01",
+        "JSSA02",
+        "JSSA03",
+        "JSSA04",
+        "JSSA05",
+        "JSSA06"
+      ],
+      "sources": [
+        "https://www.sfu.edu.hk/en/admission/admission/sssdp-undergraduate-programmes-year-1-entry-/index.html"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "post-results",
+          "when": "Late July 2027 after results"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JSST01",
+        "JSST02",
+        "JSST03",
+        "JSST04",
+        "JSST05",
+        "JSST06",
+        "JSST07",
+        "JSST08"
+      ],
+      "sources": [
+        "https://www.twc.edu.hk/uploads/files/admission/2027-28_Prospectus.pdf#page=33"
+      ],
+      "status": "verified",
+      "note": "Tung Wah College may still consider applicants who do not receive an invitation.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": "post-results",
+          "when": "Late July 2027 after results"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JSST04",
+        "JSST05"
+      ],
+      "check": "Preference for interview invitation",
+      "note": "Priority for invitations is given to selected Band A applicants."
+    },
+    {
+      "codes": [
+        "JSSC02"
+      ],
+      "sources": [
+        "https://www.chuhai.edu.hk/en/bachelor-science-hons-architecture-jupas-code-jssc02"
+      ],
+      "status": "verified",
+      "note": "The college plans to send interview details in June 2027. That is the notification month.",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "Selected applicants may be invited."
+        },
+        {
+          "type": "written-test",
+          "salience": "optional",
+          "timing": null,
+          "when": "If selected"
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JSSH01",
+        "JSSH04",
+        "JSSH05",
+        "JSSH06"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "Selected applicants, normally June–July"
+        }
+      ],
+      "programme_sources": {
+        "JSSH01": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-business-administration-hons-in-supply-chain-management-jssh01/",
+        "JSSH04": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-science-hons-in-data-science-and-business-intelligence-jssh04/",
+        "JSSH05": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-science-hons-in-business-analytics-and-information-management-jssh05/",
+        "JSSH06": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-arts-honours-in-art-and-design-jssh06/"
+      }
+    },
+    {
+      "codes": [
+        "JSSH02"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "On a case-by-case basis"
+        },
+        {
+          "type": "written-test",
+          "salience": "optional",
+          "timing": null,
+          "when": "On a case-by-case basis"
+        }
+      ],
+      "programme_sources": {
+        "JSSH02": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-science-hons-in-actuarial-studies-and-insurance-jssh02/"
+      }
+    },
+    {
+      "codes": [
+        "JSSH03"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "Selected applicants, normally May–July"
+        }
+      ],
+      "programme_sources": {
+        "JSSH03": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-science-hons-in-applied-computing-jssh03/"
+      }
+    },
+    {
+      "codes": [
+        "JSSH06"
+      ],
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "optional",
+          "timing": null,
+          "when": "Prepare relevant art and design work if invited."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JSSV01",
+        "JSSV02",
+        "JSSV03",
+        "JSSV04",
+        "JSSV05",
+        "JSSV07",
+        "JSSV08",
+        "JSSV09",
+        "JSSV10",
+        "JSSV13",
+        "JSSV14"
+      ],
+      "status": "verified",
+      "items": [
+        {
+          "type": "interview",
+          "salience": "optional",
+          "timing": null,
+          "when": "Applicants may be invited to an admission interview."
+        }
+      ],
+      "programme_sources": {
+        "JSSV01": "https://thei.edu.hk/departments/department-of-design-and-architecture/bachelor-of-arts-honours-fashion-design/",
+        "JSSV02": "https://thei.edu.hk/departments/department-of-design-and-architecture/bachelor-of-arts-honours-product-design/",
+        "JSSV03": "https://thei.edu.hk/departments/department-of-design-and-architecture/bachelor-of-arts-honours-landscape-architecture/",
+        "JSSV04": "https://thei.edu.hk/departments/department-of-hospitality-and-business-management/bachelor-of-arts-honours-culinary-arts-and-management/",
+        "JSSV05": "https://thei.edu.hk/departments/bachelor-of-engineering-honours-civil-engineering/",
+        "JSSV07": "https://thei.edu.hk/departments/department-of-construction-environment-and-engineering/bachelor-of-science-honours-horticulture-arboriculture-and-landscape-management/",
+        "JSSV08": "https://thei.edu.hk/departments/department-of-design-and-architecture/bachelor-of-science-honours-surveying/",
+        "JSSV09": "https://thei.edu.hk/departments/department-of-sport-and-recreation/bachelor-of-social-sciences-honours-in-sports-and-recreation-management/",
+        "JSSV10": "https://thei.edu.hk/departments/department-of-construction-environment-and-engineering/bachelor-of-engineering-honours-building-services-engineering/",
+        "JSSV13": "https://thei.edu.hk/departments/department-of-sport-and-recreation/bachelor-of-social-sciences-honours-in-sports-coaching/",
+        "JSSV14": "https://thei.edu.hk/departments/department-of-sport-and-recreation/bachelor-of-social-sciences-honours-in-sports-therapy/"
+      }
+    },
+    {
+      "codes": [
+        "JSSV01",
+        "JSSV02",
+        "JSSV03"
+      ],
+      "items": [
+        {
+          "type": "portfolio",
+          "salience": "optional",
+          "timing": null,
+          "when": "Bring original work if requested for interview."
+        }
+      ]
+    },
+    {
+      "codes": [
+        "JSSW01",
+        "JSSW02"
+      ],
+      "status": "unpublished",
+      "programme_sources": {
+        "JSSW01": "https://www.uowchk.edu.hk/bavom",
+        "JSSW02": "https://www.uowchk.edu.hk/bmsom"
+      }
+    },
+    {
+      "codes": [
+        "JSSY01",
+        "JSSY02",
+        "JSSY03"
+      ],
+      "sources": [
+        "https://uao.hksyu.edu/en/application/FAQ"
+      ],
+      "status": "unpublished",
+      "note": "Shue Yan generally does not require an interview but may invite individual applicants. No programme-specific schedule is confirmed.",
+      "programme_sources": {
+        "JSSY01": "https://ef.hksyu.edu/Programmes/BCom-in-FinTech",
+        "JSSY02": "https://adsci.hksyu.edu/programme/BSc-ADS/programme-overview",
+        "JSSY03": "https://adsci.hksyu.edu/programme/BSc-DSEGA/programme-overview"
+      }
+    }
+  ]
+}

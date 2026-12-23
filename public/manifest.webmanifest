@@ -1,5 +1,5 @@
 {
-  "name": "JUPASCal 2026",
+  "name": "JUPASCal {{entryYear}}",
   "short_name": "JUPASCal",
   "description": "Unofficial JUPAS score calculator and admission-chance advisor for HK DSE applicants.",
   "start_url": "./",

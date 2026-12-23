@@ -53,6 +53,23 @@ const DEFAULT_FILTERS: Filters = {
 };
 
 const INITIAL_HASH_STATE = readHashState();
+const admissionCycle = Number(__ADMISSION_CYCLE__);
+// The published 2026 app used the unsuffixed keys. Import its profiles
+// once, then keep each cycle's grades and navigation separate. A rollback
+// must not rewrite newer subjects through the older grade whitelist.
+function storageKeys(year: number) {
+  const suffix = year === 2026 ? "" : "-" + year;
+  return {
+    profiles: "jupas-staging-profiles" + suffix,
+    active: "jupas-staging-active-profile-id" + suffix,
+    nav: "jupas-staging-nav" + suffix,
+  };
+}
+const profileKeys = storageKeys(admissionCycle);
+const legacyKeys = storageKeys(2026);
+function storedProfileKeys() {
+  return admissionCycle > 2026 && localStorage.getItem(profileKeys.profiles) === null ? legacyKeys : profileKeys;
+}
 const HAS_HASH_STATE = INITIAL_HASH_STATE !== null;
 const IS_SHARED_VIEW = INITIAL_HASH_STATE?.sharing === true && INITIAL_HASH_STATE.pickedCodes.length > 0;
 
@@ -74,7 +91,7 @@ const DEEP_LINK_CODE: string | null = (() => {
 // scroll position — instead of resetting to Step 1 at the top. sessionStorage:
 // survives a refresh, but a brand-new tab still starts fresh. Skipped for
 // shared links (those route to the share view, not the calculator).
-const NAV_KEY = "jupas-staging-nav";
+const NAV_KEY = profileKeys.nav;
 type NavSnapshot = {
   step?: 1 | 2 | 3;
   analysisOpen?: boolean;
@@ -100,6 +117,7 @@ const INITIAL_NAV: NavSnapshot = (() => {
 // (preview) mode – that would force the social ShareView over the AnalysisView.
 function initialShareIsOwn(profiles: Profile[]): boolean {
   if (!IS_SHARED_VIEW || !INITIAL_HASH_STATE) return false;
+  if (INITIAL_HASH_STATE.admissionCycle !== admissionCycle) return false;
   const incoming = encodeProfileHash(INITIAL_HASH_STATE.grades, INITIAL_HASH_STATE.pickedCodes, undefined, INITIAL_HASH_STATE.retakenSubjects);
   return profiles.some((p) => encodeProfileHash(p.grades || {}, p.pickedCodes ?? [], undefined, p.retakenSubjects) === incoming);
 }
@@ -124,7 +142,7 @@ function shouldShowWelcome(): boolean {
   if (HAS_HASH_STATE || DEEP_LINK_CODE) return false; // deep link / shared URL – go straight in
   try {
     if (localStorage.getItem(WELCOME_SEEN_KEY)) return false;
-    if (localStorage.getItem("jupas-staging-profiles")) return false; // returning user
+    if (localStorage.getItem(storedProfileKeys().profiles)) return false; // returning user
     if (localStorage.getItem("jupas-staging-grades")) return false; // legacy returning user
   } catch {
     // localStorage unavailable (private mode etc.) – treat as first visit.
@@ -229,6 +247,7 @@ function CalculatorApp() {
     if (initialShareIsOwn(profiles)) return null;
     return {
       id: "__preview__",
+      admissionCycle: INITIAL_HASH_STATE.admissionCycle,
       // Use the URL's profile name if present so the recipient sees
       // who sent it; fall back to a generic label otherwise.
       name: INITIAL_HASH_STATE.name || "Shared plan",
@@ -435,13 +454,15 @@ function CalculatorApp() {
         && stateGradesKeys.every((k) => state!.grades[k] === ownGrades[k]);
       const picksMatch = state!.pickedCodes.length === ownPicks.length
         && state!.pickedCodes.every((c, i) => c === ownPicks[i]);
-      if (incomingHash === ownHash || (gradesMatch && picksMatch)) {
+      const retakesMatch = JSON.stringify(state!.retakenSubjects ?? []) === JSON.stringify(own.retakenSubjects ?? []);
+      if (incomingHash === ownHash || (state!.admissionCycle === admissionCycle && gradesMatch && picksMatch && retakesMatch)) {
         setShareViewMode(null);
         setPreviewProfile(null);
         return;
       }
       setPreviewProfile({
         id: "__preview__",
+        admissionCycle: state!.admissionCycle,
         // Prefer the URL's encoded name. If absent (older URL, or
         // someone hand-typed one), fall back to a generic label.
         name: state!.name || (state!.sharing ? "Shared plan" : "URL preview"),
@@ -462,7 +483,33 @@ function CalculatorApp() {
     };
   }, []);
 
-  const pickedCount = pickedCodes.filter((c) => c !== null).length;
+  const currentCodes = useMemo(() => new Set(programmes.map(p => p.jupas_code)), [programmes]);
+  const unavailable = pickedCodes.flatMap((code, i) =>
+    code && currentCodes.size && !currentCodes.has(code) ? [`${slotLabel(i)} · ${code}`] : []);
+  const pickedCount = pickedCodes.filter((c) => c !== null).length - unavailable.length;
+  const sourceCycle = displayProfile.admissionCycle ?? admissionCycle;
+  const oldPlan = sourceCycle !== admissionCycle && (pickedCodes.length > 0 || Object.keys(grades).length > 0);
+  const noticeKey = JSON.stringify([displayProfile.id, sourceCycle, unavailable]);
+  const [dismissedPlan, setDismissedPlan] = useState("");
+  const planNotice = currentCodes.size && (oldPlan || unavailable.length > 0) && dismissedPlan !== noticeKey ? (
+    <aside className="filter-notice plan-notice" role="status">
+      {oldPlan && <p className="filter-notice-text">{t("app.planYear", { year: sourceCycle })}</p>}
+      {unavailable.length > 0 && <p className="filter-notice-text">{t("app.retiredPicks", { picks: unavailable.join(", ") })}</p>}
+      <div className="filter-notice-actions">
+        {!sharedViewActive && unavailable.length > 0 && (
+          <button type="button" className="filter-notice-link is-primary" onClick={() =>
+            setPickedCodes(current => trimTrailingNulls(current.map(code => code && currentCodes.has(code) ? code : null)))
+          }>{t("app.clearRetired")}</button>
+        )}
+        <button type="button" className="filter-notice-link" onClick={() => {
+          setDismissedPlan(noticeKey);
+          if (!sharedViewActive && oldPlan) {
+            setProfiles(items => items.map(p => p.id === displayProfile.id ? { ...p, admissionCycle } : p));
+          }
+        }}>{t("filters.uqNotice.dismiss")}</button>
+      </div>
+    </aside>
+  ) : null;
 
   // Always start at Step 1. (We used to auto-jump to Step 3 when a saved/linked
   // plan already had grades + programmes, and Step 2 when it had only grades –
@@ -571,8 +618,8 @@ function CalculatorApp() {
     // profile list shouldn't be mutated by just viewing a share.
     if (sharedViewActive) return;
     try {
-      localStorage.setItem("jupas-staging-profiles", JSON.stringify(profiles));
-      localStorage.setItem("jupas-staging-active-profile-id", activeProfileId);
+      localStorage.setItem(profileKeys.profiles, JSON.stringify(profiles));
+      localStorage.setItem(profileKeys.active, activeProfileId);
     } catch {
       // Keep the session usable even when storage is blocked.
     }
@@ -725,6 +772,7 @@ function CalculatorApp() {
     const newId = `profile-${Date.now()}`;
     const newProfile: Profile = {
       id: newId,
+      admissionCycle,
       name,
       grades: previewProfile.grades,
       pickedCodes: previewProfile.pickedCodes,
@@ -1202,7 +1250,7 @@ function CalculatorApp() {
   function addProfile(rawName: string) {
     const name = uniqueProfileName(rawName.trim() || `${t("profile.defaultName")} ${profiles.length + 1}`);
     const id = `profile-${Date.now()}`;
-    const newProfile: Profile = { id, name, grades: {}, pickedCodes: [] };
+    const newProfile: Profile = { id, name, grades: {}, pickedCodes: [], admissionCycle };
     setProfiles((prev) => [...prev, newProfile]);
     setActiveProfileId(id);
     setStep(1);
@@ -1227,10 +1275,13 @@ function CalculatorApp() {
     // localStorage anymore (the worker fetches it through the HTTP
     // cache), and theme is kept since it isn't profile data. Reload
     // to a clean app state.
-    localStorage.removeItem("jupas-staging-profiles");
-    localStorage.removeItem("jupas-staging-active-profile-id");
+    for (const year of [2026, 2027]) {
+      const keys = storageKeys(year);
+      localStorage.removeItem(keys.profiles);
+      localStorage.removeItem(keys.active);
+      try { sessionStorage.removeItem(keys.nav); } catch { /* best-effort */ }
+    }
     localStorage.removeItem("jupas-staging-grades"); // legacy pre-multi-profile key
-    try { sessionStorage.removeItem(NAV_KEY); } catch { /* best-effort */ } // don't restore into a wiped state
     window.location.href = window.location.origin + window.location.pathname;
   }
 
@@ -1433,6 +1484,7 @@ function CalculatorApp() {
             pickedCount={pickedCount}
             onGoToStep={(s) => { setStep(s); exitShareMode(); }}
           />
+          {planNotice}
           {savePreviewModal}
         </>
       );
@@ -1440,6 +1492,7 @@ function CalculatorApp() {
     return (
       <>
         <ShareView {...sharePageProps} />
+        {planNotice}
         {savePreviewModal}
       </>
     );
@@ -1732,7 +1785,7 @@ function CalculatorApp() {
   // which dodges the aria-hidden-with-focused-descendant warning we
   // were hitting when users clicked Hide/View-mode (focus would still
   // be on the clicked button at the moment the class flipped).
-  const previewBanner = sharedViewActive && !shareViewMode ? (
+  const previewBanner = sharedViewActive && (!shareViewMode || !pickedCount) ? (
     <>
       <div
         className={`preview-banner${previewBannerHidden ? " is-inactive" : ""}`}
@@ -1819,6 +1872,7 @@ function CalculatorApp() {
       <main className="app-shell layout-desktop">
         {header}
         {previewBanner}
+        {planNotice}
         {savePreviewModal}
         {uqNotice}
 
@@ -1866,6 +1920,7 @@ function CalculatorApp() {
       <div className="glass-veil" aria-hidden="true" />
       {header}
       {previewBanner}
+      {planNotice}
       {savePreviewModal}
       {uqNotice}
 
@@ -2306,14 +2361,14 @@ function loadProfiles(): Profile[] {
   // default profile from the URL state so they don't lose it.
   const hash = readHashState();
   if (hash && !hash.sharing && (Object.keys(hash.grades).length > 0 || hash.pickedCodes.length > 0)) {
-    return [{ id: "default", name: defaultProfileName(), grades: hash.grades, pickedCodes: hash.pickedCodes, retakenSubjects: hash.retakenSubjects }];
+    return [{ id: "default", admissionCycle: hash.admissionCycle, name: defaultProfileName(), grades: hash.grades, pickedCodes: hash.pickedCodes, retakenSubjects: hash.retakenSubjects }];
   }
-  return [{ id: "default", name: defaultProfileName(), grades: {}, pickedCodes: [] }];
+  return [{ id: "default", admissionCycle, name: defaultProfileName(), grades: {}, pickedCodes: [] }];
 }
 
 function loadLocalProfiles(): Profile[] {
   try {
-    const saved = localStorage.getItem("jupas-staging-profiles");
+    const saved = localStorage.getItem(storedProfileKeys().profiles);
     if (saved) {
       const profiles = sanitizeProfiles(JSON.parse(saved));
       if (profiles.length) return profiles;
@@ -2331,14 +2386,16 @@ function loadLocalProfiles(): Profile[] {
     console.error("Failed to load legacy grades", e);
   }
   if (Object.keys(grades).length > 0) {
-    return [{ id: "default", name: defaultProfileName(), grades, pickedCodes: [] }];
+    return [{ id: "default", admissionCycle: 2026, name: defaultProfileName(), grades, pickedCodes: [] }];
   }
   return [];
 }
 
 function sanitizeProfiles(rawProfiles: unknown): Profile[] {
   if (!Array.isArray(rawProfiles)) return [];
-  return rawProfiles.slice(0, 8).flatMap((profile, index) => {
+  // Local profiles can be added or imported without a count limit. Truncating
+  // this array would silently overwrite saved plans on the next storage sync.
+  return rawProfiles.flatMap((profile, index) => {
     if (!profile || typeof profile !== "object" || Array.isArray(profile)) return [];
     const candidate = profile as Partial<Profile>;
     const id = typeof candidate.id === "string" && candidate.id.trim() ? candidate.id.trim().slice(0, 80) : `profile-${index + 1}`;
@@ -2350,7 +2407,9 @@ function sanitizeProfiles(rawProfiles: unknown): Profile[] {
     const retaken = Array.isArray(candidate.retakenSubjects)
       ? [...new Set(candidate.retakenSubjects.filter((s): s is string => typeof s === "string" && s in grades))]
       : [];
-    return [{ id, name, grades, pickedCodes: picks, ...(retaken.length ? { retakenSubjects: retaken } : {}) }];
+    const previous = Number.isInteger(candidate.admissionCycle) ? candidate.admissionCycle : 2026;
+    return [{ id, name, grades, admissionCycle: !picks.length && !Object.keys(grades).length ? admissionCycle : previous,
+      pickedCodes: picks, ...(retaken.length ? { retakenSubjects: retaken } : {}) }];
   });
 }
 
@@ -2368,7 +2427,7 @@ function sanitizeStoredPickedCodes(raw: unknown[]): (string | null)[] {
 
 function loadActiveProfileId(profiles: Profile[]): string {
   try {
-    const saved = localStorage.getItem("jupas-staging-active-profile-id");
+    const saved = localStorage.getItem(storedProfileKeys().active);
     if (saved && profiles.some((p) => p.id === saved)) return saved;
   } catch {
     // Ignore storage failures.

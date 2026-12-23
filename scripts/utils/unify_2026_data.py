@@ -2,8 +2,15 @@ import json
 import os
 import pandas as pd
 import re
+import sys
+from pathlib import Path
 from datetime import datetime, timezone
 from bs4 import BeautifulSoup
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extraction"))
+from hkbu_apl_2026 import communication_weights
+from language_scales import conversion_table
+from provider_requirements import minimum as provider_minimum, thei_weights
 
 """
 JUPAS Data Unification Script (2026 Cycle)
@@ -71,6 +78,13 @@ with open(SUBJECT_MAPPING_FILE, encoding="utf-8") as f:
 # can never drift from what the calculator/UI consider valid subject names. ──
 with open(SUBJECTS_CANONICAL_FILE, encoding="utf-8") as f:
     SUBJECTS_REGISTRY = json.load(f)
+# Keep the same vocabulary as the 2026 grade picker. In particular B609
+# Film and Video Studies is a different course from B702 Film and Transmedia.
+SUBJECTS_REGISTRY["category_b"] = [
+    name for name in SUBJECTS_REGISTRY["category_b"]
+    if SUBJECTS_REGISTRY.get("category_b_available_from", {}).get(name, 0) <= 2026
+    and name not in SUBJECTS_REGISTRY.get("category_b_legacy_codes", {})
+]
 
 # LingU per-programme Category C (Other Language) weights, reverse-engineered from
 # LingU's official JUPAS calculator (scripts/extraction/lingu_calc_scrape.py). The
@@ -92,7 +106,10 @@ CANONICAL_SUBJECTS = set(
 )
 SUBJECT_TOKENS = set(SUBJECTS_REGISTRY["tokens"])  # {"Any", "*"}
 # alias (any spelling/abbreviation) -> canonical name
-SUBJECT_ALIASES = dict(SUBJECTS_REGISTRY["aliases"])
+SUBJECT_ALIASES = {
+    alias: name for alias, name in SUBJECTS_REGISTRY["aliases"].items()
+    if name not in SUBJECTS_REGISTRY.get("category_b_legacy_codes", {})
+}
 # one name -> several (M1/M2, bare "Combined Science")
 SUBJECT_EXPANSIONS = dict(SUBJECTS_REGISTRY["expansions"])
 
@@ -403,11 +420,11 @@ def _polyu_catc_canonical(name):
             return canon
     return None
 
-def parse_polyu_weights_string(w_str):
+def parse_polyu_weights_string(w_str, *, include_apl=False):
     """Parse PolyU compact string format: 'Subj (W=X, CatY); ...'. Cat A → canonical
     Cat-A key; a Cat C Other Language → canonical Cat C key (keeping PolyU's explicit
-    per-programme language weight); Cat B and Cat-C ApL/vocational rows are skipped
-    (weighted separately by apply_apl_policy)."""
+    per-programme language weight). The 2025 ApL list comes from the SW PDFs.
+    Retain 2026 Category B rows for entry rules when using the compact fallback."""
     if not w_str or w_str in ["", "--", "-"]: return {}
     weights = {}
     for p in w_str.split(';'):
@@ -424,7 +441,8 @@ def parse_polyu_weights_string(w_str):
                 weights[canon] = weight  # explicit Other-Language weight, canonicalized
             # else: ApL/vocational or unmodelled language — not scored via subject_weights
         elif cat == 'B':
-            continue  # ApL — apply_apl_policy assigns its weight
+            if include_apl:
+                weights[name] = weight
         else:
             weights[normalize_subject(name)] = weight  # Cat A (or unlabelled → treat as Cat A)
     return weights
@@ -456,7 +474,12 @@ def get_conversion_table(institution, is_medicine=False):
         }
         cat_c = {"A": 5.0, "B": 4.0, "C": 3.0, "D": 2.0, "E": 1.0}
         
-    return {"category_a": table, "category_c": cat_c}
+    result = {"category_a": table, "category_c": cat_c}
+    if is_medicine:
+        # CUHK 2026 handbook, p.10. Exact language grades take precedence
+        # over the university-wide table, including for historical scores.
+        result["category_c_by_language"] = conversion_table("CUHK", medicine=True)["category_c_by_language"]
+    return result
 
 def _parse_additive_count(f, institution):
     """Base subject count for institutions whose '+'-separated formula text is
@@ -595,7 +618,7 @@ def extract_logic_from_formula(formula_text, institution=None):
         f_core = re.sub(r'\bMaths?\s*/\s*M1\s*/\s*M2\b', '', f_core, flags=re.IGNORECASE)
         if re.search(r'\bEng(?:lish)?\b', f_core, re.IGNORECASE):
             compulsory.append("English Language")
-        if re.search(r'\bMaths?\b', f_core, re.IGNORECASE):
+        if re.search(r'\b(?:Maths?|Mathematics(?!\s+Extended))\b', f_core, re.IGNORECASE):
             compulsory.append("Mathematics (Compulsory Part)")
         if re.search(r'\bM1\b|\bM2\b', f_core, re.IGNORECASE):
             compulsory.append("Mathematics Extended Part (Module 1 or 2)")
@@ -657,15 +680,34 @@ def _has_2025_history(obj):
     s = obj.get("scores_2025") or {}
     return any(s.get(k) is not None for k in ("median", "lq", "uq", "mean", "expected_score"))
 
-def compute_year_changes(obj):
+def _weight_view_for_diff(obj, year):
+    """Compare the same CUHK rule across its two source representations."""
+    weights = dict(obj.get(f"subject_weights_{year}") or {})
+    pools = obj.get(f"best_of_weights_{year}") or []
+    modules = {_ME["module_1"], _ME["module_2"]}
+    if obj.get("institution") == "CUHK":
+        # An applicant can take only one module. A standalone count-one
+        # M1/M2 pool therefore gives the same premium as a weight on each.
+        # Never flatten a competing pool or alter the rules used for scoring.
+        for pool in pools:
+            if (pool.get("count") == 1 and set(pool["subjects"]) == modules
+                    and not pool.get("slot") and modules.isdisjoint(weights)
+                    and all(modules.isdisjoint(p["subjects"]) for p in pools if p is not pool)):
+                weights.update(dict.fromkeys(modules, pool["weight"]))
+                pools = [p for p in pools if p is not pool]
+                break
+    return weights, pools
+
+
+def compute_year_changes(obj, cityu_was_three_core=False):
     """Noise-filtered structured diff of 2025 vs 2026 scoring. Returns
     {weighting_changed, formula_changed, items:[…]} or None when the programme
     isn't year-comparable or nothing meaningful changed."""
     if not _has_2025_history(obj):
         return None
 
-    w25 = obj.get("subject_weights_2025") or {}
-    w26 = obj.get("subject_weights_2026") or {}
+    w25, pools25 = _weight_view_for_diff(obj, "2025")
+    w26, pools26 = _weight_view_for_diff(obj, "2026")
     items = []
 
     # 1) Weighting: effective weight (absent ⇒ ×1) of a trusted DSE subject differs.
@@ -682,7 +724,7 @@ def compute_year_changes(obj):
             (tuple(sorted(p.get("subjects", []))), p.get("count"), p.get("weight"))
             for p in (pools or [])
         )
-    if _pool_key(obj.get("best_of_weights_2025")) != _pool_key(obj.get("best_of_weights_2026")):
+    if _pool_key(pools25) != _pool_key(pools26):
         items.append({"type": "pool"})
 
     weighting_changed = any(it["type"] in ("weighting", "pool") for it in items)
@@ -694,6 +736,15 @@ def compute_year_changes(obj):
         items.append({"type": "formula_count", "from_id": fid25, "to_id": fid26})
 
     # 3) Compulsory-inclusion change — text-authoritative institutions only.
+    if cityu_was_three_core:
+        # The current CityU score and the recalculated historical score use
+        # the same formula. Recover the actual rule change from the archived
+        # 2025 table before the comparison view hides that distinction.
+        current = {s for c in obj["calculation_constraints"] if c["type"] == "compulsory_subjects"
+                   for s in c["subjects"]}
+        for subj in SUBJECTS_REGISTRY["core"][:3]:
+            if subj not in current:
+                items.append({"type": "compulsory_removed", "subject": subj})
     if obj.get("institution") in _COMPULSORY_TEXT_INSTITUTIONS:
         f25 = str(obj.get("formula_2025") or "").strip()
         f26 = str(obj.get("formula_2026") or "").strip()
@@ -1064,6 +1115,7 @@ def build_hkbu_elective(grade, constraint, default_cat_a=False):
         "count": 1,
         "subjects": subjs,
         "grade": str(grade).strip("#"),
+        **({"exclude_m1_m2": True} if default_cat_a else {}),
         "note": constraint or ("Category A subject (excluding M1/M2)" if default_cat_a else "")
     }
 
@@ -1183,7 +1235,10 @@ CURATED_PROGRAMME_RULES = {
     "JS2120": {"verified": "2026 · HKBU", "category_c_policy": "none"},
     "JS2410": {"verified": "2026 · HKBU", "category_c_policy": "none"},
     "JS2420": {"verified": "2026 · HKBU", "category_c_policy": "none"},
-    # CUHK electives Category-A-only (Cat C can't satisfy an elective; otherwise still scored):
+    # PolyU Nursing and CUHK Category-A-only electives. A language can
+    # still contribute to the score after meeting the entry requirements.
+    "JS3337": {"verified": "2026 · PolyU two Category A electives", "category_c_policy": "elective_cat_a_only"},
+    "JS3648": {"verified": "2026 · PolyU two Category A electives", "category_c_policy": "elective_cat_a_only"},
     "JS4550": {"verified": "2026 · CUHK footnote", "category_c_policy": "elective_cat_a_only"},
     "JS4601": {"verified": "2026 · CUHK footnote", "category_c_policy": "elective_cat_a_only"},
     "JS4648": {"verified": "2026 · CUHK footnote", "category_c_policy": "elective_cat_a_only"},
@@ -1203,30 +1258,6 @@ CURATED_PROGRAMME_RULES = {
     "JS1805": {"verified": "2026 · CityU Entrance Req PDF remark", "category_c_policy": "elective_cat_a_only"},
     "JS1806": {"verified": "2026 · CityU Entrance Req PDF remark", "category_c_policy": "elective_cat_a_only"},
     "JS1807": {"verified": "2026 · CityU Entrance Req PDF remark", "category_c_policy": "elective_cat_a_only"},
-    # HKU: Category C is counted in the score ONLY where the programme's scoring
-    # formula carries the "a" ("may include M1/M2 or Cat C, whichever higher") or
-    # "c" ("may include M1/M2 and Cat C") footnote. The 30 programmes below carry
-    # NO such footnote, so Cat C must be dropped from the Best-N score — but HKU
-    # still accepts a Cat C language toward the "Any" elective for eligibility, so
-    # this is "score_excluded" (score-only), NOT "none". VLM-verified page-by-page
-    # against HKU-JUPAS-Admissions-Information-2026.pdf (all 5 formula tables); the
-    # remaining 27 HKU programmes DO carry the a/c footnote and keep Cat C. ("b" is
-    # unrelated — it only defines "Sci Subject" = Bio/Chem/Physics.)
-    **{code: {"verified": "2026 · HKU JUPAS Admissions PDF — no a/c Cat-C footnote on scoring formula",
-              "category_c_policy": "score_excluded"}
-       for code in (
-        "JS6078", "JS6406",                                              # Law
-        "JS6298",                                                        # Arts (BASc AI&DataSc)
-        "JS6755", "JS6767", "JS6781", "JS6793", "JS6808",                # Business School
-        "JS6846", "JS6860", "JS6884", "JS6896",                          #   (all 9)
-        "JS6107",                                                        # Dentistry (BDS)
-        "JS6119", "JS6157",                                              # Education
-        "JS6456", "JS6494", "JS6626", "JS6949",                          # Medicine (MBBS/Pharmacy/…)
-        "JS6688", "JS6858", "JS6901",                                    # Science
-        "JS6810",                                                        # Social Sciences (Govt&Laws)
-        "JS6200", "JS6224", "JS6248", "JS6729", "JS6779", "JS6999",      # Computing & Data Science
-        "JS6602",                                                        # Innovation (BSc IT)
-       )},
     # — Extra admission gate (stable rule) —
     "JS4502": {  # CUHK MBChB-GPS — total >= 40 in 6 with 5** in any 4
         "verified": "2026 · CUHK MBChB-GPS Note 3",
@@ -1307,6 +1338,18 @@ _APL_SURFACE.update({a: c for a, c in SUBJECT_ALIASES.items() if c in _CAT_B_SET
 
 
 _APL_SURFACE_LC = {k.lower(): v for k, v in _APL_SURFACE.items()}
+
+# JS3240 abbreviates the three Vocational English titles. Keep the picker
+# spelling for active subjects and preserve the identity of legacy B609
+# in the source weights even though the 2026 picker cannot select it.
+_POLYU_APL_NAMES = {
+    name.replace("Applied Learning", "ApL", 1): name
+    for name in sorted(_CAT_B_SET) if name.startswith("Applied Learning (Vocational English) - ")
+}
+_POLYU_APL_NAMES.update({
+    alias: name for alias, name in SUBJECTS_REGISTRY["aliases"].items()
+    if name in SUBJECTS_REGISTRY.get("category_b_legacy_codes", {})
+})
 
 
 def _apl_lookup(s):
@@ -1390,6 +1433,7 @@ def apply_apl_policy(programmes):
     # JUPAS calculator (recognition is per-programme × per-subject; "_meta" holds the
     # derived conversion — Attained ≡ L3 — and the ×1.0 weight / max-1 rule).
     lingu_apl = _load_apl_ref("Reference(2026)/LingU/lingu_apl.json", "LingnanU ApL kept none")
+    thei_apl = json.loads(Path("Reference(2026)/SSSDP/thei_apl_2026.json").read_text(encoding="utf-8"))
 
     counts = {"any": 0, "none": 0, "restricted": 0}
     for p in programmes:
@@ -1441,10 +1485,17 @@ def apply_apl_policy(programmes):
 
         elif inst == "PolyU":
             entry = polyu_apl.get(code)
+            for year in (2025, 2026):
+                weights = p.get(f"subject_weights_{year}") or {}
+                for short, name in _POLYU_APL_NAMES.items():
+                    if short in weights:
+                        if name in weights and weights[name] != weights[short]:
+                            raise ValueError(f"{code}: conflicting {year} weights for {name}")
+                        weights[name] = weights.pop(short)
             wmap = {}
             if entry:
                 for nm, wt in (entry.get("apl") or {}).items():
-                    c = canon_apl(nm)
+                    c = canon_apl(_POLYU_APL_NAMES.get(nm, nm))
                     if c:
                         wmap[c] = max(wmap.get(c, 0), wt)
             if not wmap:
@@ -1455,6 +1506,15 @@ def apply_apl_policy(programmes):
                 if isinstance(w25, dict):
                     for s, wt in wmap.items():  # ApL weighted on PolyU's own 5/7/10 scale
                         w25[s] = wt
+            # For entrance and current-year scoring PolyU accepts one relevant
+            # course at Distinction I or above. Its 2026 calculator selects
+            # courses from the same Category B rows as the 2026 SW PDFs.
+            # Historical comparisons retain the original list above.
+            entry_policy = sorted(_CAT_B_SET.intersection(p.get("subject_weights_2026") or {})) or "none"
+            if entry_policy != policy:
+                p["entry_apl_policy"] = entry_policy
+            else:
+                p.pop("entry_apl_policy", None)
 
         elif inst == "HKBU":
             entry = hkbu_apl.get(code)
@@ -1477,13 +1537,30 @@ def apply_apl_policy(programmes):
             policy, max_n, min_lvl = "any", 2, "attained"  # up to 2; bare Attained = L2
 
         elif inst == "SSSDP":
-            m = re.match(r"Offered by ([^:]+):", p.get("name_en") or "")
-            off = m.group(1).strip() if m else ""
-            if off == "HKMU":
+            if code in {"JSSA01", "JSSA03", "JSSC02", "JSST01"}:
+                policy = "none"
+            elif code.startswith("JSST"):
+                # The 2025 TWC table gives no ApL points. The 2026
+                # entrance rules recognise ApL, including the named
+                # Health Care Practice alternative in JSST03.
+                policy = "none"
+                p.update(entry_apl_policy="any", entry_apl_max=1, entry_apl_min_level="attained")
+            elif code.startswith(("JSSU", "JSSA")):
                 policy, max_n, min_lvl = "any", 2, "attained"
-            elif off == "HKSYU":
-                policy, max_n, min_lvl = "any", 1, "dist1"   # Shue Yan rejects bare "Attained"
-            else:                                            # SFU/THEi/HSUHK/TWC/UOWCHK/HKCHC
+            elif code.startswith("JSSV"):
+                # The 2025 scores table uses four cores and one elective.
+                # Keep that historical policy. The THEi pages linked from
+                # the 2026 JUPAS listing name relevant courses for entry.
+                policy, max_n, min_lvl = "any", 1, "attained"
+                courses = thei_apl[code]["apl_policy"]
+                if courses != "any":
+                    accepted = sorted(_CAT_B_SET.intersection(courses))
+                    if not accepted:
+                        raise ValueError(f"{code}: no THEi courses in 2026 subject registry")
+                    p["entry_apl_policy"] = accepted
+            elif code.startswith("JSSY"):
+                policy, max_n, min_lvl = "any", 1, "dist1"
+            else:
                 policy, max_n, min_lvl = "any", 1, "attained"
 
         else:
@@ -1507,6 +1584,19 @@ def apply_apl_policy(programmes):
     # canonical ApL subjects at ×1.5, in both the 2025 and 2026 weight maps.
     _ew_n = 0
     by_code = {p.get("jupas_code"): p for p in programmes}
+    if "JS2310" in by_code:
+        # The Faculty of Communication lists two separate score columns for
+        # JS2310 and JS2370. Only the former has weights greater than one.
+        communication, _ = communication_weights(hkbu_apl)
+        for code, weights in communication.items():
+            if code not in by_code:
+                continue
+            p = by_code[code]
+            active = {name: w for name, w in weights.items() if name in _CAT_B_SET}
+            if not isinstance(p["apl_policy"], list) or not active.keys() <= set(p["apl_policy"]):
+                raise ValueError(f"{code}: weighted courses disagree with the 2026 eligible ApL list")
+            p["subject_weights_2026"].update(active)
+
     for code, entry in eduhk_apl_w.items():
         p = by_code.get(code)
         if not p:
@@ -1524,6 +1614,20 @@ def apply_apl_policy(programmes):
                 continue
             for k in [k for k in w if "Specified ApL" in k]:
                 del w[k]
+            if code in ("JS8007", "JS8013") and (
+                yr == "2026" or p.get("score_basis") == "eduhk_2026_recalculated"
+            ):
+                # EdUHK 2026 ApL recognition table, pp.1–2. One best
+                # subject shares the weighting across Categories A and B.
+                # The recalculated benchmark also uses these rules in its
+                # 2025 scoring fields. The original 2025 weights are stored
+                # separately under *_2025_official for display.
+                pools = f"best_of_weights_{yr}"
+                pool, = p[pools]
+                if pool["count"] != 1 or pool["weight"] != 1.5:
+                    raise ValueError(f"{code}: review the single EdUHK ×1.5 pool")
+                p[pools] = [dict(pool, subjects=[*pool["subjects"], *subs])]
+                continue
             for s in subs:
                 w[s] = 1.5
         _ew_n += 1
@@ -1591,6 +1695,106 @@ def apply_baselines(obj):
         reqs["elect2"] = {"count": 1, "subjects": ["Any"], "grade": str(current_val or b["e_grade"]).strip("# "), "note": "University Baseline" if not current_val else ""}
 
     return obj
+
+
+def apply_elective_routes(obj):
+    """Interpret 2026 entry footnotes after the base subjects and OR routes."""
+    code = obj["jupas_code"]
+    req = obj["min_requirements_2026"]
+    if code == "JS8507":
+        # EdUHK 2026 entrance requirements, pp. 1–2. The HD requires
+        # Chinese and English plus any three qualifying other subjects.
+        # Maths and CSD each count as one. CSD carries no points.
+        source = obj["jupas_requirements"]
+        if ({r["subject"]: r["min_level"] for r in source["programme_core"]}
+                != {"CHINESE LANGUAGE": "2", "ENGLISH LANGUAGE": "2"}
+                or [(r["subject"], r["min_level"]) for r in source["programme_electives"]]
+                != [("ANY 3 SUBJECTS Note", "2")]):
+            raise ValueError("Review the JS8507 diploma requirements")
+
+        def route(count, **other):
+            return {"chi": "2", "eng": "2", **other,
+                    "elect1": {"count": count, "subjects": ["Any"], "grade": "2"}}
+
+        obj["min_requirements_2026"] = {
+            **route(1, math="2", csd="A"),
+            "alternatives": [route(2, math="2"), route(2, csd="A"), route(3)],
+            "conditional_remarks": ("Chinese and English plus three other subjects. Mathematics and CSD "
+                                    "may each count towards the three. CSD carries no score."),
+        }
+        return
+    if obj["institution"] not in ("HKU", "CUHK"):
+        return
+
+    if code == "JS6602":
+        # The HKU handbook names the umbrella subject. JUPAS explicitly
+        # names both strands in both alternatives, with the same minimum.
+        strands = [s for s in SUBJECTS_REGISTRY["category_a"] if s.startswith("Technology and Living (")]
+        rows = obj["jupas_requirements"]["programme_electives"]
+        if len(strands) != 2 or any(not any(r["subject"] == s.upper() and r["min_level"] == "4"
+                                           for r in rows) for s in strands):
+            raise ValueError("Review JS6602 Technology and Living alternatives")
+        pool = req["elect1"]["subjects"]
+        pool.extend(s for s in strands if s not in pool)
+
+    # The general entrance requirements allow one module OR a language to
+    # fill the second place. At least one ordinary academic elective must
+    # be present even on routes explicitly requiring extended Mathematics.
+    modules = [_ME["module_1"], _ME["module_2"]]
+    academic = {"subjects": ["CategoryA"], "exclude_m1_m2": True}
+    for choice in [req, *req.get("alternatives", [])]:
+        first, second = choice["elect1"], choice["elect2"]
+        if first["subjects"] == ["Any"]:
+            first.update(academic)
+        elif set(first["subjects"]) == set(modules) and second["subjects"] == ["Any"]:
+            second.update(academic)
+        elif (set(modules) <= set(first["subjects"]) and second["subjects"] == ["Any"]
+              and obj.get("category_c_policy") != "elective_cat_a_only"):
+            # Science + language and module + science both work. Splitting
+            # the route avoids accepting a module + language together.
+            if choice is not req or "alternatives" in req:
+                raise ValueError(f"Review nested elective routes for {code}")
+            req["alternatives"] = [{**choice, "elect1": {**first, "subjects": modules},
+                                    "elect2": {**second, **academic}}]
+            first["subjects"] = [s for s in first["subjects"] if s not in modules]
+
+
+def apply_provider_rules(obj, detail):
+    """2026 entrance rules and the 2025 SSSDP tables, pp. 2–13.
+
+    SSSDP is a funding scheme. In particular, counting the five best
+    subjects does not imply a minimum of two elective passes for entry.
+    """
+    code = obj["jupas_code"]
+    obj["min_requirements_2026"] = provider_minimum(code, detail)
+    scale = obj["score_conversion_table"]["category_a"]
+    if code.startswith(("JS9", "JSSU", "JSSA", "JSST", "JSSW")):
+        scale["1"] = 0
+    if code.startswith(("JSST", "JSSV", "JSSY")):
+        scale.update({"attained": 2, "Attained": 2, "A": 2})
+    if code in ("JSSA01", "JSSA03") or code.startswith("JSST"):
+        obj["category_c_policy"] = "none"
+    elif code.startswith(("JSSC", "JSSH", "JSSW")):
+        # An Other Language may satisfy the elective. The comparison
+        # tables do not give points for these languages.
+        obj["category_c_policy"] = "score_excluded"
+
+    if code.startswith("JSSV") or code == "JSSC02":
+        cores = SUBJECTS_REGISTRY["core"]
+        thei = code.startswith("JSSV")
+        formula = "Chinese + English + Mathematics + " + ("CSD + " if thei else "") + "Best 1 Elective"
+        for year in (2025, 2026):
+            obj[f"formula_{year}"] = formula
+            obj[f"formula_{year}_id"] = "best5" if thei else "best4"
+        obj["calculation_constraints"] = [
+            {"type": "compulsory_subjects", "subjects": cores if thei else cores[:3], "description": formula}
+        ]
+        if thei:
+            # The 2026 JUPAS listing adds a PE multiplier for sports
+            # courses. The 2025 average table gives no multiplier.
+            obj["subject_weights_2026"] = thei_weights(code, detail)
+            if not _has_2025_history(obj):
+                obj["subject_weights_2025"] = obj["subject_weights_2026"].copy()
 
 
 def parse_shared_quota(raw_text):
@@ -1790,6 +1994,7 @@ def unify_data():
                     hku_extra_map[code] = parse_hku_extra_info(h_html)
 
     unified_map = {}
+    cityu_three_core_to_best_five = set()
 
     # 2. Iterate through institutions
     for school_key, path in FILES.items():
@@ -1867,8 +2072,11 @@ def unify_data():
                 # `score_formula` is the precise statement ("Best 5 Subjects (includes
                 # English Language, Mathematics)") — prefer it over `calc_mode_text`
                 # ("Best 5 Subjects"), which drops the compulsory-cores clause and
-                # otherwise contradicts the structured display (e.g. JS1000). CityU
-                # formulas are stable year-over-year, so use it for both years.
+                # otherwise contradicts the structured display (e.g. JS1000).
+                # CityU recalculated the published comparison with the new rule.
+                old_formula = (entry.get("subject_weights_2025") or {}).get("subjects_included", "")
+                if old_formula == "3 core + 2 elective subjects" and entry.get("calc_mode") == "best5":
+                    cityu_three_core_to_best_five.add(code)
                 _city_sf = entry.get('score_formula')
                 obj["formula_2025"] = _city_sf or entry.get('subject_weights_2025', {}).get('subjects_included') or entry.get('calc_mode_text')
                 obj["formula_2026"] = _city_sf or entry.get('calc_mode_text')
@@ -2072,9 +2280,12 @@ def unify_data():
 
                 # Detect CUHK "Max Weighted" constraints
                 if "maximum of 3 subjects will be weighted heavier" in obj["remarks"]:
+                    # JS4601. The CUHK calculator caps the three largest
+                    # contributions after weighting, including module results.
                     obj["calculation_constraints"].append({
                         "type": "max_weighted_subjects",
                         "limit": 3,
+                        "order": "weighted_score",
                         "description": "A maximum of 3 subjects will be weighted heavier in the total score of Best 5 subjects"
                     })
                 
@@ -2155,6 +2366,23 @@ def unify_data():
                 formula_26 = entry.get('formula_2026')
                 obj["formula_2025"] = formula_25
                 obj["formula_2026"] = formula_26
+
+                # af_2025_HKU.pdf p.1 and the 2026 calculator. Footnote a
+                # (#) awards one slot to the better of M1/M2 and Category C.
+                # Footnote c (%) permits both. With neither footnote the
+                # language can still meet an elective entry requirement.
+                note_a = formula_25.startswith("a ")
+                note_c = formula_25.startswith("c ")
+                if note_a != ("#" in formula_26) or note_c != ("%" in formula_26 or code == "JS6248"):
+                    raise ValueError(f"{code}: review HKU language footnotes for both years")
+                if note_a:
+                    obj["calculation_constraints"].append({"type": "best_of_math_extended_or_category_c"})
+                elif not note_c:
+                    obj["category_c_policy"] = "score_excluded"
+                elif "%" not in formula_26:
+                    # JS6248 lost footnote c in 2026. Keep the comparison
+                    # against the earlier intake on its original rules.
+                    obj["entry_category_c_policy"] = "score_excluded"
                 
                 # Parse Weights from subject_weight field
                 sw_text = entry.get('subject_weight')
@@ -2209,6 +2437,10 @@ def unify_data():
                                   {"count": 1, "weight": 2.0,
                                    "subjects": ["Biology", "Chemistry", "Physics"]}):
                         obj["best_of_weights_2026"].append(dict(_pool))
+                        obj["calculation_constraints"].append({
+                            "type": "compulsory_subject_pool", "count": 1,
+                            "subjects": _pool["subjects"], "reserve": True,
+                        })
                     print("  [fix] HKU JS6858: added best-of ×2 pools for Math/M1/M2 "
                           "and Bio/Chem/Physics (empty subject_weight scrape)")
 
@@ -2462,6 +2694,15 @@ def unify_data():
                 if _hk_pool and obj["min_requirements_2026"].get("elect1"):
                     obj["min_requirements_2026"]["elect1"]["subjects"] = _hk_pool
                     obj["min_requirements_2026"]["elect1"]["note"] = str(_hk_spec).strip()
+                # HKUST 2026 requirements, ∆ footnote. Only these two courses
+                # accept a language at score 3+ as the second elective.
+                # The separate sixth-subject scoring rule is more permissive.
+                if code in {"JS5411", "JS5812"}:
+                    obj["min_requirements_2026"]["elect1"]["subjects"] = [
+                        "CategoryA", "Mathematics Extended Part (Module 1 or 2)"
+                    ]
+                else:
+                    obj["category_c_policy"] = "elective_cat_a_only"
 
             elif school_key == "PolyU":
                 formula_text = entry.get('calculation_mechanism')
@@ -2475,7 +2716,8 @@ def unify_data():
                         s_val = float(w.get('Subject Weighting', 1.0))
                         obj["subject_weights_2026"][s_name] = s_val
                 else:
-                    obj["subject_weights_2026"] = parse_polyu_weights_string(entry.get('weights_2026'))
+                    obj["subject_weights_2026"] = parse_polyu_weights_string(
+                        entry.get('weights_2026'), include_apl=True)
                 obj["subject_weights_2026_raw"] = entry.get('weights_2026')
 
                 # Weights 2025
@@ -2611,7 +2853,9 @@ def unify_data():
                 obj["min_requirements_2026"] = {
                     "chi": entry.get('min_chi'),
                     "eng": entry.get('min_eng'),
-                    "math": entry.get('min_math'),
+                    # Lingnan 2026 entrance table p.2 and the JUPAS Data
+                    # Science programme table raise the general minimum.
+                    "math": "3" if code == "JS7225" else entry.get('min_math'),
                     "csd": entry.get('min_csd'),
                     "elect1": build_generic_elective(entry.get('min_elect1'), entry.get('elect1_constraint')),
                     "elect2": build_generic_elective(entry.get('min_elect2'))
@@ -2806,6 +3050,10 @@ def unify_data():
 
             # Assign conversion table
             is_med = (code in ["JS4501", "JS4502"])
+            if is_med:
+                # CUHK admissions table p.10, Note 4. The half-module
+                # adjustment is independent of the two required electives.
+                obj["min_requirements_2026"]["elect2"]["exclude_m1_m2"] = True
             obj["score_conversion_table"] = get_conversion_table(obj["institution"], is_medicine=is_med)
 
             if school_key == "HKBU":
@@ -2956,8 +3204,8 @@ def unify_data():
 
     # 4b-i½. VLM-verified CUHK weight/score corrections. CUHK's coded API `weight`
     # feed is sometimes STALE relative to the official booklet (e.g. JS4903 still
-    # returns English x2 for 2026 though the booklet removed it; JS4428's elective
-    # pool dropped x1.5 -> x1.25), and a few programmes changed their scoring formula
+    # returns English x2 for 2026 though the booklet removed it), and a few
+    # programmes changed their scoring formula
     # for 2026 while CUHK published 2025 admission scores RECALCULATED with the new
     # formula (e.g. JS4725). The authoritative source is the "Useful Information for
     # JUPAS Applicants" booklet, transcribed via the VLM workflow — NOT the PDF text
@@ -3009,53 +3257,10 @@ def unify_data():
             _sssdp_n += 1
         print(f"SSSDP score corrections applied: {_sssdp_n} programme(s)")
 
-    # 4a4. SSSDP programme-specific entrance requirements. Our per-school SSSDP
-    # feed carries no requirement data, so SSSDP requirements come from the
-    # universal baseline — which misses the few programmes with a specific
-    # elective-subject pool (and one core-level difference). These are transcribed
-    # from the JUPAS per-programme pages already scraped into
-    # jupas_requirements.programme_electives; a full 57-programme comparison found
-    # only these to differ. Source: Reference(2026)/SSSDP/sssdp_requirement_corrections.json.
-    _sssdp_req_path = "Reference(2026)/SSSDP/sssdp_requirement_corrections.json"
-    if os.path.exists(_sssdp_req_path):
-        with open(_sssdp_req_path, encoding="utf-8") as _srf:
-            _sssdp_req = json.load(_srf)
-        _sssdp_req_n = 0
-        for _code, _fix in _sssdp_req.items():
-            if _code.startswith("_"):
-                continue
-            _obj = unified_map.get(_code)
-            if not _obj:
-                print(f"  WARNING: SSSDP requirement correction for {_code} but no such programme")
-                continue
-            _mr = _obj.setdefault("min_requirements_2026", {})
-            for _k, _v in _fix.items():
-                if _k in ("chi", "eng", "math", "csd"):
-                    _mr[_k] = _v
-                elif _k == "elect1":
-                    _mr["elect1"] = {
-                        "count": _v.get("count", 1),
-                        "subjects": [normalize_subject(_s) for _s in _v["subjects"]],
-                        "grade": str(_v["grade"]),
-                        "note": "",
-                    }
-                elif _k == "formula" and _v == "3C1X":
-                    # 3-core + best-1-elective (Best 4), CSD not scored. SSSDP's
-                    # universal baseline defaults every programme to Best-5; only
-                    # JSSC02 is Best-4. parseFormulaCount ignores SSSDP, so the
-                    # count is driven by formula_id=best4; compulsory Chi/Eng/Math
-                    # force the three cores (CSD "Attained"=0 never enters best-4).
-                    for _yr in ("2025", "2026"):
-                        _obj[f"formula_{_yr}"] = "Chinese + English + Mathematics + Best 1 Elective"
-                        _obj[f"formula_{_yr}_id"] = "best4"
-                    _core = {"type": "compulsory_subjects",
-                             "subjects": ["Chinese Language", "English Language", "Mathematics (Compulsory Part)"],
-                             "description": "3 core subjects + best 1 elective (Best 4); CSD not scored"}
-                    _cc = _obj.setdefault("calculation_constraints", [])
-                    if _core not in _cc:
-                        _cc.append(_core)
-            _sssdp_req_n += 1
-        print(f"SSSDP requirement corrections applied: {_sssdp_req_n} programme(s)")
+    # 4a4. Apply the individual provider rules after the generic baseline.
+    for _code, _obj in unified_map.items():
+        if _obj["institution"] in ("SSSDP", "HKMU"):
+            apply_provider_rules(_obj, jupas_detail_map[_code])
 
     # 4b-i-hku. HKU footnote WEIGHTING-n pools. The HKU formula-text scrape
     # references "with WEIGHTING n" but does NOT carry the pool composition (it
@@ -3204,7 +3409,13 @@ def unify_data():
                 continue
             _obj = unified_map.get(_code)
             if _obj and _spec.get("alternatives"):
-                _obj.setdefault("min_requirements_2026", {})["alternatives"] = _spec["alternatives"]
+                _minimum = _obj.setdefault("min_requirements_2026", {})
+                _minimum["alternatives"] = _spec["alternatives"]
+                if _code == "JS1202":
+                    # CityU 2026 entrance requirements, p.4: both routes require
+                    # Chemistry. The source calculator's Maths-3 pool mixed up
+                    # the Biology + Physics and Physics + Chemistry combinations.
+                    _minimum["elect2"]["subjects"] = list(_spec["alternatives"][0]["elect1"]["subjects"])
                 _or_n += 1
         print(f"OR-alternative requirements applied: {_or_n} programme(s)")
 
@@ -3298,9 +3509,25 @@ def unify_data():
     # surfaced as header pills + a "what changed" panel in the DetailPanel.
     _yc_count = 0
     for _obj in unified_map.values():
-        yc = compute_year_changes(_obj)
+        # HKBU grade profiles and PolyU's ranked offers can have a larger
+        # lower-quarter score than the midpoint. Preserve those source values
+        # for audit, but use only the comparable official mean for score bands.
+        _scores = _obj.get("scores_2025") or {}
+        if (all(_scores.get(k) is not None for k in ("lq", "median", "mean"))
+                and _scores["lq"] > _scores["median"]):
+            _obj["comparison_mean_only"] = True
+        yc = compute_year_changes(_obj, _obj["jupas_code"] in cityu_three_core_to_best_five)
         if yc:
             _obj["year_changes"] = yc
+            # A 2026 formula can drop a compulsory subject without changing
+            # the 2025 comparison. Keep the original constraints intact.
+            if _obj["institution"] in _COMPULSORY_TEXT_INSTITUTIONS and any(
+                    item["type"].startswith("compulsory_") for item in yc["items"]):
+                required = extract_logic_from_formula(_obj["formula_2026"], _obj["institution"])["compulsory"]
+                view = [c for c in _obj["calculation_constraints"] if c["type"] != "compulsory_subjects"]
+                if required:
+                    view.append({"type": "compulsory_subjects", "subjects": required})
+                _obj["entry_constraints"] = view
             _yc_count += 1
     print(f"Year-over-year changes flagged: {_yc_count} programme(s)")
 
@@ -3555,6 +3782,9 @@ def unify_data():
     final_unified = list(unified_map.values())
 
     apply_curated_overrides(final_unified)
+
+    for programme in final_unified:
+        apply_elective_routes(programme)
 
     apply_apl_policy(final_unified)
 

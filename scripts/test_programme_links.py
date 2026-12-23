@@ -26,9 +26,13 @@ def check_link(browser, base_url, layout, width):
         expect(detail).to_have_count(0)
 
         # With existing picks, Back returns to their comparison instead.
-        page.evaluate('''localStorage.setItem("jupas-staging-profiles", JSON.stringify([
-            {id:"default", name:"Test", grades:{}, pickedCodes:["JS5101"]}
-        ]))''')
+        page.evaluate('''() => {
+            const key = Object.keys(localStorage).find(k => k.startsWith("jupas-staging-profiles"));
+            if (!key) throw new Error("No local profile store");
+            localStorage.setItem(key, JSON.stringify([
+                {id:"default", name:"Test", grades:{}, pickedCodes:["JS5101"]}
+            ]));
+        }''')
         page.goto(link, wait_until="domcontentloaded")
         expect(detail).to_contain_text("JS6004")
         shell.locator(".stepper-footer-left button").click()

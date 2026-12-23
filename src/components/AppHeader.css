@@ -384,6 +384,17 @@
       min-width: 0;
     }
 
+    /* Keep the year and the icon targets intact. Only the profile name
+       should give up space when a narrow screen cannot fit the full row. */
+    .app-topbar-left {
+      flex-shrink: 0;
+      align-items: center;
+    }
+
+    .app-topbar .profile-chip-button {
+      min-width: 0;
+    }
+
 
     .app-brand {
       gap: var(--space-2);
@@ -425,6 +436,31 @@
   .app-brand-name {
       font-size: 1.05rem;
     }
+
+  .app-topbar .profile-chip-button,
+  .app-topbar .topbar-edit-profile {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  .topbar-back + .app-brand .app-brand-logo {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .app-topbar .app-brand-logo {
+    display: none;
+  }
+
+  .app-topbar .app-brand-name {
+    font-size: 0.95rem;
+  }
+
+  .topbar-back + .app-brand .app-brand-year {
+    display: block;
+    margin-left: 0;
+  }
 }
 
 

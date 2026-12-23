@@ -1,0 +1,616 @@
+{
+  "source": "https://admissions.hkbu.edu.hk/admissions/hkdse.html",
+  "retrieved": "2026-12-23",
+  "fixed": [
+    "A010:4",
+    "A020:4",
+    "A030:4",
+    "A045:0",
+    "A130:4"
+  ],
+  "apl_points": 4,
+  "courses": {
+    "B590": "SPORTS COACHING AND MANAGEMENT",
+    "B592": "FOUNDATION IN CHINESE MEDICINE",
+    "B595": "MARKETING IN GLOBAL TRADE",
+    "B596": "PRACTICAL ACCOUNTING FOR SMES",
+    "B597": "UNDERSTANDING FINANCIAL SERVICES",
+    "B599": "TAKING A CHANCE ON DANCE",
+    "B609": "FILM AND VIDEO STUDIES",
+    "B610": "FUNDAMENTAL COSMETOLOGY",
+    "B611": "HOSPITALITY SERVICES IN PRACTICE",
+    "B612": "CHILD DEVELOPMENT AND CARE",
+    "B615": "HOTEL OPERATIONS",
+    "B616": "WESTERN CUISINE",
+    "B617": "INTRODUCTION TO THEATRE ARTS",
+    "B618": "HEALTH CARE PRACTICE",
+    "B624": "AUTOMOTIVE TECHNOLOGY",
+    "B627": "EXERCISE SCIENCE AND HEALTH FITNESS",
+    "B628": "JEWELLERY ARTS AND DESIGN",
+    "B631": "HEALTH AND BEAUTY KEEPING IN TCM",
+    "B639": "INNOVATIVE PRODUCT DESIGN",
+    "B640": "AVIATION STUDIES",
+    "B643": "IMAGE DESIGN",
+    "B646": "MULTIMEDIA ENTERTAINMENT STUDIES",
+    "B649": "COMMERCIAL COMIC ART",
+    "B650": "INFOTAINMENT PRODUCTION",
+    "B651": "RADIO HOST AND PROGRAMME PRODUCTION",
+    "B652": "PURCHASING AND MERCHANDISING",
+    "B653": "RETAIL MANAGEMENT",
+    "B654": "UNDERSTANDING HONG KONG LAW",
+    "B655": "EVENTS PLANNING AND OPERATION",
+    "B656": "FUNDAMENTAL HEALTH CARE",
+    "B657": "BUILDING FACILITIES ENGINEERING",
+    "B658": "ELECTRONIC PRODUCT DESIGN IN ACTION",
+    "B659": "ENVIRONMENTAL ENGINEERING",
+    "B660": "MEDICAL LABORATORY SCIENCE",
+    "B661": "PUBLIC RELATIONS AND ADVERTISING",
+    "B662": "APPLIED PSYCHOLOGY",
+    "B663": "APPLIED BUSINESS RESEARCH",
+    "B664": "PRACTICAL COMPUTERISED ACCOUNTING",
+    "B665": "CHILD CARE AND EDUCATION",
+    "B666": "EXPLORING PSYCHOLOGY",
+    "B667": "MOBILE AND ONLINE APPS DEVELOPMENT",
+    "B668": "INTERIOR AND EXHIBITION DESIGN",
+    "B669": "COMPUTER GAME AND ANIMATION DESIGN",
+    "B670": "INTRODUCTION TO CANTONESE OPERA",
+    "B671": "FINANCIAL MARKETS AND OPERATIONS",
+    "B672": "LAW ENFORCEMENT IN HONG KONG",
+    "B673": "FOOD AND BEVERAGE OPERATIONS",
+    "B674": "EXERCISE AND FITNESS COACHING",
+    "B675": "BUILDING TECHNOLOGY",
+    "B676": "FASHION IMAGE DESIGN",
+    "B677": "THE ESSENTIALS OF THEATRE ARTS",
+    "B678": "MAGAZINE EDITING AND PRODUCTION",
+    "B679": "NEW MEDIA COMMUNICATION STRATEGIES",
+    "B680": "ENTREPRENEURSHIP FOR SME",
+    "B681": "MARKETING AND ONLINE PROMOTION",
+    "B683": "ELECTRICAL AND ENERGY ENGINEERING",
+    "B684": "COMPUTER FORENSIC TECHNOLOGY",
+    "B687": "ACCOUNTING IN PRACTICE",
+    "B688": "PÂTISSERIE AND CAFÉ OPERATIONS",
+    "B689": "ANIMAL CARE",
+    "B690": "JEWELLERY AND ACCESSORIES DESIGN",
+    "B691": "PRACTICAL PSYCHOLOGY",
+    "B692": "PUBLIC RELATIONS AND COMMUNICATION",
+    "B693": "DATA APPLICATION FOR BUSINESS",
+    "B694": "INTERNET OF EVERYTHING APPLICATION",
+    "B697": "CREATIVE ADVERTISING",
+    "B698": "RAILWAY STUDIES",
+    "B701": "DISPLAY AND JEWELLERY DESIGN",
+    "B702": "FILM PRODUCTION",
+    "B703": "ACCOUNTING FOR E-BUSINESS",
+    "B704": "CHILD CARE AND DEVELOPMENT",
+    "B705": "CONSTRUCTING SMART CITIES",
+    "B706": "TECH BASICS",
+    "B707": "DIGITAL COMIC DESIGN AND PRODUCTION",
+    "B708": "PR AND MULTIMEDIA COMMUNICATION",
+    "B709": "AIRPORT PASSENGER TERMINAL OPERATIONS",
+    "B710": "POPULAR MUSIC PRODUCTION",
+    "B711": "DIGITAL MEDIA AND RADIO PRODUCTION",
+    "B712": "FOOD INNOVATION AND SCIENCE",
+    "B713": "REHABILITATION CARE PRACTICE",
+    "B714": "ESPORTS TECHNOLOGY",
+    "B715": "APPLIED LEARNING (VOCATIONAL ENGLISH) – ENGLISH COMMUNICATION",
+    "B716": "APPLIED LEARNING (VOCATIONAL ENGLISH) – ENGLISH FOR SERVICE PROFESSIONALS",
+    "B717": "JEWELLERY DESIGN IN DIGITAL AGE",
+    "B718": "DIGITAL ADVERTISING",
+    "B719": "MULTIMEDIA STORYTELLING",
+    "B720": "AI IN BUSINESS",
+    "B721": "MODERN SOUTHEAST ASIAN CUISINE",
+    "B722": "AI AND ROBOTICS",
+    "B723": "APPLIED LEARNING (VOCATIONAL ENGLISH) – ENGLISH FOR BUSINESS SERVICES",
+    "B725": "KOREAN LANGUAGE AND CULTURE",
+    "B726": "PRACTICAL TRANSLATION (CHI-ENG)",
+    "B727": "DIGITAL CONSTRUCTION",
+    "B728": "CREATIVE ENGLISH - BIZ AND MEDIA",
+    "B729": "CREATIVE ENGLISH - PR AND MARKETING",
+    "B730": "INTRODUCTION TO FINTECH",
+    "B731": "APPLIED JAPANESE AND JAPANESE CULTURE",
+    "B732": "EVERYDAY JAPANESE AND JAPANESE CULTURE",
+    "B733": "GERONTECH AND SERVICES",
+    "B734": "INNOVATION AND ENTREPRENEURSHIP",
+    "B735": "FOOD TECHNOLOGY AND NUTRITION",
+    "B736": "CULTURAL AND CREATIVE PRODUCT DESIGN",
+    "B737": "MODERN LOGISTICS STUDIES",
+    "B738": "CYBERSECURITY"
+  },
+  "results": {
+    "JS2310": {
+      "B590": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B592": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B595": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B596": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B597": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B599": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B609": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B610": null,
+      "B611": null,
+      "B612": null,
+      "B615": null,
+      "B616": null,
+      "B617": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B618": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B624": null,
+      "B627": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B628": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B631": null,
+      "B639": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B640": null,
+      "B643": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B646": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B649": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B650": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B651": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B652": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B653": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B654": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B655": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B656": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B657": null,
+      "B658": null,
+      "B659": null,
+      "B660": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B661": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B662": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B663": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B664": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B665": null,
+      "B666": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B667": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B668": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B669": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B670": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B671": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B672": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B673": null,
+      "B674": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B675": null,
+      "B676": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B677": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B678": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B679": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B680": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B681": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B683": null,
+      "B684": null,
+      "B687": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B688": null,
+      "B689": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B690": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B691": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B692": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B693": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B694": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B697": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B698": null,
+      "B701": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B702": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B703": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B704": null,
+      "B705": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B706": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B707": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B708": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B709": null,
+      "B710": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B711": {
+        "weighted": 4.6,
+        "total": 22.6
+      },
+      "B712": null,
+      "B713": null,
+      "B714": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B715": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B716": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B717": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B718": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B719": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B720": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B721": null,
+      "B722": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B723": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B725": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B726": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B727": null,
+      "B728": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B729": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B730": {
+        "weighted": 5.0,
+        "total": 23.0
+      },
+      "B731": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B732": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B733": null,
+      "B734": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B735": null,
+      "B736": {
+        "weighted": 4.4,
+        "total": 22.4
+      },
+      "B737": null,
+      "B738": {
+        "weighted": 4.0,
+        "total": 22.0
+      }
+    },
+    "JS2370": {
+      "B720": {
+        "weighted": 4.0,
+        "total": 21.4
+      },
+      "B702": {
+        "weighted": 4.0,
+        "total": 21.4
+      },
+      "B736": {
+        "weighted": 4.0,
+        "total": 21.4
+      },
+      "B610": {
+        "weighted": 4.0,
+        "total": 21.4
+      },
+      "B737": {
+        "weighted": 4.0,
+        "total": 21.4
+      },
+      "B738": {
+        "weighted": 4.0,
+        "total": 21.4
+      }
+    },
+    "JS2025": {
+      "B720": null,
+      "B702": null,
+      "B736": null
+    },
+    "JS2330": {
+      "B609": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B617": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B639": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B643": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B646": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B649": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B650": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B651": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B661": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B667": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B668": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B669": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B670": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B676": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B677": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B678": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B679": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B692": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B697": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B702": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B705": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B707": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B708": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B711": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B719": {
+        "weighted": 4.0,
+        "total": 22.0
+      },
+      "B720": null,
+      "B736": {
+        "weighted": 4.0,
+        "total": 22.0
+      }
+    },
+    "JS2620": {
+      "B590": {
+        "weighted": 4.0,
+        "total": 20.0
+      },
+      "B592": null,
+      "B618": null,
+      "B627": {
+        "weighted": 4.0,
+        "total": 20.0
+      },
+      "B660": null,
+      "B674": {
+        "weighted": 4.0,
+        "total": 20.0
+      },
+      "B713": null,
+      "B714": null,
+      "B720": null,
+      "B722": null
+    }
+  }
+}

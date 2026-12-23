@@ -5,7 +5,7 @@
 // those globals are `undefined` in a bundled audit and throw at eval time. This
 // mirrors vite.config.ts's `define` so any harness that imports it stays in sync
 // — add a new Vite define here too and every audit keeps working.
-import { runtime } from "./runtime_data.mjs";
+import { runtime, cycle } from "./runtime_data.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -23,7 +23,7 @@ try {
 export const buildDefines = {
   __APP_VERSION__: JSON.stringify(pkg.version),
   __PROGRAMME_COUNT__: JSON.stringify(programmeCount),
-  __ADMISSION_CYCLE__: JSON.stringify(pkg.admissionCycle ?? ""),
+  __ADMISSION_CYCLE__: JSON.stringify(cycle),
   // Build stamps are irrelevant to audits — a placeholder keeps the globals defined.
   __BUILD_SHA__: JSON.stringify("audit"),
   __BUILD_DATE__: JSON.stringify("audit"),

@@ -1,12 +1,12 @@
 // End-to-end analysis-mode case harness — complements analysis_scenarios.mjs.
 //
-// Run from staging/:   node scripts/analysis_cases.mjs
+// Run with JUPAS_CYCLE=2027 npm run audit:analysis:cases or the default cycle.
 //
 // Where analysis_scenarios.mjs fuzzes analyzePortfolio over SYNTHETIC bands to
 // prove the logic's invariants, THIS harness runs the REAL pipeline end to end:
 //   real grades → calculateScore → checkEligibility → buildProgrammeResult →
 //   getSelection (interview/portfolio) → analyzePortfolio
-// against the REAL 2026 dataset. It surfaces "weird out of the box" behaviour
+// against the selected year's dataset. It surfaces behaviour
 // that only shows up with real data: odd score bands, real interview programmes,
 // cross-institution quirks, eligibility failures, ordering sensitivity, etc.
 //
@@ -14,15 +14,17 @@
 // of "this should never happen with real data" sanity checks (⚠ lines).
 
 import { build } from "esbuild";
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { buildDefines } from "./utils/build_defines.mjs";
+import { cycle, cohort, runtime } from "./utils/runtime_data.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const STAGING = resolve(HERE, ".."); // repo root (app now lives at root)
 const ROOT = STAGING;
-const DATA_FILE = resolve(ROOT, "data/processed/JUPAS_2026_Unified_Data.json");
+const DATA_FILE = resolve(ROOT, runtime.programmes);
 const REGISTRY_FILE = resolve(ROOT, "data/raw/subjects.canonical.json");
 
 async function loadModule(entry) {
@@ -34,8 +36,9 @@ async function loadModule(entry) {
   return import("data:text/javascript;base64," + Buffer.from(res.outputFiles[0].text).toString("base64"));
 }
 
-const { buildProgrammeResult } = await loadModule(resolve(STAGING, "src/lib/results.ts"));
-const { analyzePortfolio } = await loadModule(resolve(STAGING, "src/lib/analysis.ts"));
+const { buildProgrammeResult, effectiveBenchmarks } = await loadModule(resolve(STAGING, "src/lib/results.ts"));
+const { analyzePortfolio, getCompetition, getScoreBand, getSlotRisk, FEW_QUOTA } =
+  await loadModule(resolve(STAGING, "src/lib/analysis.ts"));
 const { getSelection } = await loadModule(resolve(STAGING, "src/lib/selection.ts"));
 const reg = JSON.parse(readFileSync(REGISTRY_FILE, "utf8"));
 const data = JSON.parse(readFileSync(DATA_FILE, "utf8"));
@@ -48,12 +51,12 @@ const t = (k) => k; // identity → finding titles are their i18n keys
 const G = (core, electives) => ({
   "Chinese Language": core, "English Language": core,
   "Mathematics (Compulsory Part)": core,
-  "Citizenship and Social Development": "Attained",
+  "Citizenship and Social Development": "A",
   ...electives,
 });
 const SCI = (g) => ({ "Biology": g, "Chemistry": g, "Physics": g });
 const ARTS = (g) => ({ "Economics": g, "History": g, "Geography": g });
-const MIXED = (g) => ({ "Biology": g, "Economics": g, "Mathematics (Extended Part) Module 2": g });
+const MIXED = (g) => ({ "Biology": g, "Economics": g, [reg.math_extended.module_2]: g });
 
 const PROFILES = {
   "top-sci":        G("5**", SCI("5**")),
@@ -67,22 +70,19 @@ const PROFILES = {
   "weak":           G("2", { "Biology": "2", "Economics": "2" }),
   "fail-eng":       G("3", { ...SCI("4") }), // English forced low below
   "minimal":        G("3", { "Biology": "3" }), // one elective only
-  "m1-heavy":       G("5", { "Physics": "5", "Chemistry": "5", "Mathematics (Extended Part) Module 1": "5*" }),
+  "m1-heavy":       G("5", { "Physics": "5", "Chemistry": "5", [reg.math_extended.module_1]: "5*" }),
+  "apl-language":   G("4", { "Economics": "4", [reg.category_c[2]]: "N2", "AI in Business": "Attained with Distinction (II)" }),
 };
 PROFILES["fail-eng"]["English Language"] = "2"; // many programmes need Eng L3
 
 // ── Helpers to pick real programmes by criteria, relative to a profile ─────────
 const needsInterview = (p) => getSelection(p).items.some((s) => s.type === "interview");
-const scored = (grades, p) => {
-  const r = buildProgrammeResult(p, grades);
-  return { r, score: r.calculation.totalScore, eligible: r.eligibility.eligible, hasData: r.hasScoreData };
-};
-// position of a profile's score vs a programme's median: >0 above, <0 below.
+// Compare a student's relative margin so the samples span scoring scales.
 function marginVsMedian(grades, p) {
   const r = buildProgrammeResult(p, grades);
-  const med = (r.comparisons.find((c) => c.key === "median") || {}).score;
-  if (med == null || r.calculation.totalScore == null) return null;
-  return r.calculation.totalScore - med;
+  const med = effectiveBenchmarks(p).median;
+  if (med == null || getScoreBand(r) === "unknown") return null;
+  return (r.calculation.totalScore - med) / med;
 }
 // pick N codes matching a predicate, optionally sorted by a key fn (desc)
 function pick(pred, n, sortKey) {
@@ -100,7 +100,7 @@ const IV = data.filter(needsInterview);              // interview-gated programm
 const NOIV = data.filter((p) => !needsInterview(p)); // no interview
 const INSTS = ["HKU", "CUHK", "HKUST", "PolyU", "CityUHK", "HKBU", "LingnanU", "EdUHK", "HKMU", "SSSDP"];
 const byInst = (inst) => data.filter((p) => p.institution === inst);
-const fewPlaces = data.filter((p) => typeof p.quota === "number" && p.quota > 0 && p.quota <= 20);
+const fewPlaces = data.filter((p) => typeof p.quota === "number" && p.quota > 0 && p.quota <= FEW_QUOTA);
 
 // 1. Per-profile: realistic reach / match / safe portfolios (relative to score) ──
 for (const [name, grades] of Object.entries(PROFILES)) {
@@ -111,9 +111,9 @@ for (const [name, grades] of Object.entries(PROFILES)) {
   const reach = [...withMargin].sort((a, b) => a.m - b.m).slice(0, 3).map((x) => x.p.jupas_code);   // most below median
   const safe  = [...withMargin].sort((a, b) => b.m - a.m).slice(0, 3).map((x) => x.p.jupas_code);   // most above median
   const match = [...withMargin].sort((a, b) => Math.abs(a.m) - Math.abs(b.m)).slice(0, 3).map((x) => x.p.jupas_code); // near median
-  add(`${name} · all-reach`, name, reach);
-  add(`${name} · all-safe`, name, safe);
-  add(`${name} · all-match`, name, match);
+  add(`${name} · lowest relative margins`, name, reach);
+  add(`${name} · highest relative margins`, name, safe);
+  add(`${name} · closest match`, name, match);
   // realistic mix: reach A1, match A2, safe A3, + 3 lower band
   add(`${name} · reach→safe ladder +bandB`, name, [reach[0], match[0], safe[0], reach[1], match[1], safe[1]]);
 }
@@ -161,8 +161,98 @@ add("strong-mixed · full 6 picks", "strong-mixed",
   INSTS.slice(0, 6).map((i) => byInst(i)[0]?.jupas_code).filter(Boolean));
 
 // 8. No-score-data programmes (if any lack benchmarks) ──────────────────────────
-const noData = data.filter((p) => buildProgrammeResult(PROFILES["top-sci"], p).comparisons.length === 0);
+const noData = data.filter((p) => !buildProgrammeResult(p, PROFILES["top-sci"]).hasScoreData);
 if (noData.length) add("top-sci · no-benchmark-data progs", "top-sci", noData.slice(0, 3).map((p) => p.jupas_code));
+
+// Cross-check the actual paired records. Missing offers, especially for a
+// reused code, must never be interpreted as a 0% offer rate.
+const rates = [];
+const quotas = [];
+for (const p of data) {
+  const current = p.offer_statistics.filter(row => row.Year === Number(cohort));
+  const apps = current.find(row => row.Type === "Application");
+  const offers = current.find(row => row.Type === "Offer");
+  const competition = getCompetition(p);
+  if (p.quota > 0) quotas.push(p.quota);
+  if (!apps || !offers || apps["Band A"] === 0) {
+    assert.equal(competition.rate, null, p.jupas_code);
+    continue;
+  }
+  const rate = offers["Band A"] / apps["Band A"] * 100;
+  rates.push(rate);
+  assert.equal(competition.rate, rate, p.jupas_code);
+  assert.equal(competition.year, Number(cohort));
+  assert.equal(competition.applicantsPerPlace, p.quota ? apps["Band A"] / p.quota : null);
+}
+function quartiles(values) {
+  values.sort((a, b) => a - b);
+  return [0.25, 0.5, 0.75].map(q => {
+    const pos = q * (values.length - 1), floor = Math.floor(pos);
+    return values[floor] + (pos - floor) * (values[Math.ceil(pos)] - values[floor]);
+  });
+}
+const intake = quartiles(quotas);
+const ratesByQuartile = quartiles(rates);
+assert.equal(intake[0], FEW_QUOTA, "Review the small-intake threshold");
+assert.ok(ratesByQuartile.every((x, i) => Math.abs(x - [7, 12, 21][i]) < 1),
+  "Review the historical competition thresholds");
+console.log(cycle, "Band A paired records", rates.length, "rate quartiles", ratesByQuartile, "intake quartiles", intake);
+
+if (cycle === "2027") {
+  const at = (programme, totalScore) => ({
+    programme, calculation: { totalScore }, eligibility: { eligible: true },
+  });
+  const meanOnly = data.filter(p => {
+    const { median, mean } = p.scores_2026;
+    return median == null && mean != null && !p.formula_estimated;
+  });
+  assert.ok(meanOnly.some(p => p.institution === "HKBU") && meanOnly.some(p => p.institution === "SSSDP"));
+  for (const p of meanOnly) {
+    const mean = p.scores_2026.mean;
+    assert.equal(getScoreBand(at(p, mean)), "mean");
+    assert.equal(getScoreBand(at(p, mean - 0.01)), "below-mean");
+    assert.equal(getSlotRisk(at(p, mean * 1.5), 0), "fair");
+    assert.equal(getSlotRisk(at(p, mean * 1.5), 3), "unknown");
+  }
+  const q = byCode.JSSC02;
+  assert.deepEqual(q.scores_2026, { lq: 12, uq: 17 });
+  for (const [value, band] of [[11.99, "below-lq"], [12, "unknown"], [16.99, "unknown"], [17, "uq"]]) {
+    assert.equal(getScoreBand(at(q, value)), band);
+  }
+  for (const p of [...noData, byCode.JSSW01, byCode.JSSW02]) {
+    assert.equal(getSlotRisk(at(p, 50), 0), "unknown", p.jupas_code);
+  }
+  const city = byInst("CityUHK").find(p => p.scores_2026.median);
+  const incomplete = buildProgrammeResult(city, G("5**", {}));
+  assert.ok(incomplete.calculation.incomplete);
+  assert.equal(getScoreBand(incomplete), "unknown");
+  assert.equal(getSlotRisk(incomplete, 0), "blocked");
+  const good = at(city, 100);
+  const unknown = at(noData[0], 100);
+  const plan = analyzePortfolio([null, good, null, unknown], t, "en");
+  assert.deepEqual(plan.picks.map(x => x.slot), ["A2", "B4"]);
+  assert.notEqual(plan.verdict.tone, "good");
+  assert.ok(plan.findings.some(f => f.id === "band-a-incomplete"));
+  assert.ok(!plan.findings.some(f => f.id === "lower-band-buffer"));
+  assert.notEqual(analyzePortfolio([good, good, unknown], t, "en").verdict.tone, "good");
+  const offer = { Year: 2026, Type: "Offer", "Band A": 10, "Band B": 0, "Band C": 0, "Band D": 0, "Band E": 0 };
+  const application = { ...offer, Type: "Application", "Band A": 100 };
+  const withStats = (...offer_statistics) => ({ ...city, offer_statistics });
+  assert.equal(getCompetition(withStats(application)).rate, null);
+  assert.equal(getCompetition(withStats(application, { ...offer, "Band A": undefined })).rate, null);
+  assert.equal(getCompetition(withStats({ ...application, Year: 2021 }, { ...offer, Year: 2021 })).tier, "unknown");
+  for (const [n, tier] of [[0, "very-high"], [7, "high"], [12, "moderate"], [21, "low"]]) {
+    assert.equal(getCompetition(withStats(application, { ...offer, "Band A": n })).tier, tier);
+  }
+  const noLower = stats => analyzePortfolio([null, null, null, at(withStats(...stats), 100)], t, "en")
+    .findings.some(f => f.id === "band-b-no-take");
+  assert.ok(noLower([offer]));
+  for (const x of [{ Year: 2021 }, { "Band A": 0 }, { "Band B": 1 }, { "Band C": 1 }, { "Band E": 1 }]) {
+    assert.ok(!noLower([{ ...offer, ...x }]));
+  }
+  add("mean-only and quartile-only records", "mid-sci", [meanOnly[0].jupas_code, q.jupas_code, meanOnly.at(-1).jupas_code]);
+  add("estimated and unbenchmarked records", "top-sci", ["JSSW01", "JSSW02", "JS2010"]);
+}
 
 // ── Run + report ───────────────────────────────────────────────────────────────
 const SEV_ICON = { critical: "🔴", warning: "🟠", info: "🔵", good: "🟢" };
@@ -184,10 +274,10 @@ for (const c of CASES) {
   // per-pick
   for (const pk of a.picks) {
     const p = pk.result.programme;
-    const med = (pk.result.comparisons.find((x) => x.key === "median") || {}).score;
+    const { median: med, source } = effectiveBenchmarks(p);
     const iv = pk.selection.map((s) => s.type).join("+") || "—";
     lines.push(`    ${pk.slot.padEnd(3)} ${p.jupas_code} ${p.institution.padEnd(8)} ` +
-      `score=${pk.result.calculation.totalScore?.toFixed(1) ?? "?"} med=${med ?? "?"} ` +
+      `score=${pk.result.calculation.totalScore?.toFixed(1) ?? "?"} ${source}=${med ?? "?"} ` +
       `elig=${pk.result.eligibility.eligible ? "Y" : "N"} risk=${pk.tier} ` +
       `${pk.fewPlaces ? "fewPlaces " : ""}sel=${iv}`);
   }
@@ -196,7 +286,6 @@ for (const c of CASES) {
   for (const f of a.findings) lines.push(`    ${SEV_ICON[f.severity]} [${f.id}] ${f.title}`);
 
   // ── Auto sanity flags (things that should never happen with real data) ──
-  const ids = new Set(a.findings.map((f) => f.id));
   const hasCritical = a.findings.some((f) => f.severity === "critical");
   const filled = a.picks.length;
   if (a.verdict.tone === "good" && hasCritical) lines.push(flag("good verdict coexists with a CRITICAL finding"));
@@ -223,3 +312,4 @@ console.log("\n" + "=".repeat(90));
 console.log(warnFlags === 0
   ? `\n✓ ${CASES.length} cases ran clean — no auto-flags. Review the blocks above for subjective weirdness.`
   : `\n⚠ ${warnFlags} auto-flag(s) raised across ${CASES.length} cases — see ⚠ lines above.`);
+if (warnFlags) process.exitCode = 1;

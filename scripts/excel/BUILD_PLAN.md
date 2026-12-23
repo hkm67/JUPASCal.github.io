@@ -1,4 +1,27 @@
-# 2026 JUPAS Cal — Excel generator: build plan
+# 2026 JUPAS Cal Excel generator
+
+## Current verification
+
+Run `npm run audit:workbook` for targeted regressions and
+`npm run audit:workbook:full -- --jobs 4` for a fresh export and a
+LibreOffice recalculation of 64 profiles against all 422 programmes.
+The 35 original profiles and 29 language dropdown choices give 27,008
+comparisons of both the score and the final eligibility decision.
+The reference uses the same result builder as the app. It selects the
+entry formula where there is no 2025 benchmark. Tests cover elective
+restrictions across the nine universities and SSSDP, ordered HKUST slots, Medicine,
+provider-specific CSD and language treatment, one-elective SSSDP routes
+and the Nursing requirements. The 2026 template has no Applied Learning
+input. Its local export does not change
+the workbook hosted on OneDrive.
+
+For the separate 2027 workbook with Applied Learning, four languages,
+retakes and both formula years, use the [2027 instructions](WORKBOOK_2027.md).
+
+## Original implementation plan
+
+The rest of this document records the original implementation, including
+intermediate results and limitations that have since been addressed.
 
 Companion to [`docs/manuals/EXCEL_LOGIC.md`](../../docs/manuals/EXCEL_LOGIC.md)
 (the reverse-engineered spec). That doc says **what** the workbook does; this one
@@ -142,4 +165,5 @@ NUMBERS (5*/5**/U as text); `HOME` must be writable + `SAL_USE_VCLPLUGIN=svp` + 
 ## STATUS: COMPLETE & 100%-VALIDATED
 The generator produces a full, working 2026 workbook — shell preserved (22 sheets, dropdowns, styles), input→score→benchmark→eligibility→competition→per-school→front-page resolver all functioning, and **score-exact (422/422 across 9 diverse profiles)** vs the authoritative `calculator.ts`.
 Run: `python scripts/excel/build_2026_excel.py` → `build/2026 JUPAS Cal (generated).xlsx`.
-Re-validate any time: `node scripts/excel/oracle.mjs && bash scripts/excel/revalidate.sh`.
+Run `npm run audit:workbook:full -- --jobs 4` to refresh the reference
+scores and entry decisions and check a fresh workbook.

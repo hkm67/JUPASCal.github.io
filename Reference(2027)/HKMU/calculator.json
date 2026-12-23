@@ -1,0 +1,673 @@
+{
+  "source": "https://admissions.hkmu.edu.hk/ug/jupas/",
+  "asset": "https://admissions.hkmu.edu.hk/wp-content/litespeed/js/53c82482508df74536561c20f7f0589c.js?ver=99365",
+  "sha256": "f02361932ea4bf2c10b09c966eaf05c143edf4366610e6b603b30ea28a3b0bd5",
+  "entry": 2027,
+  "conversion": {
+    "App Lrn": {
+      "Attained": 2,
+      "Attained with Distinction": 3,
+      "Attained with Distinction (I)": 3,
+      "Attained with Distinction (II)": 4
+    },
+    "Core": {
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "5*": 6,
+      "5**": 7
+    },
+    "Elective": {
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "5*": 6,
+      "5**": 7
+    },
+    "Ln French": {
+      "A2": 3,
+      "B1": 4,
+      "B2": 5,
+      "C1": 6,
+      "C2": 7
+    },
+    "Ln German": {
+      "A2": 3,
+      "B1": 4,
+      "B2": 5,
+      "C1": 6,
+      "C2": 7
+    },
+    "Ln Japan": {
+      "N1": 7,
+      "N2": 5,
+      "N3": 4
+    },
+    "Ln Korean": {
+      "G3": 4,
+      "G4": 5,
+      "G5": 6,
+      "G6": 7
+    },
+    "Language": {
+      "A": 6,
+      "B": 5,
+      "C": 4,
+      "D": 3,
+      "E": 2
+    },
+    "Others": {
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "5*": 6,
+      "5**": 7
+    },
+    "Ln Spanish": {
+      "A2": 3,
+      "B1": 4,
+      "B2": 5,
+      "C1": 6,
+      "C2": 7
+    },
+    "Ln Urdu": {
+      "A": 7,
+      "A+": 7,
+      "A++": 7,
+      "B": 5,
+      "B+": 5,
+      "B++": 6,
+      "C": 4,
+      "D": 3,
+      "E": 2
+    }
+  },
+  "programmes": {
+    "JS9009": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 17.0,
+        "lq": 17.0
+      },
+      "url": "https://www.hkmu.edu.hk/9009",
+      "interview_code": "General"
+    },
+    "JS9010": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 17.0,
+        "lq": 16.0
+      },
+      "url": "https://www.hkmu.edu.hk/9010",
+      "interview_code": "General"
+    },
+    "JS9011": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "Chinese Language": 2
+      },
+      "scores_2026": {
+        "median": 22.0,
+        "lq": 21.0
+      },
+      "url": "https://www.hkmu.edu.hk/9011",
+      "interview_code": "General"
+    },
+    "JS9013": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "Chinese Language": 1.5,
+        "English Language": 1.5
+      },
+      "scores_2026": {
+        "median": 21.0,
+        "lq": 19.0
+      },
+      "url": "https://www.hkmu.edu.hk/9013",
+      "interview_code": "General"
+    },
+    "JS9016": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "Chinese Language": 1.5,
+        "English Language": 1.5
+      },
+      "scores_2026": {
+        "median": 21.0,
+        "lq": 19.0
+      },
+      "url": "https://www.hkmu.edu.hk/9016",
+      "interview_code": "General"
+    },
+    "JS9019": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": null,
+      "url": "https://www.hkmu.edu.hk/9019",
+      "interview_code": "General"
+    },
+    "JS9210": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": null,
+      "url": "https://www.hkmu.edu.hk/9210",
+      "interview_code": "General"
+    },
+    "JS9220": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 17.0
+      },
+      "url": "https://www.hkmu.edu.hk/9220",
+      "interview_code": "General"
+    },
+    "JS9230": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 17.0,
+        "lq": 15.0
+      },
+      "url": "https://www.hkmu.edu.hk/9230",
+      "interview_code": "General"
+    },
+    "JS9240": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 17.0
+      },
+      "url": "https://www.hkmu.edu.hk/9240",
+      "interview_code": "General"
+    },
+    "JS9262": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 14.0,
+        "lq": 14.0
+      },
+      "url": "https://www.hkmu.edu.hk/9262",
+      "interview_code": "General"
+    },
+    "JS9266": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 16.0,
+        "lq": 15.0
+      },
+      "url": "https://www.hkmu.edu.hk/9266",
+      "interview_code": "General"
+    },
+    "JS9276": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 17.0,
+        "lq": 16.0
+      },
+      "url": "https://www.hkmu.edu.hk/9276",
+      "interview_code": "General"
+    },
+    "JS9280": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 16.0,
+        "lq": 15.0
+      },
+      "url": "https://www.hkmu.edu.hk/9280",
+      "interview_code": "General"
+    },
+    "JS9291": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 16.0,
+        "lq": 14.0
+      },
+      "url": "https://www.hkmu.edu.hk/9291",
+      "interview_code": "General"
+    },
+    "JS9294": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 16.0,
+        "lq": 15.0
+      },
+      "url": "https://www.hkmu.edu.hk/9294",
+      "interview_code": "General"
+    },
+    "JS9520": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "Chinese Language": 2
+      },
+      "scores_2026": {
+        "median": 23.0,
+        "lq": 22.0
+      },
+      "url": "https://www.hkmu.edu.hk/9520",
+      "interview_code": "9520"
+    },
+    "JS9530": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "English Language": 2
+      },
+      "scores_2026": {
+        "median": 22.0,
+        "lq": 22.0
+      },
+      "url": "https://www.hkmu.edu.hk/9530",
+      "interview_code": "9530"
+    },
+    "JS9540": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "English Language": 2
+      },
+      "scores_2026": {
+        "median": 21.0,
+        "lq": 19.0
+      },
+      "url": "https://www.hkmu.edu.hk/9540",
+      "interview_code": "General"
+    },
+    "JS9550": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "Chinese Language": 2,
+        "Chinese Literature": 2
+      },
+      "scores_2026": {
+        "median": 21.0,
+        "lq": 20.0
+      },
+      "url": "https://www.hkmu.edu.hk/9550",
+      "interview_code": "General"
+    },
+    "JS9560": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "Chinese Language": 2,
+        "Chinese Literature": 2
+      },
+      "scores_2026": {
+        "median": 22.0,
+        "lq": 21.0
+      },
+      "url": "https://www.hkmu.edu.hk/9560",
+      "interview_code": "9560"
+    },
+    "JS9580": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "Child Care and Education": 2,
+        "Child Care and Development": 2
+      },
+      "scores_2026": {
+        "median": 16.0,
+        "lq": 16.0
+      },
+      "url": "https://www.hkmu.edu.hk/9580",
+      "interview_code": "9580"
+    },
+    "JS9719": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 16.0,
+        "lq": 16.0
+      },
+      "url": "https://www.hkmu.edu.hk/9719",
+      "interview_code": "General"
+    },
+    "JS9720": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 16.0
+      },
+      "url": "https://www.hkmu.edu.hk/9720",
+      "interview_code": "General"
+    },
+    "JS9731": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 17.0
+      },
+      "url": "https://www.hkmu.edu.hk/9731",
+      "interview_code": "General"
+    },
+    "JS9732": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 17.0
+      },
+      "url": "https://www.hkmu.edu.hk/9732",
+      "interview_code": "General"
+    },
+    "JS9733": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 16.0
+      },
+      "url": "https://www.hkmu.edu.hk/9733",
+      "interview_code": "General"
+    },
+    "JS9776": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 17.0
+      },
+      "url": "https://www.hkmu.edu.hk/9776",
+      "interview_code": "General"
+    },
+    "JSSU12": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "Chinese Language": 1.5,
+        "English Language": 1.5
+      },
+      "scores_2026": {
+        "median": 20.0,
+        "lq": 19.0
+      },
+      "url": "https://www.hkmu.edu.hk/su12",
+      "interview_code": "General"
+    },
+    "JSSU14": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 16.0,
+        "lq": 15.0
+      },
+      "url": "https://www.hkmu.edu.hk/su14",
+      "interview_code": "General"
+    },
+    "JSSU15": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 16.0,
+        "lq": 15.0
+      },
+      "url": "https://www.hkmu.edu.hk/su15",
+      "interview_code": "General"
+    },
+    "JSSU18": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 16.0,
+        "lq": 14.0
+      },
+      "url": "https://www.hkmu.edu.hk/su18",
+      "interview_code": "General"
+    },
+    "JSSU40": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "Biology": 1.2,
+        "Chemistry": 1.2,
+        "Physics": 1.2,
+        "Health Management and Social Care": 1.2
+      },
+      "scores_2026": {
+        "median": 21.0,
+        "lq": 20.0
+      },
+      "url": "https://www.hkmu.edu.hk/su40",
+      "interview_code": "SU40"
+    },
+    "JSSU50": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "Biology": 1.2,
+        "Chemistry": 1.2,
+        "Physics": 1.2,
+        "Health Management and Social Care": 1.2
+      },
+      "scores_2026": {
+        "median": 19.0,
+        "lq": 18.0
+      },
+      "url": "https://www.hkmu.edu.hk/su50",
+      "interview_code": "SU50"
+    },
+    "JSSU55": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 20.0,
+        "lq": 19.0
+      },
+      "url": "https://www.hkmu.edu.hk/su55",
+      "interview_code": "SU55"
+    },
+    "JSSU61": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 17.0,
+        "lq": 17.0
+      },
+      "url": "https://www.hkmu.edu.hk/su61",
+      "interview_code": "General"
+    },
+    "JSSU66": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {
+        "Biology": 1.2,
+        "Physics": 1.2
+      },
+      "scores_2026": {
+        "median": 22.0,
+        "lq": 20.0
+      },
+      "url": "https://www.hkmu.edu.hk/su66",
+      "interview_code": "SU66"
+    },
+    "JSSU67": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 19.0,
+        "lq": 18.0
+      },
+      "url": "https://www.hkmu.edu.hk/su67",
+      "interview_code": "SU67"
+    },
+    "JSSU69": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 17.0
+      },
+      "url": "https://www.hkmu.edu.hk/su69",
+      "interview_code": "General"
+    },
+    "JSSU70": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 17.0
+      },
+      "url": "https://www.hkmu.edu.hk/su70",
+      "interview_code": "General"
+    },
+    "JSSU72": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 17.0,
+        "lq": 16.0
+      },
+      "url": "https://www.hkmu.edu.hk/su72",
+      "interview_code": "General"
+    },
+    "JSSU75": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 17.0,
+        "lq": 15.0
+      },
+      "url": "https://www.hkmu.edu.hk/su75",
+      "interview_code": "General"
+    },
+    "JSSU77": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 16.0,
+        "lq": 15.0
+      },
+      "url": "https://www.hkmu.edu.hk/su77",
+      "interview_code": "General"
+    },
+    "JSSU78": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 17.0,
+        "lq": 16.0
+      },
+      "url": "https://www.hkmu.edu.hk/su78",
+      "interview_code": "General"
+    },
+    "JSSU79": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 18.0
+      },
+      "url": "https://www.hkmu.edu.hk/su79",
+      "interview_code": "General"
+    },
+    "JSSU90": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 17.0,
+        "lq": 16.0
+      },
+      "url": "https://www.hkmu.edu.hk/su90",
+      "interview_code": "General"
+    },
+    "JSSU93": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 19.0,
+        "lq": 18.0
+      },
+      "url": "https://www.hkmu.edu.hk/su93",
+      "interview_code": "General"
+    },
+    "JSSU95": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 17.0,
+        "lq": 16.0
+      },
+      "url": "https://www.hkmu.edu.hk/su95",
+      "interview_code": "General"
+    },
+    "JSSU96": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 18.0
+      },
+      "url": "https://www.hkmu.edu.hk/su96",
+      "interview_code": "General"
+    },
+    "JSSU97": {
+      "best": 5,
+      "allow_m1_m2": true,
+      "weights": {},
+      "scores_2026": {
+        "median": 18.0,
+        "lq": 17.0
+      },
+      "url": "https://www.hkmu.edu.hk/su97",
+      "interview_code": "General"
+    }
+  }
+}

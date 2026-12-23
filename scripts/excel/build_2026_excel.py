@@ -13,23 +13,23 @@ JUPAS_2026_Unified_Data.json via unified_model.py. Re-runnable each cycle.
 Run:  ~/miniconda3/envs/jupascal/bin/python scripts/excel/build_2026_excel.py
 Output: build/2026 JUPAS Cal (generated).xlsx
 
-STATUS: scaffold. Shell-clone + year-stamp work end-to-end today; each
-build_<sheet>() is stubbed and implemented incrementally (see BUILD_PLAN.md).
+See BUILD_PLAN.md for the remaining limitations of the 2025 shell.
 """
 from __future__ import annotations
+from copy import copy
 import warnings
 import re
 import openpyxl
 
 from layout import (
-    TEMPLATE_XLSX, OUTPUT_XLSX, ENGINE_DATA_START_ROW, INST_ORDER,
+    TEMPLATE_XLSX, OUTPUT_XLSX, ENGINE_DATA_START_ROW, ENGINE_SLOTS, INST_ORDER,
     RSC_DATA_START_ROW, ELIG_DATA_START_ROW,
 )
 from unified_model import load_programmes, group_by_institution, ordered_programmes
 from steps import (
     emit_weights, emit_weighted, emit_required, emit_boost, emit_mask,
     emit_aggregate, emit_best_of, emit_max_weighted, scale_row, recipe_exceptions,
-    get_target_count, get_bonus, EN_TO_ZH,
+    get_target_count, get_bonus, EN_TO_ZH, language_points,
 )
 
 # Exception features with a real step override implemented (vs default fallback).
@@ -44,7 +44,7 @@ warnings.simplefilter("ignore")  # x14 extension CF/DV warnings — see BUILD_PL
 
 CYCLE = 2026
 
-# formula_2025_id -> the method label the engine mask matches on (EXCEL_LOGIC §4.4).
+# The displayed formula's method label (EXCEL_LOGIC §4.4).
 # NB: 2026 data uses Best-N only (no 3C2X); 'best6' is new vs the 2025 engine,
 # which needs a Best-6 mask branch added in stage 3.
 METHOD_LABEL = {"best5": "Best 5", "best4": "Best 4", "best6": "Best 6"}
@@ -112,6 +112,29 @@ def patch_shell(wb):
     if eng["O11"].value is None:
         eng["O11"] = eng["O13"].value
         print("  [patch] 計分版!O11 (HKMU M1/2 conversion) filled from O13")
+    # The 2025 template left the CSD column empty. Show its converted
+    # points, weight and contribution only for programmes that award it.
+    eng["N22"] = "公社科比重"
+    eng["Y22"] = "=N1"
+    eng["AS22"] = "公社科最後揀咗？"
+    for col in ("Y", "AS"):
+        eng[f"{col}23"] = f'=IFERROR(INDEX({col}$36:{col}$534,MATCH($B24,$B$36:$B$534,0)),"")'
+        eng[f"{col}24"] = f'=IFERROR(ROUND({col}23,2),"")'
+    details = wb["All in One"]
+    for row, value in enumerate(('"公社科"', "計分版!Y24/計分版!N24", "計分版!N24", "計分版!Y24"), 51):
+        details[f"I{row}"]._style = copy(details[f"H{row}"]._style)
+        details[f"I{row}"] = f'=IFERROR(IF(AND(ISNUMBER(計分版!N24),計分版!N24>0),{value},""),"")'
+    for rule in details.conditional_formatting["F54:H55 J54:O55"]:
+        csd_rule = copy(rule)
+        csd_rule.formula = ["I49"]
+        details.conditional_formatting.add("I54:I55", csd_rule)
+    # The shared scale row does not cover all language and Level 1 policies.
+    # Recover converted points from the unrounded contribution and weight.
+    for display, (weight, contribution, *_) in zip("FGHIJKLMNO", ENGINE_SLOTS.values(), strict=True):
+        if display == "I":  # CSD stays blank when there is no conversion
+            continue
+        details[f"{display}52"] = (f'=IFERROR(ROUND(計分版!{contribution}23/計分版!{weight}23,2),'
+                                  f'IFERROR(計分版!{weight}31,""))')
     # M1/M2 module selector (D12) — needed for programmes weighting M1 ≠ M2.
     from openpyxl.worksheet.datavalidation import DataValidation
     home = wb["主頁"]
@@ -223,10 +246,11 @@ def build_engine(wb, ordered):
     Cat-C matrix, All-in-One block) are kept shell. Cross-sheet offsets:
     計分版 row = RSC row + 23 = 入學要求 row + 14.
 
-    STAGE 3 (default pipeline): convert→weight→select→aggregate for the common
-    Best-N case. Exception steps (best_of_weights, HKUST, bonuses, half-
-    replacement) currently fall back to default and are logged for follow-up.
+    HKUST sequential recipes allocate each position in order. The remaining
+    programmes use the shared convert, weight, select and aggregate steps.
     """
+    from hkust_2026 import emit_hkust
+
     ws = wb["計分版"]
     for r in range(ENGINE_DATA_START_ROW, ws.max_row + 1):  # clear programme block
         for c in range(1, ws.max_column + 1):
@@ -247,21 +271,23 @@ def build_engine(wb, ordered):
         ws[f"I{r}"] = f"=入學要求!AD{elig}"   # ApL gate (informational)
         # step pipeline (default + implemented overrides)
         sr = scale_row(p)
+        if p.inst_xlsx == "HKUST" and emit_hkust(ws, r, p, sr):
+            continue
         emit_weights(ws, r, p, warn)
-        if p.raw.get("best_of_weights_2025"):        # weight-step override
+        if p.best_of_weights:                       # weight-step override
             emit_best_of(ws, r, p, sr, warn)
-        emit_weighted(ws, r, sr, p)
+        slots = emit_weighted(ws, r, sr, p)
         mw = next((c for c in (p.raw.get("calculation_constraints") or [])
                    if isinstance(c, dict) and c.get("type") == "max_weighted_subjects"), None)
         if mw:                                        # cap weighted subjects
             emit_max_weighted(ws, r, p, sr, int(mw.get("limit", 3)))
-        emit_required(ws, r, p, sr)
+        reserved = emit_required(ws, r, p, sr)
         half_replace = any(c.get("type") == "m1m2_half_replacement"
                            for c in (p.raw.get("calculation_constraints") or []) if isinstance(c, dict))
         mode, rate = get_bonus(p)
-        emit_boost(ws, r, half_replace, polyu_scale_row=sr if mode == "weighted_l3" else None)
+        emit_boost(ws, r, half_replace, polyu_scale_row=sr if mode == "weighted_l3" else None, slots=slots)
         n = get_target_count(p)
-        emit_mask(ws, r, n, half_replace)
+        emit_mask(ws, r, n, half_replace, reserved, slots=slots)
         emit_aggregate(ws, r, n, sr, mode, rate, half_replace)
         for ex in recipe_exceptions(p):
             if ex not in HANDLED_EXCEPTIONS:
@@ -277,6 +303,104 @@ def build_engine(wb, ordered):
             print(f"        {v:4}  {k}")
 
 
+def _elective_checks(prog, pool, required):
+    """One check per input slot (module, four electives, other language).
+
+    The legacy shell has no Applied Learning input. A named ApL option
+    cannot make an unrelated Category A result satisfy a science pool.
+    """
+    subjects = set(pool["subjects"])
+    any_subject = bool({"Any", "*"} & subjects)
+    any_academic = any_subject or "CategoryA" in subjects
+    modules = {i for i in (1, 2) if f"Mathematics Extended Part (Module {i})" in subjects}
+    if any_subject or "Mathematics Extended Part (Module 1 or 2)" in subjects:
+        modules = {1, 2}
+    if pool.get("exclude_m1_m2") or prog.raw.get("allow_m1_m2") is False:
+        modules.clear()
+    module = f"P$3>={required}" if modules else "FALSE"
+    if len(modules) == 1:
+        module = f'AND(主頁!$D$12="M{next(iter(modules))}",{module})'
+    checks = [module]
+    names = sorted(EN_TO_ZH[s] for s in subjects if s in EN_TO_ZH)
+    for col in ("Q", "R", "S", "T"):
+        grade = f"{col}$3>={required}"
+        if any_academic:
+            checks.append(grade)
+        elif names:
+            match = ",".join(f'{col}$2="{name}"' for name in names)
+            checks.append(f"AND({grade},OR({match}))")
+        else:
+            checks.append("FALSE")
+    policy = prog.raw.get("category_c_policy")
+    note = pool.get("note", "").lower()
+    excluded = "except" in note and ("other language" in note or "category c" in note)
+    if not any_subject or excluded or policy in ("none", "elective_cat_a_only"):
+        checks.append("FALSE")
+    elif policy == "score_excluded" and prog.inst_xlsx == "SSSDP":
+        # No published conversion at these SSSDP providers. A passing
+        # language meets their Level 2 requirement. HKU has its own scale
+        # for entry even where a programme omits languages from the sum.
+        checks.append(f"IFERROR(AND(計分版!$AG$11<>0,2>={required}),FALSE)")
+    else:
+        checks.append(f'{language_points(prog, "計分版!")}>={required}')
+    return checks
+
+
+def _at_least(checks, count):
+    if count == 1:
+        return f'OR({",".join(checks)})'
+    total = "+".join(f"--({test})" for test in checks)
+    return f"({total})>={count}"
+
+
+def _elective_pair(prog, requirements, row=None):
+    """Find distinct qualifying subjects across one or two pools.
+
+    Each pool must meet its own count. Together they must also have enough
+    distinct results, so a named module or science cannot fill both slots.
+    """
+    first = requirements["elect1"]
+    second = requirements.get("elect2")
+    a = _elective_checks(prog, first, f"P{row}" if row else _req_level(first["grade"]))
+    left = _at_least(a, first["count"])
+    if not second:
+        return left, "TRUE"
+    b = _elective_checks(prog, second, f"Q{row}" if row else _req_level(second["grade"]))
+    either = [f"OR({x},{y})" for x, y in zip(a, b, strict=True)]
+    enough = _at_least(either, first["count"] + second["count"])
+    return left, f'AND({_at_least(b, second["count"])},{enough})'
+
+
+def _entry_verdict(prog, row):
+    """Combine complete alternative routes, then apply any programme-wide gate."""
+    base = "*".join(f"{col}{row}" for col in "STUVWX")
+    routes = [base]
+    for alternative in prog.requirements.get("alternatives", []):
+        # JS8507 accepts three subjects beyond the two languages. Some
+        # routes omit Maths, CSD or both and raise the elective count.
+        terms = [f'{column}$3>={_req_level(alternative[key])}'
+                 for key, column in (("chi", "L"), ("eng", "M"), ("math", "N")) if key in alternative]
+        if alternative.get("csd"):
+            terms.append("O$3>=1")
+        terms.extend(_elective_pair(prog, alternative))
+        routes.append(f'AND({",".join(terms)})')
+    passed = f'OR({",".join(routes)})' if len(routes) > 1 else base
+    extra = prog.raw.get("extra_eligibility") or {}
+    checks = [passed]
+    if "min_total" in extra:
+        score_row = row - ELIG_DATA_START_ROW + ENGINE_DATA_START_ROW
+        checks.append(f'ROUND(計分版!J{score_row},3)>={extra["min_total"]:g}')
+    if "min_top_grade_count" in extra:
+        # The two asterisks in 5** are literal, not COUNTIF wildcards.
+        top = extra.get("top_grade", "5**").replace("*", "~*")
+        checks.append(f'COUNTIF(計分版!K$2:S$2,"{top}")>={extra["min_top_grade_count"]}')
+    # All in One compares Z with numeric 1 and 0. LibreOffice may keep
+    # --AND and --OR as booleans through the resolver, so emit numbers.
+    if len(checks) > 1:
+        return f'=IF(AND({",".join(checks)}),1,0)'
+    return f"=IF({passed},1,0)" if len(routes) > 1 else f"={base}"
+
+
 def build_eligibility(wb, ordered):
     """入學要求 rows (EXCEL_LOGIC §7), dense layout starting row 22.
 
@@ -285,10 +409,8 @@ def build_eligibility(wb, ordered):
     gate flags AB/AC/AD that feed the engine's G/H/I. The header/shell rows 1-21
     (incl. the student-grade row 3) are preserved.
 
-    NOTE (matches EXCEL_LOGIC §7.3): elective checks are LEVEL-ONLY (compare best
-    electives vs required level), NOT subject-specific — faithful to the Excel's
-    known limitation. AB/AC default to the dominant 2025 value ('v'/'E'); the ~11
-    M1/2 exclusions have no clean unified signal yet.
+    The legacy workbook has no Applied Learning input. Check all available
+    electives by name and grade and require distinct results in each pool.
     """
     ws = wb["入學要求"]
     for r in range(ELIG_DATA_START_ROW, ws.max_row + 1):  # clear old data rows
@@ -310,22 +432,23 @@ def build_eligibility(wb, ordered):
         ws[f"L{r}"] = _req_level(req.get("chi"))
         ws[f"M{r}"] = _req_level(req.get("eng"))
         ws[f"N{r}"] = _req_level(req.get("math"))
-        ws[f"O{r}"] = 1  # CSD 達標 required (csd='A' for all programmes)
+        ws[f"O{r}"] = 1  # CSD 達標 on the primary route
         ws[f"P{r}"] = _req_level(e1.get("grade"))
-        ws[f"Q{r}"] = _req_level(e2.get("grade"))
-        # pass/fail checks (cores direct; electives vs student's best/2nd-best)
+        ws[f"Q{r}"] = _req_level(e2.get("grade")) if e2 else "/"
+        # Pass/fail checks against named electives, grades and alternatives.
         ws[f"S{r}"] = f"=IF(L{r}>L$3,0,1)"
         ws[f"T{r}"] = f"=IF(M{r}>M$3,0,1)"
         ws[f"U{r}"] = f"=IF(N{r}>N$3,0,1)"
         ws[f"V{r}"] = f"=IF(O{r}>O$3,0,1)"
-        ws[f"W{r}"] = f"=IF(P{r}>LARGE($P$3:$U$3,1),0,1)"
-        ws[f"X{r}"] = f"=IF(Q{r}>LARGE($P$3:$U$3,2),0,1)"
-        # verdict: AND of all checks (1 eligible / 0 not)
-        ws[f"Z{r}"] = f"=S{r}*T{r}*U{r}*V{r}*W{r}*X{r}"
+        first, second = _elective_pair(p, req, r)
+        ws[f"W{r}"] = f"=--{first}"
+        ws[f"X{r}"] = f"=--{second}" if e2 else 1
+        ws[f"Z{r}"] = _entry_verdict(p, r)
         # gate flags consumed by the engine (G/H/I)
         ws[f"AB{r}"] = "v"   # M1/2 counts (default; ~97% in 2025)
-        ws[f"AC{r}"] = "E"   # language slot enabled (default)
-        ws[f"AD{r}"] = "v" if _apl_accepts(p.apl_policy) else "NO"
+        excluded = p.raw.get("category_c_policy") in ("none", "score_excluded")
+        ws[f"AC{r}"] = "NO" if excluded else "E"
+        ws[f"AD{r}"] = "v" if _apl_accepts(p.raw.get("entry_apl_policy", p.apl_policy)) else "NO"
     print(f"  [入學要求] wrote {len(ordered)} rows (22-{21 + len(ordered)}); "
           f"reqs L:Q, checks S:X, verdict Z, gates AB/AC/AD")
 

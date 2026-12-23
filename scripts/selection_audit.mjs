@@ -12,10 +12,12 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { buildDefines } from "./utils/build_defines.mjs";
+import { cycle, runtime } from "./utils/runtime_data.mjs";
+import assert from "node:assert/strict";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const STAGING = resolve(HERE, ".."); // repo root (app now lives at root)
-const DATA = resolve(STAGING, "data/processed/JUPAS_2026_Unified_Data.json");
+const DATA = resolve(STAGING, runtime.programmes);
 const ALL = process.argv.includes("--all");
 
 async function loadModule(entry) {
@@ -25,13 +27,25 @@ async function loadModule(entry) {
 const { getSelection } = await loadModule(resolve(STAGING, "src/lib/selection.ts"));
 const progs = JSON.parse(readFileSync(DATA, "utf8"));
 
-const SAL = { required: "REQUIRED", weighty: "weighty ", optional: "optional" };
+const statuses = {};
 const item = (i) => `${i.type}:${i.salience}(${i.source})`;
 
 const byType = {}, bySal = {}, bySrc = {};
 const classified = [];
 for (const p of progs) {
   const s = getSelection(p);
+  if (cycle === "2027") {
+    const code = p.jupas_code;
+    assert.ok(["verified", "unpublished", "review"].includes(p.selection_status), code);
+    statuses[p.selection_status] = (statuses[p.selection_status] || 0) + 1;
+    assert.equal(s.confirmed, p.selection_status === "verified" && s.items.length > 0, code);
+    assert.equal(s.items.length, p.non_academic.length, code);
+    for (const [i, item] of s.items.entries()) {
+      assert.equal(item.source, "official", code);
+      assert.equal(item.type, p.non_academic[i].type, code);
+      assert.equal(item.timing, p.non_academic[i].timing || undefined, code);
+    }
+  }
   if (!s.items.length) continue;
   classified.push({ p, s });
   for (const i of s.items) {
@@ -41,6 +55,7 @@ for (const p of progs) {
   }
 }
 
+if (cycle === "2027") console.log("Reviewed selection status", statuses);
 console.log(`Programmes with a non-academic requirement: ${classified.length} / ${progs.length}`);
 console.log("  by type:    ", byType);
 console.log("  by salience:", bySal);
@@ -55,7 +70,7 @@ for (const { p, s } of heuristicOnly.sort((a, b) => a.p.jupas_code.localeCompare
 
 const withText = classified.filter((x) => x.s.items.some((i) => i.source !== "heuristic"));
 console.log(`\n── HAS OFFICIAL TEXT / CURATED (${withText.length}) ──`);
-for (const { p, s } of withText.sort((a, b) => a.p.jupas_code.localeCompare(b.p.jupas_code))) {
+if (ALL) for (const { p, s } of withText.sort((a, b) => a.p.jupas_code.localeCompare(b.p.jupas_code))) {
   console.log(`  ${p.jupas_code} ${p.institution.padEnd(8)} ${(p.name_en || "").slice(0, 46).padEnd(46)} ${s.items.map(item).join(" ")}`);
 }
 

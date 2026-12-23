@@ -42,7 +42,7 @@ ENGINE_SLOTS = {
     "chi":   ("K", "V", "AF", "AP", "BH"),
     "eng":   ("L", "W", "AG", "AQ", "BI"),
     "math":  ("M", "X", "AH", "AR", "BJ"),
-    "csd":   ("N", None, "AI", None, "BK"),   # CSD computed but NOT scored (§4.6)
+    "csd":   ("N", "Y", "AI", "AS", "BK"),   # used when the scoring table awards CSD points
     "m1m2":  ("O", "Z", "AJ", "AT", "BL"),
     "x1":    ("P", "AA", "AK", "AU", "BM"),
     "x2":    ("Q", "AB", "AL", "AV", "BN"),
@@ -50,6 +50,7 @@ ENGINE_SLOTS = {
     "x4":    ("S", "AD", "AN", "AX", "BP"),
     "lang":  ("T", "AE", "AO", "AY", "BQ"),
 }
+CSD_SUBJECT = "Citizenship and Social Development"
 
 # 計分版 row where each institution's programme block starts is computed at build
 # time from the grouped programme list (blocks are contiguous, institution order
@@ -78,9 +79,7 @@ ELIG_COLS = {  # requirement level inputs used by the live checks (L:Q)
 }
 
 # --- Year-Labeling Rule (AGENTS.md) ------------------------------------------
-# Scores use Y-1 (2025) weights/method; eligibility uses current-year (2026)
-# requirements; benchmarks compare against 2025 actual scores.
-SCORING_WEIGHTS_KEY = "subject_weights_2025"
-SCORING_FORMULA_KEY = "formula_2025_id"
+# Compare on 2025 rules when published scores exist. Without a comparison
+# the app displays the entry formula instead. Eligibility always uses 2026.
 ELIGIBILITY_REQ_KEY = "min_requirements_2026"
 BENCHMARK_SCORES_KEY = "scores_2025"

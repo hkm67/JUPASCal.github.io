@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { runtime } from "./utils/runtime_data.mjs";
+import { cycle, runtime } from "./utils/runtime_data.mjs";
 
 const cli = fileURLToPath(new URL("audit_student_profiles.mjs", import.meta.url));
 const data = JSON.parse(readFileSync(new URL("../" + runtime.programmes, import.meta.url), "utf8"));
@@ -32,12 +32,20 @@ function audit(count, seed, ...options) {
   }
 }
 
-test("legacy seed 0 keeps the original fixed and random profile sequence", () => {
+test("seed 0 reproduces the fixed and random profile sequence for the selected cycle", () => {
   const { groups, programmes } = audit(20, 0);
   assert.deepEqual(groups, { legacy: 20 });
-  assert.equal(programmes.JS5101.eligible, 13);
-  assert.equal(programmes.JS5101.bonus, 6);
-  assert.equal(programmes.JS6107.retake, 2);
+  if (cycle === "2027") {
+    assert.equal(programmes.JS5101.eligible, 9);
+    assert.equal(programmes.JS5101.bonus, 9);
+    assert.equal(programmes.JS6107.retake, 0);
+    assert.equal(programmes.JS6456.retake, 2);
+  } else {
+    assert.equal(programmes.JS5101.eligible, 13);
+    // Six with a full base and four with reserved science positions.
+    assert.equal(programmes.JS5101.bonus, 10);
+    assert.equal(programmes.JS6107.retake, 2);
+  }
 });
 
 test("stratified coverage is reproducible and counts each profile once", () => {

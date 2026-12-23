@@ -11,6 +11,7 @@ from admission_cycle import BENCHMARK, ENTRY, LIVE_STAGE, OFFLINE_STAGE, PAGES, 
 
 ARCHIVE = REFERENCE / "JUPAS"
 MANIFEST = ARCHIVE / "checksums.json"
+SUPPLEMENTS = REFERENCE / "institution_checksums.json"
 HERE = Path(__file__).resolve().parent
 # Only these public inputs can enter the archive. Never copy the entire build directory.
 FILES = ["sources.json", "roster.json", f"details_{ENTRY}.json", "feed_coverage.json",
@@ -27,6 +28,24 @@ def references():
 def hashes():
     paths = [*references().values(), HANDBOOK]
     return {str(path.relative_to(REFERENCE)): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+
+
+def institution_hashes():
+    """Keep reviewed institution inputs independent of a JUPAS refresh."""
+    primary = {*references().values(), HANDBOOK}
+    return {
+        path.relative_to(REFERENCE).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(REFERENCE.glob("*/*"))
+        if path.parent != ARCHIVE and path not in primary and path.is_file()
+        and not path.is_symlink() and path.suffix in {".pdf", ".json", ".js"}
+    }
+
+
+def verify_institutions():
+    actual, reviewed = institution_hashes(), read(SUPPLEMENTS)
+    changed = sorted(name for name in actual.keys() | reviewed.keys() if actual.get(name) != reviewed.get(name))
+    if changed:
+        raise ValueError("Institution references changed. Review before updating checksums: " + ", ".join(changed))
 
 
 def restore(dest):
@@ -50,7 +69,16 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--staged", action="store_true", help="Use the new local collection")
     group.add_argument("--archive", action="store_true", help="Validate and replace the public JUPAS snapshot")
+    group.add_argument("--record-institutions", action="store_true",
+                       help="Record checksums for separately reviewed institution files")
     args = parser.parse_args()
+    if args.record_institutions:
+        supplements = institution_hashes()
+        if not supplements:
+            raise ValueError("No institution references found")
+        write(SUPPLEMENTS, supplements)
+        print(f"Recorded {len(supplements)} institution references in {SUPPLEMENTS}")
+        return
     live = args.staged or args.archive
     env = dict(os.environ, JUPAS_OFFLINE="0" if live else "1")
     dest = LIVE_STAGE if live else OFFLINE_STAGE

@@ -1,0 +1,383 @@
+{
+  "JSSH01": {
+    "source": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-business-administration-hons-in-supply-chain-management-jssh01/",
+    "weights": {
+      "Chinese Language": 7,
+      "English Language": 10,
+      "Mathematics (Compulsory Part)": 10,
+      "Biology": 7,
+      "Business, Accounting and Financial Studies": 10,
+      "Chemistry": 7,
+      "Economics": 10,
+      "Geography": 10,
+      "Information and Communication Technology": 10,
+      "Mathematics Extended Part (Module 1)": 10,
+      "Mathematics Extended Part (Module 2)": 10,
+      "Physics": 10
+    },
+    "required": [
+      "English Language",
+      "Mathematics (Compulsory Part)"
+    ],
+    "default_weight": 5,
+    "allow_bc": true,
+    "mentions_previous_cycle": true
+  },
+  "JSSH02": {
+    "source": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-science-hons-in-actuarial-studies-and-insurance-jssh02/",
+    "weights": {
+      "Chinese Language": 3,
+      "English Language": 5,
+      "Mathematics (Compulsory Part)": 5,
+      "Biology": 3,
+      "Business, Accounting and Financial Studies": 5,
+      "Chemistry": 3,
+      "Economics": 5,
+      "Information and Communication Technology": 3,
+      "Mathematics Extended Part (Module 1)": 5,
+      "Mathematics Extended Part (Module 2)": 5,
+      "Physics": 5,
+      "Combined Science: Biology + Chemistry": 3,
+      "Combined Science: Biology + Physics": 3,
+      "Combined Science: Physics + Chemistry": 3,
+      "Integrated Science": 3
+    },
+    "required": [
+      "English Language",
+      "Mathematics (Compulsory Part)"
+    ],
+    "default_weight": 2,
+    "allow_bc": false,
+    "mentions_previous_cycle": false
+  },
+  "JSSH03": {
+    "source": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-science-hons-in-applied-computing-jssh03/",
+    "weights": {
+      "Chinese Language": 2,
+      "English Language": 2,
+      "Mathematics (Compulsory Part)": 3,
+      "Biology": 2,
+      "Business, Accounting and Financial Studies": 3,
+      "Chemistry": 2,
+      "Economics": 3,
+      "Information and Communication Technology": 3,
+      "Mathematics Extended Part (Module 1)": 3,
+      "Mathematics Extended Part (Module 2)": 3,
+      "Physics": 3,
+      "Combined Science: Biology + Chemistry": 2,
+      "Combined Science: Biology + Physics": 2,
+      "Combined Science: Physics + Chemistry": 2,
+      "Integrated Science": 2
+    },
+    "required": [],
+    "default_weight": 1,
+    "allow_bc": true,
+    "mentions_previous_cycle": false
+  },
+  "JSSH04": {
+    "source": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-science-hons-in-data-science-and-business-intelligence-jssh04/",
+    "weights": {},
+    "required": [
+      "Mathematics (Compulsory Part)"
+    ],
+    "default_weight": 1,
+    "allow_bc": false,
+    "mentions_previous_cycle": false
+  },
+  "JSSH05": {
+    "source": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-science-hons-in-business-analytics-and-information-management-jssh05/",
+    "weights": {
+      "Chinese Language": 7,
+      "English Language": 10,
+      "Mathematics (Compulsory Part)": 10,
+      "Biology": 7,
+      "Business, Accounting and Financial Studies": 10,
+      "Chemistry": 7,
+      "Design and Applied Technology": 7,
+      "Economics": 10,
+      "Geography": 10,
+      "Information and Communication Technology": 10,
+      "Mathematics Extended Part (Module 1)": 10,
+      "Mathematics Extended Part (Module 2)": 10,
+      "Physics": 10
+    },
+    "required": [
+      "English Language",
+      "Mathematics (Compulsory Part)"
+    ],
+    "default_weight": 5,
+    "allow_bc": true,
+    "mentions_previous_cycle": false
+  },
+  "JSSH06": {
+    "source": "https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/hkdse-sssdp/admission-policy/bachelor-of-arts-honours-in-art-and-design-jssh06/",
+    "weights": {},
+    "required": [],
+    "default_weight": 1,
+    "allow_bc": true,
+    "mentions_previous_cycle": false
+  },
+  "JSSV01": {
+    "source": "https://thei.edu.hk/departments/department-of-design-and-architecture/bachelor-of-arts-honours-fashion-design/",
+    "apl_policy": [
+      "Fashion Image Design",
+      "Interior and Exhibition Design",
+      "Jewellery Design in Digital Age",
+      "Digital Comic Design and Production",
+      "Popular Music Production",
+      "The Essentials of Theatre Arts",
+      "Digital Media and Radio Production",
+      "Film and Transmedia",
+      "Digital Brand Communication",
+      "Multimedia Storytelling",
+      "PR and Multimedia Communication",
+      "Applied Learning (Vocational English) - English Communication",
+      "Applied Learning (Vocational English) - English for Business Services",
+      "Applied Learning (Vocational English) - English for Service Professionals",
+      "Creative English - PR and Marketing",
+      "Accounting for e-Business",
+      "AI in Business",
+      "Data Application for Business",
+      "Innovation and Entrepreneurship",
+      "Introduction to Fintech",
+      "Marketing and Online Promotion",
+      "Practical Psychology",
+      "Tech Basics",
+      "Environmental Engineering",
+      "Accounting in Practice",
+      "Applied Business Research",
+      "Automotive Technology",
+      "Creative Advertising",
+      "Entrepreneurship for SME",
+      "Events Planning and Operation",
+      "Film and Video Studies",
+      "Image Design",
+      "Internet of Everything Application",
+      "Introduction to Theatre Arts",
+      "Jewellery Arts and Design",
+      "Jewellery and Accessories Design",
+      "Magazine Editing and Production",
+      "Marketing in Global Trade",
+      "Multimedia Entertainment Studies",
+      "New Media Communication Strategies",
+      "Practical Accounting for SMEs",
+      "Public Relations and Advertising",
+      "Public Relations and Communication",
+      "Purchasing and Merchandising",
+      "Retail Management"
+    ],
+    "weights": {}
+  },
+  "JSSV02": {
+    "source": "https://thei.edu.hk/departments/department-of-design-and-architecture/bachelor-of-arts-honours-product-design/",
+    "apl_policy": [
+      "Animal Care",
+      "Sports Coaching and Management",
+      "Environmental Engineering",
+      "Accounting in Practice",
+      "Applied Business Research",
+      "Automotive Technology",
+      "Building Facilities Engineering",
+      "Building Technology",
+      "Child Development and Care",
+      "Commercial Comic Art",
+      "Constructing Smart Cities",
+      "Creative Advertising",
+      "Display and Jewellery Design",
+      "Electronic Product Design in Action",
+      "Entrepreneurship for SME",
+      "Events Planning and Operation",
+      "Exploring Psychology",
+      "Film and Video Studies",
+      "Financial Markets and Operations",
+      "Food Innovation and Science",
+      "Food and Beverage Operations",
+      "Fundamental Health Care",
+      "Health and Beauty Keeping in TCM",
+      "Image Design",
+      "Innovative Product Design",
+      "Internet of Everything Application",
+      "Introduction to Cantonese Opera",
+      "Introduction to Theatre Arts",
+      "Jewellery Arts and Design",
+      "Jewellery and Accessories Design",
+      "Magazine Editing and Production",
+      "Marketing in Global Trade",
+      "Mobile and Online Apps Development",
+      "Multimedia Entertainment Studies",
+      "New Media Communication Strategies",
+      "Practical Accounting for SMEs",
+      "Practical Computerised Accounting",
+      "Public Relations and Advertising",
+      "Public Relations and Communication",
+      "Purchasing and Merchandising",
+      "Radio Host and Programme Production",
+      "Retail Management",
+      "TV Infotainment Production",
+      "Understanding Financial Services",
+      "Understanding Hong Kong Law"
+    ],
+    "weights": {}
+  },
+  "JSSV03": {
+    "source": "https://thei.edu.hk/departments/department-of-design-and-architecture/bachelor-of-arts-honours-landscape-architecture/",
+    "apl_policy": "any",
+    "weights": {}
+  },
+  "JSSV04": {
+    "source": "https://thei.edu.hk/departments/department-of-hospitality-and-business-management/bachelor-of-arts-honours-culinary-arts-and-management/",
+    "apl_policy": [
+      "Pâtisserie and Café Operations",
+      "Western Cuisine",
+      "Hospitality Services in Practice",
+      "Hotel Operations",
+      "Events Planning and Operation",
+      "Food and Beverage Operations",
+      "Innovative Product Design"
+    ],
+    "weights": {}
+  },
+  "JSSV05": {
+    "source": "https://thei.edu.hk/departments/bachelor-of-engineering-honours-civil-engineering/",
+    "apl_policy": [
+      "Digital Construction",
+      "Aviation Studies",
+      "Railway Studies",
+      "Automotive Technology",
+      "Building Facilities Engineering",
+      "Building Technology",
+      "Constructing Smart Cities"
+    ],
+    "weights": {}
+  },
+  "JSSV07": {
+    "source": "https://thei.edu.hk/departments/department-of-construction-environment-and-engineering/bachelor-of-science-honours-horticulture-arboriculture-and-landscape-management/",
+    "apl_policy": [
+      "Jewellery Design in Digital Age",
+      "Digital Comic Design and Production",
+      "Popular Music Production",
+      "The Essentials of Theatre Arts",
+      "Digital Media and Radio Production",
+      "Film and Transmedia",
+      "Digital Brand Communication",
+      "Multimedia Storytelling",
+      "PR and Multimedia Communication",
+      "Applied Learning (Vocational English) - English Communication",
+      "Applied Learning (Vocational English) - English for Business Services",
+      "Applied Learning (Vocational English) - English for Service Professionals",
+      "Practical Translation (CHI-ENG)",
+      "Korean Language and Culture",
+      "Accounting for e-Business",
+      "AI in Business",
+      "Data Application for Business",
+      "Marketing and Online Promotion",
+      "Modern Southeast Asian Cuisine",
+      "Airport Passenger Terminal Operations",
+      "Child Care and Development",
+      "Foundation in Chinese Medicine",
+      "Health Care Practice",
+      "Medical Laboratory Science",
+      "Rehabilitation Care Practice",
+      "Applied Psychology",
+      "Practical Psychology",
+      "Exercise and Fitness Coaching",
+      "Exercise Science and Health Fitness",
+      "Animal Care",
+      "Electrical and Energy Engineering",
+      "AI and Robotics",
+      "eSports Technology and Management",
+      "Tech Basics",
+      "Railway Studies",
+      "Environmental Engineering",
+      "Building Facilities Engineering",
+      "Building Technology",
+      "Constructing Smart Cities",
+      "Creative Advertising",
+      "Display and Jewellery Design",
+      "Entrepreneurship for SME",
+      "Food Innovation and Science",
+      "Image Design",
+      "Public Relations and Communication"
+    ],
+    "weights": {}
+  },
+  "JSSV08": {
+    "source": "https://thei.edu.hk/departments/department-of-design-and-architecture/bachelor-of-science-honours-surveying/",
+    "apl_policy": "any",
+    "weights": {}
+  },
+  "JSSV09": {
+    "source": "https://thei.edu.hk/departments/department-of-sport-and-recreation/bachelor-of-social-sciences-honours-in-sports-and-recreation-management/",
+    "apl_policy": [
+      "Hospitality Services in Practice",
+      "Health Care Practice",
+      "Rehabilitation Care Practice",
+      "Exercise and Fitness Coaching",
+      "Exercise Science and Health Fitness",
+      "Sports Coaching and Management",
+      "Events Planning and Operation",
+      "Fundamental Health Care"
+    ],
+    "weights": {
+      "Physical Education": 2
+    }
+  },
+  "JSSV10": {
+    "source": "https://thei.edu.hk/departments/department-of-construction-environment-and-engineering/bachelor-of-engineering-honours-building-services-engineering/",
+    "apl_policy": [
+      "Digital Construction",
+      "Electrical and Energy Engineering",
+      "AI and Robotics",
+      "Tech Basics",
+      "Aviation Studies",
+      "Automotive Technology",
+      "Building Facilities Engineering",
+      "Building Technology",
+      "Constructing Smart Cities"
+    ],
+    "weights": {}
+  },
+  "JSSV13": {
+    "source": "https://thei.edu.hk/departments/department-of-sport-and-recreation/bachelor-of-social-sciences-honours-in-sports-coaching/",
+    "apl_policy": [
+      "Hospitality Services in Practice",
+      "Health Care Practice",
+      "Rehabilitation Care Practice",
+      "Exercise and Fitness Coaching",
+      "Exercise Science and Health Fitness",
+      "Sports Coaching and Management",
+      "Events Planning and Operation",
+      "Fundamental Health Care"
+    ],
+    "weights": {
+      "Physical Education": 2
+    }
+  },
+  "JSSV14": {
+    "source": "https://thei.edu.hk/departments/department-of-sport-and-recreation/bachelor-of-social-sciences-honours-in-sports-therapy/",
+    "apl_policy": [
+      "Hospitality Services in Practice",
+      "Health Care Practice",
+      "Rehabilitation Care Practice",
+      "Exercise and Fitness Coaching",
+      "Exercise Science and Health Fitness",
+      "eSports Technology and Management",
+      "Sports Coaching and Management",
+      "Events Planning and Operation",
+      "Fundamental Health Care"
+    ],
+    "weights": {}
+  },
+  "JSSW01": {
+    "source": "https://www.uowchk.edu.hk/bavom",
+    "scores_2026": {
+      "mean": 15.4
+    }
+  },
+  "JSSW02": {
+    "source": "https://www.uowchk.edu.hk/bmsom",
+    "scores_2026": {
+      "mean": 18.0
+    }
+  }
+}

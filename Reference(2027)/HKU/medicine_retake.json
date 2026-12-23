@@ -1,0 +1,23 @@
+{
+  "source": "https://hkumed-ugadmissions.hku.hk/ug_programmes/bachelor-of-medicine-and-bachelor-of-surgery/",
+  "collected": "2026-12-23",
+  "entry_year": 2027,
+  "JS6456": {
+    "years": [
+      2025,
+      2026,
+      2027
+    ],
+    "use": "latest_per_subject",
+    "penalty": "10%",
+    "modules_count_as_one": true
+  },
+  "JS6626": {
+    "years": [
+      2027
+    ],
+    "use": "first_attempt_only",
+    "excludes_repeaters": true,
+    "subject_to_approval": true
+  }
+}

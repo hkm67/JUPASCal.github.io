@@ -4,6 +4,7 @@ export type StudentGrades = Record<string, string>;
 
 export type Profile = {
   id: string;
+  admissionCycle?: number;
   name: string;
   grades: StudentGrades;
   // Profile-scoped picks. Optional for migration from pre-per-profile
@@ -20,6 +21,7 @@ export type RequirementPool = {
   subjects: string[];
   grade: string;
   note?: string;
+  exclude_m1_m2?: boolean;
 };
 
 export type MinRequirements = {
@@ -72,7 +74,8 @@ export type Constraint = {
   [key: string]: unknown;
 };
 
-export type Scores2025 = {
+export type FormulaYear = "2025" | "2026" | "2027";
+export type AdmissionScores = {
   median?: number | null;
   lq?: number | null;
   uq?: number | null;
@@ -88,6 +91,7 @@ export type Scores2025 = {
 export type ScoreConversionTable = {
   category_a?: Record<string, number>;
   category_c?: Record<string, number>;
+  category_c_by_language?: Record<string, Record<string, number>>;
 };
 
 export type OfferStatistic = {
@@ -137,6 +141,31 @@ export type YearChanges = {
 };
 
 export type Programme = {
+  liberal_studies?: {
+    min_grade: string;
+    accepts_for_csd: boolean;
+    counts_for_score: boolean;
+    score_as_csd?: boolean;
+    only_if_csd_not_taken?: boolean;
+    review_required?: boolean;
+    note?: string;
+    source: string;
+  };
+  admission_year?: 2026 | 2027;
+  benchmark_year?: number | null;
+  scoring_basis_year?: 2026 | 2027;
+  benchmark_source?: string | null;
+  benchmark_note?: string | null;
+  comparison_mean_only?: boolean;
+  is_new?: boolean;
+  quota_hint?: string;
+  predecessor_reference?: { code: string; year: number; scores: AdmissionScores; source: string };
+  subject_weights_2026_official?: Record<string, number>;
+  best_of_weights_2026_official?: BestOfPool[];
+  evidence?: string[];
+  review_flags?: string[];
+  formula_estimated?: boolean;
+  entry_score_differs?: boolean;
   jupas_code: string;
   name_en: string;
   name_zh?: string | null;
@@ -146,10 +175,14 @@ export type Programme = {
   formula_2025_id?: string | null;
   formula_2026?: string | null;
   formula_2026_id?: string | null;
+  formula_2027?: string | null;
+  formula_2027_id?: string | null;
   subject_weights_2025?: Record<string, number>;
   subject_weights_2026?: Record<string, number>;
+  subject_weights_2027?: Record<string, number>;
   best_of_weights_2025?: BestOfPool[];
   best_of_weights_2026?: BestOfPool[];
+  best_of_weights_2027?: BestOfPool[];
   // HKUST-only: the sequential graded-pool formula (English/Math ×2 → tiered
   // "best from pool" → best-of-other pools, optionally a `better_of`). This is
   // the AUTHORITATIVE HKUST model the calculator walks; the flat
@@ -160,8 +193,18 @@ export type Programme = {
   // when a real weighting/formula change exists). Drives the DetailPanel pills
   // + "what changed" panel.
   year_changes?: YearChanges | null;
-  min_requirements_2026: MinRequirements;
+  min_requirements_2026?: MinRequirements;
+  min_requirements_2027?: MinRequirements;
   calculation_constraints?: Constraint[];
+  entry_constraints?: Constraint[];
+  entry_score_conversion_table?: ScoreConversionTable;
+  entry_hkust_formula_steps?: HkustFormulaStep[];
+  default_weight?: number;
+  entry_default_weight?: number;
+  allow_m1_m2?: boolean;
+  category_c_max?: number;
+  category_c_eligibility_max?: number;
+  category_c_eligibility_levels?: Record<string, Record<string, number>>;
   score_conversion_table: ScoreConversionTable;
   // Category C (Other Languages) policy — DATA-DRIVEN (emitted by unify's curated
   // table) so the rule isn't a hardcoded JS-code list in the runtime:
@@ -178,16 +221,20 @@ export type Programme = {
   //   string[] – only the listed ApL subjects (PolyU/CUHK per-programme lists)
   // ApL is scored through the programme's Cat-A table at the equivalent level.
   apl_policy?: "none" | "any" | string[];
+  /** If present, overrides recognition only when filling an entry requirement. */
+  apl_eligibility_policy?: "none" | "any" | string[];
   // Max number of ApL subjects that may count toward the score (default 1;
   // HKMU/SSSDP allow 2).
   apl_max?: number;
+  apl_eligibility_max?: number;
   // Minimum ApL attainment that counts (eligibility floor + how bare "Attained"
   // scores):
   //   "dist1"    (default) – needs ≥ Distinction (I) (→ L3); bare "Attained" → 0
   //   "attained"           – bare "Attained" accepted, scores DSE Level 2 (HKMU)
   //   "l3"                 – bare "Attained" accepted, scores DSE Level 3 (LingnanU:
   //                          its calculator scores both Attained and Dist (I) as L3)
-  apl_min_level?: "dist1" | "attained" | "l3";
+  apl_min_level?: "dist1" | "dist2" | "attained" | "l3";
+  apl_relevance_required?: boolean;
   // HKUST: ApL is accepted ONLY as a 6th-subject bonus, never a Best-5 elective and
   // never an eligibility elective. When set, ApL is excluded from the main Best-N
   // and from elective-requirement matching, but still feeds the 6th-subject bonus.
@@ -201,7 +248,8 @@ export type Programme = {
   // score is computed (e.g. CUHK MBChB-GPS JS4502: total ≥ 40 with 5** in any 4).
   extra_eligibility?: { min_total?: number; min_top_grade_count?: number; top_grade?: string };
   max_achievable_score?: number | null;
-  scores_2025: Scores2025;
+  scores_2025?: AdmissionScores;
+  scores_2026?: AdmissionScores;
   // Set when the stored benchmark is NOT a raw same-formula historical score but a
   // recalculation of the 2025 admission results with the (changed) 2026 formula, so
   // it stays comparable to a 2026-formula-scored student. Currently "cuhk_2026_recalculated"
@@ -237,7 +285,17 @@ export type Programme = {
     consideration?: string;                           // HKU only
     policy_en?: string | null;
     source?: string | null;
+    excludes_repeaters?: boolean;
+    unquantified_penalty?: boolean;
   } | null;
+  entry_retake?: Programme["retake"];
+  entry_apl_policy?: Programme["apl_policy"];
+  entry_apl_max?: number;
+  entry_apl_min_level?: Programme["apl_min_level"];
+  entry_apl_bonus_only?: boolean;
+  entry_apl_advisory_only?: boolean;
+  entry_category_c_policy?: Programme["category_c_policy"];
+  entry_category_c_max?: number;
   quota?: number | null;
   // Joint-admission intake shared across several programmes: the combined total
   // + the JS codes that share it (so the UI can say "N places shared across M").
@@ -250,6 +308,9 @@ export type Programme = {
   // institutions — interview (all 9) plus portfolio/audition/test where the
   // source states it (e.g. PolyU "submit a portfolio").
   non_academic?: ProgrammeRequirement[] | null;
+  selection_sources?: string[];
+  selection_status?: "verified" | "unpublished" | "review";
+  selection_notes?: string[];
 
   // JUPAS-site baseline (populated by scripts/extraction/jupas_detail_scrap.py)
   jupas_url?: string | null;
@@ -314,6 +375,7 @@ export type CalculationResult = {
   selected: CandidateScore[];
   allCandidates: CandidateScore[];
   score_type: string;
+  incomplete?: boolean;
   // ApL subjects the student holds that this programme recognises but does NOT
   // quantify into the score (CUHK advisory-only) — surfaced as an advantage note.
   recognizedApL?: string[];
@@ -349,6 +411,8 @@ export type BenchmarkBand = "above-uq" | "above-median" | "above-lq" | "below-lq
 export type ProgrammeResult = {
   programme: Programme;
   calculation: CalculationResult;
+  entryCalculation?: CalculationResult;
+  hasLiberalStudies?: boolean;
   eligibility: EligibilityResult;
   comparisons: BenchmarkComparison[];
   band: BenchmarkBand;

@@ -4,6 +4,7 @@ import type {
   Constraint,
   EligibilityDetail,
   EligibilityResult,
+  FormulaYear,
   MinRequirements,
   Programme,
   RequirementPool,
@@ -12,14 +13,18 @@ import type {
 import { acceptsCategoryC, categoryCBasePoints, categoryCCanSatisfyElective, isCategoryCGrade, isCategoryCSubject } from "./categoryC";
 import { categoryBAccepted, categoryBAdvisory, categoryBBasePoints, categoryBCanSatisfyElective, isCategoryBSubject } from "./categoryB";
 import {
-  canonicalSubject, CAT_A_SUBJECTS, CAT_B_SUBJECTS, CAT_C_SUBJECTS, CORE_SUBJECTS,
-  M1_SUBJECT, M2_SUBJECT, M12_SUBJECT, SUBJECT_EXPANSIONS,
+  canonicalSubject, courseIdentity, normalizeSubjectKey, CAT_A_SUBJECTS, CAT_B_SUBJECTS, CAT_C_SUBJECTS, CORE_SUBJECTS,
+  CSD_SUBJECT, DSE_GRADES, LS_SUBJECT, M1_SUBJECT, M2_SUBJECT, M12_SUBJECT, SUBJECT_EXPANSIONS,
 } from "./subjects";
 import { cuhkWorstCaseFactor, HKU_RETAKE_RATE } from "./retake";
 
+import { benchmarks, entryPolicy, entryYear, scoringBasisYear } from "./scoreBasis";
+import { selectHkust } from "./hkust";
+
+const isModule = (subject: string) => subject === M12_SUBJECT || subject === M1_SUBJECT || subject === M2_SUBJECT;
 const CAT_A_SET = new Set(CAT_A_SUBJECTS);
 const SUBJECT_ORDER = new Map([
-  ...CORE_SUBJECTS, M1_SUBJECT, M2_SUBJECT, M12_SUBJECT, ...CAT_A_SUBJECTS, ...CAT_B_SUBJECTS, ...CAT_C_SUBJECTS,
+  ...CORE_SUBJECTS, LS_SUBJECT, M1_SUBJECT, M2_SUBJECT, M12_SUBJECT, ...CAT_A_SUBJECTS, ...CAT_B_SUBJECTS, ...CAT_C_SUBJECTS,
 ].map((subject, index) => [subject, index]));
 
 function bySubjectOrder(a: CandidateScore, b: CandidateScore) {
@@ -32,38 +37,16 @@ function bySubjectOrder(a: CandidateScore, b: CandidateScore) {
 // (and ONLY these) must be dropped before scoring — a broad "contains a colon"
 // skip also swallows real subjects whose names contain a colon (Category C
 // languages, Combined Science). Kept in sync with dataWorker.ts's visibleGrades().
-export const SLOT_BOOKKEEPING_KEY = /^(?:elective-[1-4]|cat-[bc]):subject$|^m12:module$/;
+export const SLOT_BOOKKEEPING_KEY = /^(?:elective-[1-4]|cat-b(?:-2)?|cat-c(?:-[2-4])?):subject$|^m12:module$/;
 
-// HKUST's max attainable base points (a 5** subject — see its score-conversion
-// table). Only used to phrase the bonus as a "% of a full-marks subject" label.
-const UST_MAX_BASE_POINTS = 8.5;
-
-// HKUST's 6th-subject bonus table only lists rows for an equivalent score of 3+
-// (Cat-A Level 3, Cat-B Distinction I, Cat-C A2/N3/…). A subject below that earns
-// NO bonus, so the bonus base must ignore any unused candidate under this floor.
-const UST_BONUS_MIN_BASE = 3;
-
-function normalizeSubjectKey(name: string) {
-  if (!name) return name;
-  const n = name.toUpperCase();
-  if (n === "MATHEMATICS COMPULSORY PART" || n === "MATHEMATICS" || n === "MATHEMATICS (COMPULSORY PART)") {
-    return "Mathematics (Compulsory Part)";
-  }
-  if ((n.includes("MODULE 1") || n.includes("CALCULUS AND STATISTICS") || n.includes("M1")) && (n.includes("EXTENDED") || n.includes("PART"))) {
-    return "Mathematics Extended Part (Module 1)";
-  }
-  if ((n.includes("MODULE 2") || n.includes("ALGEBRA AND CALCULUS") || n.includes("M2")) && (n.includes("EXTENDED") || n.includes("PART"))) {
-    return "Mathematics Extended Part (Module 2)";
-  }
-  return name;
-}
+export { normalizeSubjectKey } from "./subjects";
 
 // Does a candidate subject satisfy a pool of accepted subjects? Both sides are
 // resolved to canonical names first (via the shared registry), so an alias or
 // variant spelling still matches even if one ever slips past the data pipeline.
 // A candidate that stands for a family (e.g. "… Module 1 or 2") also matches
 // when the pool lists any family member ("… Module 1" / "… Module 2").
-function includesM12Aware(subjects: string[] = [], candidate: string) {
+export function includesM12Aware(subjects: string[] = [], candidate: string) {
   const cand = canonicalSubject(candidate);
   const pool = subjects.map(canonicalSubject);
   if (pool.includes(cand)) return true;
@@ -78,7 +61,7 @@ function includesM12Aware(subjects: string[] = [], candidate: string) {
 // The programme's most common subject weight — the "standard elective" weight on
 // this programme's scale (1 for most institutions; 7 for PolyU's uniform ×7 model).
 // Used as the default multiplier for a subject not explicitly listed (ApL).
-function modalWeight(values: number[]): number {
+export function modalWeight(values: number[]): number {
   const counts = new Map<number, number>();
   for (const w of values) counts.set(w, (counts.get(w) ?? 0) + 1);
   let best = 1;
@@ -92,123 +75,26 @@ function modalWeight(values: number[]): number {
   return best;
 }
 
-// HKUST's engineering/science formula is a SEQUENCE of weighted slots, not a plain
-// weighted Best-N: after the required cores, each "best from pool" slot picks the
-// single best still-unused subject and applies THAT slot's per-subject weight. Pools
-// are graded — e.g. "best of {Physics ×2, ICT ×1.5, Bio·Chem ×1}" gives the winner
-// its own weight and relegates the losers to later (lower-weight) slots. This can't
-// be expressed as flat weights + best-of, so we walk `hkust_formula_steps` directly.
-type HkustFormulaStep = {
-  type: "required" | "best_from_pool" | "better_of";
-  subject?: string;
-  weight?: number;
-  subject_filter?: string[];
-  weights?: { subjects: string[]; weight: number }[];
-  eligible_categories?: string[];
-};
-
-// Collapse a formula-step subject name OR a student-grade key to one canonical form
-// so they compare equal (handles the long "(Algebra and Calculus) - Module 2" module
-// names and the "Compulsory Part" core).
-function hkNorm(name: string): string {
-  return canonicalSubject(normalizeSubjectKey(name));
+// Pre-2024 Liberal Studies has two distinct uses. A programme may recognise
+// the result for the core minimum without awarding any points for it.
+export function liberalStudiesPass(programme: Programme, grade: string): boolean {
+  const policy = programme.liberal_studies;
+  const rank = DSE_GRADES.indexOf(grade);
+  return !!policy?.accepts_for_csd && rank > 0 && grade !== "U" && rank <= DSE_GRADES.indexOf(policy.min_grade);
 }
 
-// Score the HKUST sequential formula in place: each step consumes one candidate and
-// pushes it to `selectedSubjects` with its slot weight; the caller's `addScore`
-// accumulates the total. Leaves unused candidates for the 6th-subject bonus.
-function scoreHkustSteps(
-  steps: HkustFormulaStep[],
-  candidates: CandidateScore[],
-  selectedSubjects: CandidateScore[],
-  programme: Programme,
-  addScore: (points: number) => void,
-): void {
-  const catOk = (step: HkustFormulaStep, cand: CandidateScore): boolean => {
-    // ApL only ever feeds the 6th-subject bonus, never a scored slot.
-    if (programme.apl_bonus_only && isCategoryBSubject(cand.subject)) return false;
-    const cats = step.eligible_categories;
-    if (!cats || !cats.length) return true;
-    if (isCategoryBSubject(cand.subject)) return cats.includes("Category B");
-    if (isCategoryCSubject(cand.subject)) return cats.includes("Category C");
-    return true; // Core / Category A
-  };
-  const stepWeight = (step: HkustFormulaStep, cand: CandidateScore): number => {
-    for (const group of step.weights || []) {
-      if ((group.subjects || []).some((s) => hkNorm(s) === hkNorm(cand.subject))) return group.weight;
-    }
-    return 1; // "other subjects" default
-  };
-  const take = (cand: CandidateScore, weight: number, compulsory: boolean): void => {
-    cand.used = true;
-    cand.isCompulsory = compulsory;
-    cand.multiplier = weight;
-    cand.weightedScore = cand.basePoints * weight;
-    selectedSubjects.push(cand);
-    addScore(cand.weightedScore);
-  };
-  // Phase 1 — the required cores (English, Math) are fixed.
-  for (const step of steps) {
-    if (step.type === "required" && step.subject) {
-      const cand = candidates.find((c) => !c.used && hkNorm(c.subject) === hkNorm(step.subject!));
-      if (cand) take(cand, Number(step.weight ?? 1), true);
-    }
-  }
-
-  // Phase 2 — the best_from_pool slots. Choose the assignment of still-unused
-  // candidates to these slots that MAXIMISES the total (slot weighted scores plus
-  // the 6th-subject bonus), NOT a per-slot greedy pick. Greedy can strand a subject
-  // that would score higher in a LATER slot's weighting — e.g. an "any" slot grabs a
-  // plainly-high ×1 subject over M1/M2, pushing M1/M2 to a ×1 slot and losing its ×2.
-  // Slot count is tiny (≤3), so an exhaustive search is cheap.
-  const poolSteps = steps.filter((step) => step.type === "best_from_pool");
-  if (poolSteps.length) {
-    const avail = candidates.filter((c) => !c.used);
-    const ust = (programme.calculation_constraints || []).find((c) => c.type === "hkust_weighted_best");
-    const bonusRate = ust ? Number(ust.max_attainable_weighting || 5) * (Number(ust.bonus_percentage || 5) / 100) : 0;
-    const slotEligible = (step: HkustFormulaStep, cand: CandidateScore): boolean => {
-      if (!catOk(step, cand)) return false;
-      const filter = step.subject_filter || [];
-      return !filter.length || filter.some((s) => hkNorm(s) === hkNorm(cand.subject));
-    };
-    let bestTotal = -Infinity;
-    let bestPicks: { cand: CandidateScore; weight: number }[] = [];
-    const chosen: { cand: CandidateScore; weight: number }[] = [];
-    const inPool = new Set<CandidateScore>();
-    const search = (i: number, slotSum: number): void => {
-      if (i === poolSteps.length) {
-        // 6th-subject bonus = rate × best base among the still-unused (mirrors the
-        // hkust_weighted_best block below, which is best-base of the unused).
-        let bonusBase = 0;
-        // An incomplete set of slots cannot receive a bonus in the final sum.
-        if (bonusRate > 0 && selectedSubjects.length + chosen.length === ust?.subject_count) {
-          for (const c of avail) if (!inPool.has(c) && c.basePoints >= UST_BONUS_MIN_BASE && c.basePoints > bonusBase) bonusBase = c.basePoints;
-        }
-        const total = slotSum + bonusRate * bonusBase;
-        if (total > bestTotal) { bestTotal = total; bestPicks = chosen.slice(); }
-        return;
-      }
-      const step = poolSteps[i];
-      let anyEligible = false;
-      for (const cand of avail) {
-        if (inPool.has(cand) || !slotEligible(step, cand)) continue;
-        anyEligible = true;
-        const weight = stepWeight(step, cand);
-        inPool.add(cand); chosen.push({ cand, weight });
-        search(i + 1, slotSum + cand.basePoints * weight);
-        chosen.pop(); inPool.delete(cand);
-      }
-      if (!anyEligible) search(i + 1, slotSum); // slot unfillable (student lacks a pool subject)
-    };
-    search(0, 0);
-    for (const { cand, weight } of bestPicks) take(cand, weight, false);
-  }
+export function liberalStudiesPoints(programme: Programme, grade: string): number {
+  const policy = programme.liberal_studies;
+  if (!policy || !grade || grade === "U" || !DSE_GRADES.includes(grade)) return 0;
+  const scale = programme.score_conversion_table.category_a;
+  if (policy.score_as_csd) return liberalStudiesPass(programme, grade) ? scale?.A ?? 0 : 0;
+  return policy.counts_for_score ? scale?.[grade] ?? 0 : 0;
 }
 
 export function calculateScore(
   studentGrades: StudentGrades,
   programme: Programme,
-  year: "2025" | "2026" = "2025",
+  year: FormulaYear = programme?.admission_year === 2027 ? scoringBasisYear(programme) : "2025",
   // Canonical names of subjects the student RETOOK (HKDSE repeater). Drives the
   // retake penalty at the end — empty/undefined means "not a retaker", no penalty.
   retakenSubjects: string[] = [],
@@ -217,6 +103,11 @@ export function calculateScore(
     return { totalScore: 0, selected: [], allCandidates: [], score_type: "actual" };
   }
 
+  const current = entryYear(programme) === "2027";
+  // Excel rounds halves up. An exact decimal such as 62.25 × 0.95
+  // can land just below the midpoint as a binary floating-point number.
+  const round = (value: number) => current ? Math.round((value + 1e-10) * 1000) / 1000 : Number(value.toFixed(3));
+  if (year === entryYear(programme)) programme = entryPolicy(programme);
   const rawWeights = programme[`subject_weights_${year}`] || {};
   const weights: Record<string, number> = {};
   for (const [key, value] of Object.entries(rawWeights)) {
@@ -228,7 +119,13 @@ export function calculateScore(
     subjects: pool.subjects.map(normalizeSubjectKey),
   }));
   const constraints = programme.calculation_constraints || [];
+  const halfReplaceConstraint = constraints.find((constraint) => constraint.type === "m1m2_half_replacement");
   const convTable = programme.score_conversion_table.category_a || {};
+  const csd = studentGrades[CSD_SUBJECT];
+  const ls = studentGrades[LS_SUBJECT];
+  const lsPoints = current && ls && !(csd && programme.liberal_studies?.only_if_csd_not_taken)
+    ? liberalStudiesPoints(programme, ls) : 0;
+  const preferLS = lsPoints > (csd === "A" || csd === "Attained" ? convTable.A ?? 0 : 0);
   const catCTable = programme.score_conversion_table.category_c || {};
   // Weight for an elective NOT explicitly listed in the weights map — an Applied
   // Learning (Cat B) subject, or a Category C Other Language on a programme that
@@ -249,7 +146,8 @@ export function calculateScore(
   const catCDefaultWeight = denseWeightMap ? Math.min(...catAWeights) : 1;
   const candidates: CandidateScore[] = [];
 
-  for (const [subject, grade] of Object.entries(studentGrades)) {
+  for (const [subject, inputGrade] of Object.entries(studentGrades)) {
+    const grade = subject === CSD_SUBJECT && inputGrade === "Attained" ? "A" : inputGrade;
     if (!grade || grade === "U") continue;
     // Skip non-grade UI/slot POINTER keys (`elective-N:subject`, `cat-c:subject`,
     // `cat-b:subject`, `m12:module`) — their value is a subject name, not a DSE
@@ -258,21 +156,27 @@ export function calculateScore(
     // Science "…: Biology + Chemistry"), and a broad colon skip silently dropped
     // them from scoring + eligibility.
     if (SLOT_BOOKKEEPING_KEY.test(subject)) continue;
+    // A zero-point CSD placeholder can fill a graded position or show up
+    // as the sixth subject. Only programmes awarding CSD points can use it.
+    if (subject === CSD_SUBJECT && (!convTable.A || preferLS || grade !== "A")) continue;
+    if (subject === LS_SUBJECT && !preferLS) continue;
+    if (current && (!SUBJECT_ORDER.has(subject) || (programme.allow_m1_m2 === false && isModule(subject)))) continue;
     // Programmes that ignore Category C (Other Languages) entirely — the
     // language never enters their score (e.g. HKBU JS2120 "不計日文").
     if (isCategoryCSubject(subject) && !acceptsCategoryC(programme)) continue;
     // Applied Learning (Cat B): only scored when the programme considers it.
     if (isCategoryBSubject(subject) && !categoryBAccepted(programme, subject)) continue;
-    const basePoints = isCategoryCSubject(subject)
+    const basePoints = subject === LS_SUBJECT ? lsPoints : isCategoryCSubject(subject)
       ? categoryCBasePoints(programme, subject, grade, catCTable) ?? 0
       : isCategoryBSubject(subject)
         ? categoryBBasePoints(programme, subject, grade) ?? 0
         : convTable[grade] ?? 0;
-    let multiplier = weights[subject]
-      || (isCategoryBSubject(subject) ? aplDefaultWeight
+    if (current && basePoints <= 0) continue;
+    let multiplier = weights[subject] ?? programme.default_weight
+      ?? (isCategoryBSubject(subject) ? aplDefaultWeight
         : isCategoryCSubject(subject) ? catCDefaultWeight : 1);
     if (subject === "Mathematics Extended Part (Module 1 or 2)") {
-      multiplier = weights["Mathematics Extended Part (Module 1)"] || weights["Mathematics Extended Part (Module 2)"] || 1;
+      multiplier = weights["Mathematics Extended Part (Module 1)"] || weights["Mathematics Extended Part (Module 2)"] || programme.default_weight || 1;
     }
     candidates.push({
       subject,
@@ -290,16 +194,42 @@ export function calculateScore(
   const ustBonusConstraint = constraints.find((constraint) => constraint.type === "hkust_weighted_best");
   // Stable sorts and pool searches retain this order on equal contributions.
   // HKU applies deductions after selection, so retake flags must not break ties.
-  if (ustBonusConstraint || programme.retake?.scope === "retake_subject") candidates.sort(bySubjectOrder);
-
-  // Category B (Applied Learning): at most apl_max ApL subjects may count toward
-  // the score (default 1; HKMU/SSSDP allow 2) — keep the highest-scoring ones,
-  // exclude the rest from selection.
-  const aplMax = programme.apl_max ?? 1;
-  const aplCandidates = candidates
-    .filter((candidate) => isCategoryBSubject(candidate.subject))
-    .sort((a, b) => b.weightedScore - a.weightedScore);
-  for (let i = aplMax; i < aplCandidates.length; i++) aplCandidates[i].used = true;
+  if (current || ustBonusConstraint || programme.retake?.scope === "retake_subject") candidates.sort(bySubjectOrder);
+  if (current || ustBonusConstraint) {
+    // Both titles of a renamed course may occur in an imported profile.
+    // Keep its better result before allocating positional weights or bonuses.
+    const gradedApL = candidates.filter(c => isCategoryBSubject(c.subject));
+    if (gradedApL.length > 1) {
+      const seen = new Set<string>();
+      for (const c of gradedApL.sort((a, b) => b.basePoints - a.basePoints)) {
+        const key = courseIdentity(c.subject);
+        if (seen.has(key)) candidates.splice(candidates.indexOf(c), 1);
+        seen.add(key);
+      }
+    }
+    if (candidates.some(c => isModule(c.subject))) {
+      const modules = candidates.filter(c => isModule(c.subject))
+        .sort((a, b) => b.weightedScore - a.weightedScore);
+      for (const module of modules.slice(1)) candidates.splice(candidates.indexOf(module), 1);
+    }
+  }
+  if (ustBonusConstraint) {
+    if (!programme.hkust_formula_steps?.length) throw new Error("Missing HKUST formula for " + programme.jupas_code);
+    const apl = candidates.filter(c => isCategoryBSubject(c.subject)).sort((a, b) => b.basePoints - a.basePoints);
+    for (const extra of apl.slice(1)) candidates.splice(candidates.indexOf(extra), 1);
+    // The HKUST recipe runs before the generic category caps. Only the
+    // best language can occupy a scored slot or earn the unused bonus.
+    const languages = candidates.filter(c => isCategoryCSubject(c.subject)).sort((a, b) => b.basePoints - a.basePoints);
+    for (const extra of languages.slice(1)) candidates.splice(candidates.indexOf(extra), 1);
+    const unscoredApL = !apl.length && Object.entries(studentGrades).some(([s, g]) =>
+      isCategoryBSubject(s) && g && g !== "U");
+    const selected = selectHkust(programme.hkust_formula_steps, candidates, ustBonusConstraint,
+      candidates.length + Number(unscoredApL));
+    return {
+      totalScore: round(selected.reduce((sum, c) => sum + c.weightedScore, 0)),
+      formula: programme[`formula_${year}`], selected, allCandidates: candidates, score_type: "actual",
+    };
+  }
 
   // Pools are POSITIONAL: they apply in data order and CONSUME their picks — a
   // candidate claimed by an earlier pool cannot fill a later pool's slot (CityU
@@ -329,13 +259,44 @@ export function calculateScore(
     }
   }
 
+  // Category B (Applied Learning): at most apl_max ApL subjects may count toward
+  // the score (default 1; HKMU/SSSDP allow 2) — keep the highest-scoring ones,
+  // exclude the rest from selection.
+  const aplMax = programme.apl_max ?? 1;
+  const aplCandidates = candidates
+    .filter((candidate) => isCategoryBSubject(candidate.subject))
+    .sort((a, b) => b.weightedScore - a.weightedScore);
+  for (let i = aplMax; i < aplCandidates.length; i++) aplCandidates[i].used = true;
+
+  if (current || constraints.some(c => c.type === "best_of_math_extended_or_category_c")) {
+    function cap(match: (s: string) => boolean, limit: number) {
+      const items = candidates.filter(c => !c.used && match(c.subject))
+        .sort((a, b) => b.weightedScore - a.weightedScore);
+      for (let i = limit; i < items.length; i++) items[i].used = true;
+    }
+    cap(isCategoryCSubject, programme.category_c_max ?? 1);
+    for (const c of constraints) {
+      if (c.type === "max_category_b_c") {
+        cap(s => isCategoryBSubject(s) || isCategoryCSubject(s), c.limit ?? 1);
+      }
+      if (c.type === "best_of_math_extended_or_category_c") {
+        cap(s => isModule(s) || isCategoryCSubject(s), 1);
+      }
+      if (c.type === "round_contributions") {
+        const scale = 10 ** Number(c.digits ?? 2);
+        for (const subject of candidates) subject.weightedScore = Math.round((subject.weightedScore + Number.EPSILON) * scale) / scale;
+      }
+    }
+  }
   const maxWeightedConstraint = constraints.find((constraint) => constraint.type === "max_weighted_subjects");
   if (maxWeightedConstraint) {
     // At the same multiplier keep the larger contribution under the cap.
-    candidates.sort((a, b) => b.multiplier - a.multiplier || b.weightedScore - a.weightedScore);
+    candidates.sort(maxWeightedConstraint.order === "weighted_score"
+      ? (a, b) => b.weightedScore - a.weightedScore || b.multiplier - a.multiplier || b.basePoints - a.basePoints
+      : (a, b) => b.multiplier - a.multiplier || b.weightedScore - a.weightedScore);
     let weightedCount = 0;
     for (const candidate of candidates) {
-      if (candidate.multiplier > 1) {
+      if (!candidate.used && candidate.multiplier > 1) {
         if (weightedCount < Number(maxWeightedConstraint.limit || 0)) {
           weightedCount++;
         } else {
@@ -350,7 +311,8 @@ export function calculateScore(
   const compulsoryConstraint = constraints.find((constraint) => constraint.type === "compulsory_subjects");
   if (compulsoryConstraint?.subjects) {
     for (const candidate of candidates) {
-      candidate.isCompulsory = includesM12Aware(compulsoryConstraint.subjects, candidate.subject);
+      candidate.isCompulsory = includesM12Aware(compulsoryConstraint.subjects,
+        candidate.subject === LS_SUBJECT ? CSD_SUBJECT : candidate.subject);
     }
   }
 
@@ -362,20 +324,10 @@ export function calculateScore(
   // tracked at function scope so the bonus gates below still see the full base.
   let reservedSlots = 0;
 
-  // HKUST sequential formula (graded per-slot pools) — walk the recipe directly
-  // instead of the generic weighted Best-N. better-of programmes keep the generic
-  // path (their pool is a two-option "take the higher" that the recipe encodes
-  // separately). See scoreHkustSteps + hkust_formula_steps.
-  const hkustSteps = (programme as { hkust_formula_steps?: HkustFormulaStep[] }).hkust_formula_steps;
-  const usingHkustSteps = Array.isArray(hkustSteps)
-    && hkustSteps.some((step) => step.type === "best_from_pool")
-    && !hkustSteps.some((step) => step.type === "better_of");
-  if (usingHkustSteps) {
-    scoreHkustSteps(hkustSteps!, candidates, selectedSubjects, programme, (points) => { totalScore += points; });
-  }
-
   const bonus6 = getBonusConstraint(constraints, "bonus_6th");
-  if (!usingHkustSteps) {
+  // PolyU checks the converted level score for the sixth subject. This
+  // includes recognised Applied Learning and Other Language grades.
+  const qualifies = (c: CandidateScore) => c.basePoints >= 3;
   for (const candidate of candidates.filter((candidate) => candidate.isCompulsory)) {
     candidate.used = true;
     selectedSubjects.push(candidate);
@@ -409,22 +361,18 @@ export function calculateScore(
   // M1/M2 is NOT an elective subject — it must NOT be picked as one of the "Best N"
   // here, so it stays unused for the half-replacement step below (where it can only
   // upgrade the worst subject by half its value).
-  const m1m2NotElective = constraints.some((constraint) => constraint.type === "m1m2_half_replacement");
+  const m1m2NotElective = Boolean(halfReplaceConstraint);
   const isExtendedMath = (subject: string) =>
     subject.includes("Module 1") || subject.includes("Module 2") || subject === "Mathematics Extended Part (Module 1 or 2)";
   // With equal weighted scores, leave the better sixth-subject bonus
-  // available: Level 3+ for PolyU, highest unweighted points for HKUST.
+  // available (Level 3+ for PolyU).
   const remainingPotentials = candidates.filter((candidate) => !candidate.used).sort((a, b) =>
     b.weightedScore - a.weightedScore ||
-    (bonus6?.polyu_style ? Number(qualifiesForPolyUBonus(a)) - Number(qualifiesForPolyUBonus(b)) : 0) ||
-    (ustBonusConstraint ? a.basePoints - b.basePoints : 0)
+    (bonus6?.polyu_style ? Number(qualifies(a)) - Number(qualifies(b)) : 0)
   );
   for (const candidate of remainingPotentials) {
     if (selectedSubjects.length >= targetCount) break;
     if (m1m2NotElective && isExtendedMath(candidate.subject)) continue;
-    // HKUST: ApL never enters the Best-N — it stays unused so it can only feed the
-    // 6th-subject bonus below (hkust_weighted_best).
-    if (programme.apl_bonus_only && isCategoryBSubject(candidate.subject)) continue;
     const mathConstraint = constraints.find((constraint) => constraint.type === "maths_m1m2_as_one");
     if (mathConstraint && candidate.subject.includes("Mathematics") && selectedSubjects.some((subject) => subject.subject.includes("Mathematics"))) {
       continue;
@@ -433,7 +381,6 @@ export function calculateScore(
     selectedSubjects.push(candidate);
     totalScore += candidate.weightedScore;
   }
-  } // end generic (non-HKUST-steps) selection
 
   let bonusCandidates = candidates.filter((candidate) => !candidate.used).sort((a, b) => b.weightedScore - a.weightedScore);
   // A reserved (unfilled) slot still counts toward the base for the bonus gate —
@@ -441,7 +388,7 @@ export function calculateScore(
   if (bonus6 && selectedSubjects.length + reservedSlots === 5) {
     let eligible = bonusCandidates;
     if (bonus6.polyu_style) {
-      eligible = eligible.filter(qualifiesForPolyUBonus);
+      eligible = eligible.filter(qualifies);
     }
     const bonusSubject = eligible[0];
     if (bonusSubject) {
@@ -470,26 +417,20 @@ export function calculateScore(
     }
   }
 
-  if (ustBonusConstraint && selectedSubjects.length === ustBonusConstraint.subject_count) {
-    const bonusSubject = candidates.filter((candidate) => !candidate.used && candidate.basePoints >= UST_BONUS_MIN_BASE).sort((a, b) => b.basePoints - a.basePoints)[0];
-    if (bonusSubject) {
-      const bonusRate = Number(ustBonusConstraint.max_attainable_weighting || 5) * (Number(ustBonusConstraint.bonus_percentage || 5) / 100);
-      const bonusPoints = bonusRate * bonusSubject.basePoints;
-      totalScore += bonusPoints;
-      bonusSubject.weightedScore = bonusPoints;
-      bonusSubject.used = true;
-      bonusSubject.isBonus = true;
-      bonusSubject.bonusValue = `+${((bonusSubject.basePoints / UST_MAX_BASE_POINTS) * Number(ustBonusConstraint.bonus_percentage || 5)).toFixed(2)}% of total`;
-      selectedSubjects.push(bonusSubject);
-    }
-  }
-
-  const halfReplaceConstraint = constraints.find((constraint) => constraint.type === "m1m2_half_replacement");
   if (halfReplaceConstraint) {
     const unusedM12 = candidates
       .filter((candidate) => !candidate.used && (candidate.subject.includes("Module 1") || candidate.subject.includes("Module 2") || candidate.subject === "Mathematics Extended Part (Module 1 or 2)"))
       .sort((a, b) => b.weightedScore - a.weightedScore)[0];
-    if (unusedM12) {
+    if (unusedM12 && selectedSubjects.length === 5 && !reservedSlots) {
+      // CUHK Medicine's FAQ has a distinct 3C + 2X case. M1/M2 fills
+      // the vacant sixth position at half value without reducing another.
+      unusedM12.weightedScore /= 2;
+      unusedM12.used = true;
+      unusedM12.isBonus = true;
+      unusedM12.bonusValue = "50% counted";
+      selectedSubjects.push(unusedM12);
+      totalScore += unusedM12.weightedScore;
+    } else if (unusedM12 && selectedSubjects.length === 6) {
       // "the worst one of the 6 subjects" — ALL counted subjects, INCLUDING the
       // compulsory core (Chinese/English/Math). The old filter excluded compulsory
       // subjects, so a low core grade (e.g. Chinese L4) could never be the "worst",
@@ -516,7 +457,7 @@ export function calculateScore(
   // (CUHK advisory-only) — surfaced to the candidate as an advantage, never scored.
   const recognizedApL = programme.apl_advisory_only
     ? Object.entries(studentGrades)
-        .filter(([subject, grade]) => grade && grade !== "U" && categoryBAdvisory(programme, subject))
+        .filter(([subject, grade]) => categoryBAdvisory(programme, subject, grade))
         .map(([subject]) => subject)
     : [];
 
@@ -549,8 +490,8 @@ export function calculateScore(
         totalScore -= deducted;
         retakePenalty = {
           scope: "retake_subject",
-          preScore: Number(preScore.toFixed(3)),
-          deducted: Number(deducted.toFixed(3)),
+          preScore: round(preScore),
+          deducted: round(deducted),
           subjects: penalisedSubjects,
         };
       }
@@ -561,8 +502,8 @@ export function calculateScore(
         totalScore *= factor;
         retakePenalty = {
           scope: "admission_score",
-          preScore: Number(preScore.toFixed(3)),
-          deducted: Number((preScore - totalScore).toFixed(3)),
+          preScore: round(preScore),
+          deducted: round(preScore - totalScore),
           band: retake.penalty,
           estimated: true,
         };
@@ -570,12 +511,19 @@ export function calculateScore(
     }
   }
 
+  // A capped candidate is temporarily marked used to exclude it from later
+  // pools. The final explanation should mark only actual contributors.
+  if (current) for (const c of candidates) c.used = selectedSubjects.includes(c);
   return {
-    totalScore: Number(totalScore.toFixed(3)),
+    totalScore: round(totalScore),
     formula: programme[`formula_${year}`],
     selected: selectedSubjects,
     allCandidates: candidates,
-    score_type: programme.scores_2025?.score_type || "actual",
+    score_type: programme.formula_estimated ? "estimated" : benchmarks(programme).score_type || "actual",
+    ...(current && programme.institution === "CityUHK" && (selectedSubjects.length < 5 ||
+      compulsoryConstraint?.subjects?.some(s => !selectedSubjects.some(c => c.subject === s)) ||
+      compulsoryPools.some(pool => !selectedSubjects.some(c => pool.subjects?.includes(c.subject))))
+      ? { incomplete: true } : {}),
     ...(recognizedApL.length ? { recognizedApL } : {}),
     ...(retakePenalty ? { retakePenalty } : {}),
   };
@@ -628,7 +576,7 @@ function parseFormulaCount(formula: string, institution: string): number | null 
   return matched && total >= 1 && total <= 8 ? total : null;
 }
 
-function getTargetCount(programme: Programme, year: "2025" | "2026", constraints: Constraint[]) {
+export function getTargetCount(programme: Programme, year: FormulaYear, constraints: Constraint[]) {
   const formula = programme[`formula_${year}`] || "";
   // Primary: the per-year formula text (accurate where the id is too blunt).
   const parsed = parseFormulaCount(formula, programme.institution);
@@ -648,11 +596,7 @@ function getTargetCount(programme: Programme, year: "2025" | "2026", constraints
   return 5;
 }
 
-function qualifiesForPolyUBonus(candidate: CandidateScore): boolean {
-  return ["3", "4", "5", "5*", "5**"].includes(candidate.grade);
-}
-
-function getBonusConstraint(constraints: Constraint[], type: string): (Constraint & { polyu_style?: boolean }) | undefined {
+export function getBonusConstraint(constraints: Constraint[], type: string): (Constraint & { polyu_style?: boolean }) | undefined {
   const constraint = constraints.find((item) => item.type === type);
   if (!constraint && type === "bonus_6th" && constraints.some((item) => item.type === "additional_bonus_6th")) {
     return { type, multiplier: 0.1, polyu_style: true };
@@ -666,7 +610,19 @@ function getBonusConstraint(constraints: Constraint[], type: string): (Constrain
 // if the base pattern OR any alternative is fully satisfied; we surface the
 // details of whichever pattern passes (or the base pattern's, when none do, as
 // the most representative failure).
-export function checkEligibility(studentGrades: StudentGrades, reqs: MinRequirements, programme: Programme): EligibilityResult {
+export function checkEligibility(studentGrades: StudentGrades, reqs: MinRequirements, programme: Programme,
+  retakenSubjects: string[] = []): EligibilityResult {
+  programme = entryPolicy(programme);
+  const result = checkPatterns(studentGrades, reqs, programme);
+  if (programme.retake?.excludes_repeaters && retakenSubjects.length) {
+    return { eligible: false, details: [...result.details, {
+      label: "Single sitting", pass: false, got: "Retaken subjects", need: "No repeaters",
+    }] };
+  }
+  return result;
+}
+
+function checkPatterns(studentGrades: StudentGrades, reqs: MinRequirements, programme: Programme): EligibilityResult {
   const base = checkPattern(studentGrades, reqs, programme);
   const alts = reqs?.alternatives;
   if (base.eligible || !alts || alts.length === 0) return base;
@@ -684,7 +640,20 @@ function checkPattern(studentGrades: StudentGrades, reqs: MinRequirements, progr
   for (const key of ["chi", "eng", "math", "csd"] as const) {
     const studentGrade = studentGrades[mapReqKeyToSubject(key)];
     const reqGrade = reqs?.[key];
-    const pass = compareGrades(studentGrade, reqGrade, programme);
+    if (!reqGrade && programme.admission_year === 2027) continue;
+    if (key === "csd" && programme.liberal_studies && studentGrades[LS_SUBJECT] &&
+        studentGrade !== "A" && studentGrade !== "Attained"
+        && !(studentGrade && programme.liberal_studies.only_if_csd_not_taken)) {
+      const grade = studentGrades[LS_SUBJECT];
+      const pass = liberalStudiesPass(programme, grade);
+      if (!pass) eligible = false;
+      details.push({ label: "LS", pass, got: grade,
+        need: programme.liberal_studies.accepts_for_csd ? programme.liberal_studies.min_grade : "A" });
+      continue;
+    }
+    const pass = key === "csd" && programme.admission_year === 2027
+      ? studentGrade === "A" || studentGrade === "Attained"
+      : compareGrades(studentGrade, reqGrade, programme);
     if (!pass) eligible = false;
     details.push({ label: key.toUpperCase(), pass, got: studentGrade || "N/A", need: reqGrade });
   }
@@ -696,7 +665,8 @@ function checkPattern(studentGrades: StudentGrades, reqs: MinRequirements, progr
     "Chinese Language",
     "English Language",
     "Mathematics (Compulsory Part)",
-    "Citizenship and Social Development",
+    CSD_SUBJECT,
+    LS_SUBJECT,
   ]);
 
   // Assign the student's spare subjects to the elective pools as a whole rather
@@ -714,7 +684,7 @@ function checkPattern(studentGrades: StudentGrades, reqs: MinRequirements, progr
   let poolIdx = 0;
   for (const def of electiveDefs) {
     if (!def.pool) {
-      details.push({ label: def.label, pass: true, got: "N/A", need: "N/A" });
+      if (programme.admission_year !== 2027) details.push({ label: def.label, pass: true, got: "N/A", need: "N/A" });
       continue;
     }
     const got = assigned[poolIdx++];
@@ -723,7 +693,7 @@ function checkPattern(studentGrades: StudentGrades, reqs: MinRequirements, progr
     details.push({
       label: def.label,
       pass,
-      got: got.length > 0 ? (studentGrades[got[0]] as string) : "None",
+      got: got.length > 0 ? got.map(s => studentGrades[s]).join(" / ") : "None",
       need: def.pool.grade,
       note: def.pool.note || def.pool.subjects.join("/") || "",
     });
@@ -746,7 +716,7 @@ export function applyExtraEligibility(
   const rule = programme.extra_eligibility;
   if (!rule) return result;
   const topGrade = rule.top_grade || "5**";
-  const topCount = Object.values(studentGrades).filter((g) => g === topGrade).length;
+  const topCount = Object.entries(studentGrades).filter(([s, g]) => g === topGrade && s !== LS_SUBJECT).length;
   const scoreOk = typeof rule.min_total !== "number" || totalScore >= rule.min_total;
   const topOk = typeof rule.min_top_grade_count !== "number" || topCount >= rule.min_top_grade_count;
   if (scoreOk && topOk) return result;
@@ -763,7 +733,10 @@ export function applyExtraEligibility(
 }
 
 // Whether a student subject (at `grade`) can fill a slot of `pool`.
-function electiveCanTake(pool: RequirementPool, subject: string, grade: string, programme: Programme) {
+export function electiveCanTake(pool: RequirementPool, subject: string, grade: string, programme: Programme) {
+  if (programme.admission_year === 2027 &&
+      (!SUBJECT_ORDER.has(subject) || subject === LS_SUBJECT || CORE_SUBJECTS.includes(subject))) return false;
+  if (isModule(subject) && (pool.exclude_m1_m2 || programme.allow_m1_m2 === false)) return false;
   let isMatch =
     pool.subjects.includes("Any") ||
     pool.subjects.includes("*") ||
@@ -772,7 +745,7 @@ function electiveCanTake(pool: RequirementPool, subject: string, grade: string, 
     // e.g. for HKBU's first elective ("must be Category A, excluding M1/M2").
     (pool.subjects.includes("CategoryA") && CAT_A_SET.has(canonicalSubject(subject))) ||
     includesM12Aware(pool.subjects, subject);
-  if (!isMatch && pool.note?.includes("Category A") && (subject.includes("Module 1") || subject.includes("Module 2"))) {
+  if (programme.admission_year !== 2027 && !isMatch && pool.note?.includes("Category A") && (subject.includes("Module 1") || subject.includes("Module 2"))) {
     isMatch = true;
   }
   if (!isMatch) return false;
@@ -780,6 +753,8 @@ function electiveCanTake(pool: RequirementPool, subject: string, grade: string, 
   // it skips the numeric compareGrades below).
   if (isCategoryBSubject(subject)) return categoryBCanSatisfyElective(programme, subject, grade, pool);
   if (!categoryCCanSatisfyElective(programme, subject, grade, pool)) return false;
+  if (isCategoryCSubject(subject) && (programme.category_c_eligibility_levels?.[subject]?.[grade] !== undefined ||
+      (programme.institution === "SSSDP" && programme.category_c_policy === "score_excluded"))) return true;
   return compareGrades(grade, pool.grade, programme, subject);
 }
 
@@ -814,6 +789,45 @@ function matchElectives(
       .filter((si) => si >= 0),
   );
 
+  // With category caps, a maximum matching of subjects alone is insufficient.
+  // Enumerate feasible assignments for the two or three positions, including
+  // partial matches for the detail view. One subject may never fill two slots.
+  if (programme.admission_year === 2027) {
+    const order = slotPool.map((_, i) => i).sort((a, b) => adj[a].length - adj[b].length);
+    // The number of results an institution scores may exceed the number
+    // that can fulfil the minimum entry requirements (e.g. Lingnan ApL).
+    const maxApL = programme.apl_eligibility_max ?? programme.apl_max ?? 1;
+    const maxLanguages = programme.category_c_eligibility_max ?? programme.category_c_max ?? 1;
+    const picked: number[] = [];
+    let best: number[] = [];
+    let bestCount = -1;
+    function assign(pos: number, count: number, apl: number, lang: number, modules: number) {
+      if (count + order.length - pos <= bestCount) return;
+      if (pos === order.length) { best = picked.slice(); bestCount = count; return; }
+      const slot = order[pos];
+      for (const index of adj[slot]) {
+        if (picked.includes(index)) continue;
+        const name = subjects[index];
+        if (apl && isCategoryBSubject(name) && picked.some(i =>
+          i >= 0 && courseIdentity(subjects[i]) === courseIdentity(name))) continue;
+        const b = apl + Number(isCategoryBSubject(name));
+        const c = lang + Number(isCategoryCSubject(name));
+        const m = modules + Number(isModule(name));
+        if (b > maxApL || c > maxLanguages || m > 1) continue;
+        picked[slot] = index;
+        assign(pos + 1, count + 1, b, c, m);
+        picked[slot] = -1;
+        if (bestCount === order.length) return;
+      }
+      picked[slot] = -1;
+      assign(pos + 1, count, apl, lang, modules);
+    }
+    assign(0, 0, 0, 0, 0);
+    const matches: string[][] = pools.map(() => []);
+    best.forEach((subject, i) => { if (subject >= 0) matches[slotPool[i]].push(subjects[subject]); });
+    return matches;
+  }
+
   // Kuhn's algorithm. Most-constrained slots first → deterministic max matching.
   const subjToSlot = new Array<number>(subjects.length).fill(-1);
   const slotToSubj = new Array<number>(slotPool.length).fill(-1);
@@ -839,7 +853,7 @@ function matchElectives(
   return perPool;
 }
 
-function compareGrades(student: string | undefined, required: string | undefined, programme: Programme, subject?: string) {
+export function compareGrades(student: string | undefined, required: string | undefined, programme: Programme, subject?: string) {
   if (!required) return true;
   if (!student) return false;
   const convTable = programme.score_conversion_table.category_a || {};
@@ -871,6 +885,6 @@ function mapReqKeyToSubject(key: "chi" | "eng" | "math" | "csd") {
     chi: "Chinese Language",
     eng: "English Language",
     math: "Mathematics (Compulsory Part)",
-    csd: "Citizenship and Social Development",
+    csd: CSD_SUBJECT,
   }[key];
 }

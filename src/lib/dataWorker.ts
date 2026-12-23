@@ -73,15 +73,8 @@ self.onmessage = async (event: MessageEvent<Request>) => {
     const grades = visibleGrades(msg.grades);
     const retakenSubjects = msg.retakenSubjects ?? [];
     const results: SlimResult[] = loadedProgrammes.map((programme) => {
-      const full = buildProgrammeResult(programme, grades, retakenSubjects);
-      return {
-        code: programme.jupas_code,
-        calculation: full.calculation,
-        eligibility: full.eligibility,
-        comparisons: full.comparisons,
-        band: full.band,
-        hasScoreData: full.hasScoreData,
-      };
+      const { programme: row, ...result } = buildProgrammeResult(programme, grades, retakenSubjects);
+      return { code: row.jupas_code, ...result };
     });
     post({ type: "computed", results, token: msg.token });
     return;

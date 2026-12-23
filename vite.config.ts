@@ -1,4 +1,5 @@
-import { runtime } from "./scripts/utils/runtime_data.mjs";
+import { runtime, cycle, outputDir, publicTemplates, fillYears, shareCard } from "./scripts/utils/runtime_data.mjs";
+import { verifiedWorkbook, workbookName, workbookType, workbookPage } from "./scripts/utils/workbook_2027.mjs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { readFile } from "node:fs/promises";
@@ -31,6 +32,35 @@ function serveDataMiddleware() {
     // Only serve files fetched at runtime. Other JSON files under /data are
     // imported by TS modules, so Vite must transform them into JS modules.
     const [urlPath, query] = (req.url ?? "").split("?");
+    if (urlPath === "/og-image.png") {
+      res.setHeader("Content-Type", "image/png");
+      res.end(await readFile(resolve(projectDir, shareCard)));
+      return;
+    }
+    // Vite's SPA fallback would otherwise turn /excel/ into the home page.
+    if (urlPath === "/excel" || urlPath.startsWith("/excel/")) {
+      res.setHeader("Cache-Control", "no-store");
+      if (urlPath === "/excel") {
+        res.writeHead(302, { Location: "/excel/" }).end();
+        return;
+      }
+      const book = cycle === "2027" && verifiedWorkbook();
+      if (urlPath === "/excel/" || urlPath === "/excel/index.html") {
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.end(cycle === "2027" ? workbookPage(Boolean(book))
+          : await readFile(resolve(projectDir, "public/excel/index.html")));
+      } else if (urlPath === "/excel/" + workbookName && book) {
+        res.setHeader("Content-Type", workbookType);
+        res.end(book);
+      } else res.writeHead(404).end();
+      return;
+    }
+    const type = publicTemplates.get(urlPath.slice(1));
+    if (type) {
+      res.setHeader("Content-Type", type + "; charset=utf-8");
+      res.end(fillYears(await readFile(resolve(projectDir, "public", urlPath.slice(1)), "utf8")));
+      return;
+    }
     if (!runtimeDataFiles.has(urlPath)) return next();
     try {
       const filePath = resolve(projectDir, urlPath.slice(1));
@@ -57,12 +87,14 @@ function serveDataMiddleware() {
 }
 
 export default defineConfig({
+  build: { outDir: outputDir },
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __PROGRAMME_COUNT__: JSON.stringify(programmeCount),
     // Admission cycle (JUPAS entry year) the data targets — see package.json
     // "admissionCycle". Independent of the app version; bump only on a data refresh.
-    __ADMISSION_CYCLE__: JSON.stringify(pkg.admissionCycle ?? ""),
+    __ADMISSION_CYCLE__: JSON.stringify(cycle),
+    __WORKBOOK_AVAILABLE__: JSON.stringify(cycle === "2027" && Boolean(verifiedWorkbook())),
     __BUILD_SHA__: JSON.stringify(buildSha),
     __BUILD_DATE__: JSON.stringify(buildDate),
   },
@@ -70,10 +102,10 @@ export default defineConfig({
     react(),
     {
       name: "serve-data",
-      configureServer(server) {
-        server.middlewares.use(serveDataMiddleware());
+      transformIndexHtml(html) {
+        return fillYears(html);
       },
-      configurePreviewServer(server) {
+      configureServer(server) {
         server.middlewares.use(serveDataMiddleware());
       },
     },

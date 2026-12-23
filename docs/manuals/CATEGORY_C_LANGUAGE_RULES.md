@@ -1,6 +1,21 @@
 # Category C Other Language Rules - 2026 Working Notes
 
-Status: implemented for exact Category C UI levels and subject-aware scoring. The calculator now accepts exact source-level inputs such as `N1`, `C2`, `Grade 6`, and `A++`, while old broad `A-E` saved/shared values remain supported.
+The tables below record the June 2026 research. The calculator accepts
+exact language levels such as `N1`, `C2`, `Grade 6` and `A++` and reads
+older shared plans with broad grades. The December review supersedes the
+earlier assumptions in these cases.
+
+- JS3337 and JS3648 accept language points but require two Category A
+  electives. JSSA01 and JSSA03 accept only Category A results.
+- JSSC02, JSSH and JSSW can use a qualifying language for entry. Their
+  historical scores have no published language points. Tung Wah's
+  individual assessment stays outside the automatic calculation.
+- Shue Yan gives qualifying results 2 points. Urdu C qualifies, D and E
+  do not. For French, German and Spanish the estimate uses B2.
+
+The 2027 interface supports up to four distinct languages. Each programme
+sets its own score and eligibility limits. See the [2027 provider review](JUPAS_2027_PROVIDERS.md)
+and the [CUHK, HKU and PolyU rules](JUPAS_2027_CUHK_HKU_POLYU.md).
 
 These notes capture institution-specific handling of HKDSE Category C / Other Language subjects for 2026 entry, based on the source screenshots and text supplied on 2026-06-23. The purpose is to separate source evidence from implementation decisions before changing the calculator.
 
@@ -67,6 +82,11 @@ Score conversion for 2025 Other Language subject grade attainments:
 
 Open item: the supplied PolyU screenshot does not show Urdu in the visible table area.
 
+The [PolyU calculator](../../Reference%282026%29/PolyU/polyu_calculator.js)
+uses the converted points to test the sixth-subject minimum of 3. A
+recognised language or Applied Learning result can contribute that
+bonus. See [JS3004](JUPAS_2026_BOUNDARY_REVIEW.md#score-conversions-and-shared-weights).
+
 ### CUHK
 
 Source: user screenshot Image #4 plus user note.
@@ -81,6 +101,12 @@ Score conversion:
 | Japanese | N1 | N2 | N3 | - |
 | Korean | Grade 6 | Grade 5 | Grade 4 | Grade 3 |
 | Urdu | A++, A+, A | B++, B+, B | C | D, E |
+
+**Medicine JS4501 and JS4502** use a separate [scale on page 10](../../Reference%282026%29/CUHK/Useful-Information-for-JUPAS-Applicants-2026.pdf#page=10).
+The 7 and 5.5 columns above become 6 and 5. The last two columns
+remain 4 and 3. The programme's exact table takes precedence over
+the general policy in the app and the Python score checker. The workbook
+uses the same scale.
 
 Programme-level exceptions called out by user: `JS4550`, `JS4601`, `JS4648`, `JS4719`. **Verified + implemented:** the JUPAS 2026 requirements footnote these programmes' electives as "(a) Category A subjects only", so Category C Other Languages do **not** satisfy an elective for them (both their elective slots are Category A — one a specific science list, the other restricted by the footnote). Enforced in `src/lib/categoryC.ts` via `CAT_A_ONLY_ELECTIVE_PROGRAMMES`. (Score-side: whether Cat C is also barred from these programmes' best-N is a separate open item.)
 
@@ -113,6 +139,21 @@ HKU converted score table:
 | Korean | Level 6 | Level 5 | Level 4 | Level 3 | - | - | - |
 | French / German / Spanish | C2, C1 | B2 | B1 | A2 | - | - | - |
 | Urdu | A++, A+, A | B++ | B+ | B | C | D | E |
+
+[HKU's historical table](../../Reference%282026%29/HKU/af_2025_HKU.pdf#page=1)
+distinguishes scoring from admission. Footnote **a** (calculator marker
+`#`) lets the better of a Mathematics module and an Other Language
+contribute. Apply that limit before awarding any sixth-subject bonus.
+With the three graded cores at 4, CSD attained, Biology 3, M1 5 and
+Japanese N1, JS6004 and JS6418 each score 23.5.
+
+Footnote **c** (`%`) allows both. JS6248 carried that footnote in
+2025 and lost it in 2026. Raising the same three cores to 5 gives 30.5
+for the 2025 comparison and 25 for the 2026 formula. Without either
+footnote a language can meet a permitted elective requirement while
+adding no points. The 2027 candidate uses HKU's calculator precision
+for its 2026 comparison. The [cross-year check](ROLLOVER_2027.md#cross-year-score-check)
+tracks the effect of rounding individual contributions for JS6884.
 
 ### LingnanU
 
@@ -265,9 +306,13 @@ Accepted Other Languages thresholds:
 
 This is an elective eligibility rule, not a full conversion table.
 
-## Known edge cases / open items (investigated 2026-06-24)
+## Eligibility checks and remaining limits
 
-- **HKU electives — degenerate Cat C case.** Every HKU programme reads "any 1 subject (excluding applied learning, other language)" for the first elective plus "other language subjects will be used as unspecified elective subject" for the second. So at most ONE Other Language counts as an elective. The calculator handles all realistic inputs (Cat C fills an "Any"/unspecified pool; specific pools exclude it). The only un-enforced case is a student whose electives are **two Cat C languages with zero Category A** — they'd wrongly pass an HKU two-"Any" programme. No realistic applicant; closing it would need a "≤1 Cat C per electives" cap in `matchElectives`. Left as a documented limitation.
+- **HKU electives.** Both the 2026 and 2027 data builders require an
+  ordinary Category A elective for the two-elective routes. A permitted
+  language or Mathematics module can fill the other place. A language
+  plus a module or two languages alone cannot fill both. Programme-specific
+  subject lists and higher minima still apply.
 - **CUHK "Category A only" programmes — scoring side.** `JS4550/4601/4648/4719` reject Cat C for *eligibility* (`CAT_A_ONLY_ELECTIVE_PROGRAMMES`). Cat C still contributes to their best-N *score*, which is consistent with CUHK's general rule ("pass results of an Other Language subject can be used in the admission score calculation"); the "(a) Category A only" footnote restricts the elective requirement, not the score. Left as-is unless a source says otherwise.
 
 ## Suggested Implementation Plan

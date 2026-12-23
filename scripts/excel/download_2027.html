@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2027 Excel 版 | JUPASCal</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f8f0ea; color: #2c211c; font: 1rem/1.6 system-ui, sans-serif }
+    main { width: min(38rem, 100% - 2rem); margin: clamp(2rem,10vh,8rem) auto }
+    article { background: #fffaf6; border: 1px solid #e7d7cb; padding: clamp(1.25rem,5vw,3rem); border-radius: 1.4rem }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 750; margin-bottom: 1.25rem }
+    h1 { margin: 0; font-size: clamp(1.5rem,6vw,2rem); line-height: 1.25 }
+    p { margin: 1rem 0; text-wrap: pretty }
+    a { color: #96311f; text-underline-offset: .2em }
+    .button { display: inline-flex; flex-wrap: wrap; gap: .65rem; background: #a93823; color: #fff;
+      font-weight: 650; padding: .8rem 1.2rem; text-decoration: none; border-radius: .8rem; margin: .75rem 0 }
+    .button:hover { background: #862511 }
+    footer { color: #725e53; font-size: .9rem; padding-top: 1rem; margin-top: 1rem; border-top: 1px solid #e7d7cb }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="../"><img src="../favicon.svg" width="28" height="28" alt="">JUPASCal</a>
+    <article>
+      <h1>2027 收生計分器 · Excel 版</h1>
+      <p>下載後，在「主頁」的黃色欄位輸入成績，即可離線比較 2027 年入學要求及 2026 年收生分數。沒有可比較數據的課程會另行標示。</p>
+      <p lang="en">Enter your grades in the yellow cells on 主頁. Compare 2027 entry requirements with available 2026 admission scores offline.</p>
+      {{download}}
+      <p><a href="../">返回網上計分器 · <span lang="en">Open web calculator</span></a></p>
+      <footer>非官方估算，請以院校公布的資料為準。<br><span lang="en">These estimates are unofficial. Check the institution’s published requirements before applying.</span></footer>
+    </article>
+  </main>
+</body>
+</html>

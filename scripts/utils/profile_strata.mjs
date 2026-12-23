@@ -94,9 +94,43 @@ export function createStratifiedSampler(engine, pick, randomStudent) {
         break;
       case "unusual": {
         grades = { ...core(nearby(), strong(), nearby()), [elective()]: strong(), [module()]: strong() };
-        if (n % 3 !== 1) grades[pick(CAT_B_SUBJECTS)] = pick(APL_GRADES.filter(Boolean));
-        if (n % 3 !== 0) {
-          const language = pick(CAT_C_SUBJECTS);
+        if (engine.cycle === 2027 && n % 10 === 5) {
+          // All four elective positions filled by two courses and two
+          // languages. A renamed course is still the same result.
+          grades = core(nearby(), strong(), nearby());
+          const first = pick(CAT_B_SUBJECTS);
+          const second = pick(CAT_B_SUBJECTS.filter(s => engine.courseIdentity(s) !== engine.courseIdentity(first)));
+          for (const title of [first, second]) grades[title] = pick(APL_GRADES.filter(Boolean));
+          for (let i = 0; i < 2; i++) {
+            const language = pick(CAT_C_SUBJECTS.filter(s => !grades[s]));
+            grades[language] = pick(categoryCLevelOptions(language));
+          }
+          break;
+        }
+        if (engine.cycle === 2027 && n % 10 === 6) {
+          // An earlier sitting may combine two science disciplines and
+          // take the remaining discipline as its own subject.
+          const pair = pick(CAT_A_SUBJECTS.filter(s => s.startsWith("Combined Science:")));
+          const third = ["Biology", "Chemistry", "Physics"].find(s => !pair.includes(s));
+          grades = { [chi]: strong(), [eng]: strong(), [math]: nearby(),
+            [engine.LS_SUBJECT]: nearby(), [pair]: strong(), [third]: nearby() };
+          break;
+        }
+        // Mixed sittings. Distinguish never having taken CSD from U,
+        // and try applicants who have both LS and a current pass.
+        if (engine.cycle === 2027 && n % 4 !== 0) {
+          grades[engine.LS_SUBJECT] = pick(engine.DSE_GRADES.slice(1));
+          if (n % 4 === 1) delete grades[csd];
+          if (n % 4 === 2) grades[csd] = "U";
+        }
+        const multiple = engine.cycle === 2027 && n % 5 === 4;
+        const count = multiple ? 2 + n % 3 : Number(n % 3 !== 0);
+        if (multiple && count === 4) {
+          for (const s of Object.keys(grades)) if (regular.includes(s)) delete grades[s];
+        }
+        if (n % 3 !== 1 && count <= 2) grades[pick(CAT_B_SUBJECTS)] = pick(APL_GRADES.filter(Boolean));
+        for (let i = 0; i < count; i++) {
+          const language = pick(CAT_C_SUBJECTS.filter(s => !grades[s]));
           grades[language] = pick(categoryCLevelOptions(language));
         }
         break;

@@ -1,7 +1,7 @@
 import type { StudentGrades } from "../types/jupas";
-import { isCategoryCGrade, normalizeCategoryCGrade } from "./categoryC";
+import { exactCategoryCGrade, isCategoryCGrade, normalizeCategoryCGrade } from "./categoryC";
 import { canonicalCategoryBGrade, isCategoryBGrade, isCategoryBSubject } from "./categoryB";
-import { CAT_A_SUBJECTS, CAT_B_SUBJECTS, CAT_C_SUBJECTS, CORE_SUBJECTS, M12_SUBJECT, M1_SUBJECT, M2_SUBJECT } from "./subjects";
+import { APL_SLOTS, CAT_A_SUBJECTS, CAT_B_SUBJECTS, CAT_C_SUBJECTS, CORE_SUBJECTS, CSD_SUBJECT, DSE_GRADES, LANGUAGE_SLOTS, LS_SUBJECT, M12_SUBJECT, M1_SUBJECT, M2_SUBJECT, courseIdentity, cycle } from "./subjects";
 import { trimTrailingNulls } from "./arrays";
 
 const MAX_HASH_LENGTH = 4096;
@@ -15,8 +15,9 @@ const VALID_GRADES = new Set(["5**", "5*", "5", "4", "3", "2", "1", "A", "B", "C
 // localStorage; this charset-aware pattern accepts them all and is agnostic to
 // any future code shape JUPAS might introduce within that envelope.
 export const PROGRAMME_CODE_PATTERN = /^JS[A-Z0-9]{4}$/;
-const SLOT_SUBJECT_PATTERN = /^(elective-[1-4]|cat-c|cat-b):subject$/;
+const SLOT_SUBJECT_PATTERN = /^(elective-[1-4]|cat-c(?:-[2-4])?|cat-b(?:-2)?):subject$/;
 const VALID_SUBJECTS = new Set([...CORE_SUBJECTS, M12_SUBJECT, ...CAT_A_SUBJECTS, ...CAT_C_SUBJECTS, ...CAT_B_SUBJECTS]);
+if (cycle >= 2027) VALID_SUBJECTS.add(LS_SUBJECT);
 // Retaken-subject names also include the SPECIFIC extended-maths modules (the
 // grade is stored under M1/M2, not the combined key), so accept those too.
 const VALID_RETAKE_SUBJECTS = new Set([...VALID_SUBJECTS, M1_SUBJECT, M2_SUBJECT]);
@@ -73,6 +74,8 @@ const TAG_APL = 3;
 // [1-byte subjLen][subj UTF-8] records. Subject stored as TEXT (like TAG_APL)
 // so a shared link round-trips independent of the subject-ID catalog.
 const TAG_RETAKE = 4;
+// Links shared before this field was introduced were all for 2026 entry.
+const TAG_CYCLE = 5;
 const SUBJECT_ID_LIST: readonly string[] = [
   "Chinese Language",
   "English Language",
@@ -110,6 +113,8 @@ const SUBJECT_ID_LIST: readonly string[] = [
   "Korean: Test of Proficiency in Korean II",
   "Spanish: Diploma of Spanish as a Foreign Language",
   "Urdu: Urdu (International)",
+  "Technology and Living (Fashion, Clothing and Textiles)",
+  LS_SUBJECT,
 ];
 const SUBJECT_TO_ID: Record<string, number> = {};
 SUBJECT_ID_LIST.forEach((s, i) => { SUBJECT_TO_ID[s] = i; });
@@ -122,6 +127,7 @@ const ID_TO_GRADE: Record<number, string> = {};
 for (const [g, i] of Object.entries(GRADE_TO_ID)) ID_TO_GRADE[i] = g;
 
 export type HashState = {
+  admissionCycle?: number;
   grades: StudentGrades;
   pickedCodes: (string | null)[];
   sharing: boolean;
@@ -184,9 +190,17 @@ export function sanitizeGrades(rawGrades: unknown): StudentGrades {
   const grades: StudentGrades = {};
   for (const [rawSubject, rawGrade] of Object.entries(rawGrades)) {
     const subject = sanitizeSubject(rawSubject);
+    if (subject === "m12:module" && (rawGrade === M1_SUBJECT || rawGrade === M2_SUBJECT)) {
+      grades[subject] = rawGrade;
+      continue;
+    }
     if (subject && SLOT_SUBJECT_PATTERN.test(subject)) {
       const selectedSubject = sanitizeSelectedSubject(rawGrade);
-      if (selectedSubject) grades[subject] = selectedSubject;
+      if (selectedSubject && (subject.startsWith("cat-b") ? CAT_B_SET.has(selectedSubject) && APL_SLOTS.includes(subject.split(":")[0])
+        : subject.startsWith("cat-c") ? CAT_C_SET.has(selectedSubject) && LANGUAGE_SLOTS.includes(subject.split(":")[0])
+        : CAT_A_SUBJECTS.includes(selectedSubject))) {
+        grades[subject] = selectedSubject;
+      }
       continue;
     }
     // ApL subject → ApL result level (not a DSE grade): keep the canonical form.
@@ -196,7 +210,14 @@ export function sanitizeGrades(rawGrades: unknown): StudentGrades {
       continue;
     }
     const grade = sanitizeGrade(rawGrade);
-    if (subject && grade) grades[subject] = grade;
+    if (subject && grade && cycle >= 2027 && CAT_C_SET.has(subject)) {
+      const exact = exactCategoryCGrade(subject, grade);
+      if (exact) grades[subject] = exact;
+      continue;
+    }
+    if (subject === CSD_SUBJECT && grade !== "A" && grade !== "U") continue;
+    if (cycle >= 2027 && subject !== CSD_SUBJECT && !DSE_GRADES.includes(grade ?? "")) continue;
+    if (subject && grade && VALID_RETAKE_SUBJECTS.has(subject)) grades[subject] = grade;
   }
   return grades;
 }
@@ -338,8 +359,11 @@ function encodeBinary(state: HashState): string {
   if (extBytes.length > 0) writeTLV(w, TAG_EXT_GRADES, extBytes);
   const aplBytes = encodeAplGrades(aplGrades);
   if (aplBytes.length > 0) writeTLV(w, TAG_APL, aplBytes);
-  const retakeBytes = encodeRetakenSubjects(state.retakenSubjects || []);
-  if (retakeBytes.length > 0) writeTLV(w, TAG_RETAKE, retakeBytes);
+  for (const retakeBytes of encodeRetakenSubjects(state.retakenSubjects || [])) {
+    writeTLV(w, TAG_RETAKE, retakeBytes);
+  }
+  const entry = state.admissionCycle ?? cycle;
+  if (entry !== 2026) writeTLV(w, TAG_CYCLE, Uint8Array.of(entry >> 8, entry & 255));
 
   return BINARY_PREFIX + bytesToBase64Url(w.finish());
 }
@@ -370,7 +394,7 @@ function decodeBinary(payload: string): HashState | null {
       const grade = ID_TO_GRADE[gid];
       if (subject && grade) rawGrades[subject] = grade;
     }
-    const grades = reassignElectiveSlots(sanitizeGrades(rawGrades));
+    const grades = sanitizeGrades(rawGrades);
 
     const m = r.read(5);
     const rawPicks: (string | null)[] = [];
@@ -399,6 +423,7 @@ function decodeBinary(payload: string): HashState | null {
     const extRawGrades: Record<string, unknown> = {};
     const aplRawGrades: Record<string, string> = {};
     let retakenSubjects: string[] | undefined;
+    let admissionCycle = 2026;
     while (r.bytesLeft() >= 2) {
       const tag = r.read(8);
       if (tag === 0) break; // padding / end of tail
@@ -418,7 +443,9 @@ function decodeBinary(payload: string): HashState | null {
       } else if (tag === TAG_APL) {
         Object.assign(aplRawGrades, decodeAplGrades(buf));
       } else if (tag === TAG_RETAKE) {
-        retakenSubjects = decodeRetakenSubjects(buf);
+        retakenSubjects = [...new Set([...(retakenSubjects ?? []), ...decodeRetakenSubjects(buf)])];
+      } else if (tag === TAG_CYCLE && len === 2) {
+        admissionCycle = (buf[0] << 8) | buf[1];
       }
       // Unknown tags: payload already consumed, loop continues.
     }
@@ -433,7 +460,7 @@ function decodeBinary(payload: string): HashState | null {
     if (retakenSubjects) retakenSubjects = retakenSubjects.filter((s) => s in grades);
 
     if (Object.keys(grades).length === 0 && pickedCodes.length === 0) return null;
-    return { grades, pickedCodes, sharing, showScores, name, mode, ...(retakenSubjects && retakenSubjects.length ? { retakenSubjects } : {}) };
+    return { admissionCycle, grades, pickedCodes, sharing, showScores, name, mode, ...(retakenSubjects && retakenSubjects.length ? { retakenSubjects } : {}) };
   } catch (e) {
     console.error("Failed to decode binary hash", e);
     return null;
@@ -506,17 +533,19 @@ function decodeAplGrades(bytes: Uint8Array): Record<string, string> {
 
 // TAG_RETAKE payload: a sequence of [subjLen][subj UTF-8] records. Subjects
 // stored as text so the link round-trips independent of the subject catalog.
-function encodeRetakenSubjects(subjects: string[]): Uint8Array {
-  if (subjects.length === 0) return new Uint8Array();
-  const bytes: number[] = [];
+function* encodeRetakenSubjects(subjects: string[]): Generator<Uint8Array> {
+  let bytes: number[] = [];
   const encoder = new TextEncoder();
   for (const subject of subjects) {
     if (!VALID_RETAKE_SUBJECTS.has(subject)) continue;
     const sBytes = encoder.encode(subject).slice(0, MAX_SUBJECT_LENGTH);
-    if (bytes.length + 1 + sBytes.length > 255) break;
+    if (bytes.length + 1 + sBytes.length > 255) {
+      yield new Uint8Array(bytes);
+      bytes = [];
+    }
     bytes.push(sBytes.length & 0xFF, ...sBytes);
   }
-  return new Uint8Array(bytes);
+  if (bytes.length) yield new Uint8Array(bytes);
 }
 
 function decodeRetakenSubjects(bytes: Uint8Array): string[] {
@@ -542,19 +571,30 @@ function reassignElectiveSlots(grades: StudentGrades): StudentGrades {
     "English Language",
     "Mathematics (Compulsory Part)",
     "Citizenship and Social Development",
+    LS_SUBJECT,
     "Mathematics Extended Part (Module 1)",
     "Mathematics Extended Part (Module 2)",
     "Mathematics Extended Part (Module 1 or 2)",
   ]);
   let electiveCount = 1;
+  let languageCount = 0;
+  const apl = new Set<string>();
   for (const subject of Object.keys(grades)) {
     if (CORE.has(subject) || subject.includes(":subject")) continue;
     if (CAT_C_SET.has(subject)) {
-      if (!grades["cat-c:subject"]) grades["cat-c:subject"] = subject;
+      const slot = LANGUAGE_SLOTS[languageCount++];
+      if (slot) grades[`${slot}:subject`] = subject;
+      else delete grades[subject];
       continue;
     }
     if (CAT_B_SET.has(subject)) {
-      if (!grades["cat-b:subject"]) grades["cat-b:subject"] = subject;
+      const id = courseIdentity(subject);
+      if (apl.size >= APL_SLOTS.length || apl.has(id)) {
+        delete grades[subject];
+      } else {
+        grades[`${APL_SLOTS[apl.size]}:subject`] = subject;
+        apl.add(id);
+      }
       continue;
     }
     if (electiveCount > 4) continue;

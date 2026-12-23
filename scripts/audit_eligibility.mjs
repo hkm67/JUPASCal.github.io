@@ -24,11 +24,13 @@ import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { cycle, cohort, runtime } from "./utils/runtime_data.mjs";
+import { buildDefines } from "./utils/build_defines.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)); // <repo>/scripts
 const STAGING = resolve(HERE, ".."); // repo root (app now lives at root)
 const ROOT = STAGING;
-const DATA_FILE = resolve(ROOT, "data/processed/JUPAS_2026_Unified_Data.json");
+const DATA_FILE = resolve(ROOT, runtime.programmes);
 const REGISTRY_FILE = resolve(ROOT, "data/raw/subjects.canonical.json");
 
 async function loadModule(entry) {
@@ -39,6 +41,7 @@ async function loadModule(entry) {
     format: "esm",
     platform: "node",
     logLevel: "silent",
+    define: buildDefines,
   });
   const code = res.outputFiles[0].text;
   return import("data:text/javascript;base64," + Buffer.from(code).toString("base64"));
@@ -51,7 +54,7 @@ const byCode = Object.fromEntries(data.map((p) => [p.jupas_code, p]));
 
 const ME = reg.math_extended;
 const CANON = new Set([
-  ...reg.core, ...reg.category_a, ...reg.category_c,
+  ...reg.core, reg.legacy_core, ...reg.category_a, ...reg.category_b, ...reg.category_c,
   ME.combined, ME.module_1, ME.module_2,
 ]);
 const TOKENS = new Set(reg.tokens);
@@ -59,8 +62,10 @@ const TOKENS = new Set(reg.tokens);
 // ── perfect student: every subject at top grade ──
 const PERFECT = {};
 for (const s of [...reg.category_a, ...reg.core, ME.module_1, ME.module_2]) PERFECT[s] = "5**";
-for (const s of reg.category_c) PERFECT[s] = "A";
-PERFECT["Citizenship and Social Development"] = "Attained";
+const languages = await loadModule(resolve(STAGING, "src/lib/categoryC.ts"));
+for (const s of reg.category_c) PERFECT[s] = languages.categoryCLevelOptions(s)[0];
+PERFECT["Citizenship and Social Development"] = "A";
+const requirements = p => p[`min_requirements_${cycle}`];
 
 let failures = 0;
 const fail = (msg) => { failures++; console.log("  ✗ " + msg); };
@@ -69,8 +74,8 @@ const fail = (msg) => { failures++; console.log("  ✗ " + msg); };
 console.log("A. Perfect student must be eligible everywhere");
 let aBad = 0;
 for (const p of data) {
-  const mr = p.min_requirements_2026;
-  if (!mr) continue;
+  const mr = requirements(p);
+  if (!mr) { aBad++; fail(`${p.jupas_code} has no ${cycle} requirements`); continue; }
   const r = calc.checkEligibility(PERFECT, mr, p);
   if (!r.eligible) {
     aBad++;
@@ -83,8 +88,8 @@ console.log(`   ${aBad === 0 ? "✓ PASS" : "✗ FAIL"} — ${aBad}/${data.lengt
 console.log("B. Every elective / best-of pool subject must be canonical");
 let bBad = 0;
 for (const p of data) {
-  const mr = p.min_requirements_2026 || {};
-  for (const slot of ["elect1", "elect2"]) {
+  const base = requirements(p) || {};
+  for (const mr of [base, ...(base.alternatives ?? [])]) for (const slot of ["elect1", "elect2"]) {
     const el = mr[slot];
     if (el && Array.isArray(el.subjects)) {
       for (const s of el.subjects) {
@@ -94,7 +99,7 @@ for (const p of data) {
       }
     }
   }
-  for (const yr of ["2025", "2026"]) {
+  for (const yr of [cohort, cycle]) {
     for (const pool of p[`best_of_weights_${yr}`] || []) {
       for (const s of pool.subjects || []) {
         if (!(typeof s === "string" && (CANON.has(s) || TOKENS.has(s)))) {
@@ -110,7 +115,7 @@ console.log(`   ${bBad === 0 ? "✓ PASS" : "✗ FAIL"} — ${bBad} non-canonica
 console.log("C. Applicant scenarios (informational)");
 const CORE = {
   "Chinese Language": "5**", "English Language": "5**",
-  "Mathematics (Compulsory Part)": "5**", "Citizenship and Social Development": "Attained",
+  "Mathematics (Compulsory Part)": "5**", "Citizenship and Social Development": "A",
   "Visual Arts": "5**", // filler so an "any second elective" slot is fillable
 };
 const TARGETS = [
@@ -123,10 +128,10 @@ for (const target of TARGETS) {
   const grades = { ...CORE, [target]: "5**" };
   // programmes that explicitly accept this target in some elective slot
   const accepting = data.filter((p) => {
-    const mr = p.min_requirements_2026 || {};
-    return ["elect1", "elect2"].some((s) => mr[s]?.subjects?.includes(target));
+    const mr = requirements(p) || {};
+    return [mr, ...(mr.alternatives ?? [])].some(r => ["elect1", "elect2"].some(s => r[s]?.subjects?.includes(target)));
   });
-  const ok = accepting.filter((p) => calc.checkEligibility(grades, p.min_requirements_2026, p).eligible).length;
+  const ok = accepting.filter((p) => calc.checkEligibility(grades, requirements(p), p).eligible).length;
   console.log(`   ${target}: eligible for ${ok}/${accepting.length} accepting programmes`);
 }
 

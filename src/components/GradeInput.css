@@ -114,8 +114,8 @@
 
 
 .grade-title-summary {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
   grid-column: 1 / -1;
   margin-top: var(--space-3);
@@ -128,19 +128,14 @@
 
 
 .grade-summary-cell {
-  /* Flex column with justify-content: center so the label+digit stack
-     is centred vertically as a group. The previous `display: grid` +
-     `place-items: center` recipe centred each item inside its own
-     auto-sized row but defaulted `align-content: start`, which left
-     the row stack glued to the top of the cell – visually skewing
-     short labels (MATH, BAFS) upward against the larger digit below. */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  min-width: 0;
-  overflow: hidden;
+  /* Leave room for stars, language levels and distinctions. */
+  flex: 1 0 2rem;
+  min-width: max-content;
   border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
   border-radius: 12px;
   background: var(--row-bg);
@@ -175,6 +170,7 @@
 
 .grade-summary-cell em {
   display: block;
+  white-space: nowrap;
   width: 100%;
   color: color-mix(in srgb, var(--muted) 70%, transparent);
   font-style: normal;
@@ -213,6 +209,23 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-strong);
+}
+
+.legacy-toggle {
+  flex: none;
+  padding: 3px 9px;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ls-field small {
+  line-height: 1.45;
+  font-weight: 400;
 }
 
 .ext-module {
@@ -425,11 +438,6 @@
       min-height: 30px;
       font-size: 0.74rem;
     }
-
-
-    .desktop-grade-column .grade-title-summary {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
 }
 
 
@@ -525,19 +533,12 @@
       grid-column: 1 / -1;
       margin-top: var(--space-2);
       max-width: 100%;
-      /* Always a single row on mobile: one equal-width column per pill, created
-         on demand. Combined with the dynamic-hide logic (empty E3/E4/language/ApL
-         pills are omitted), the common case stays comfortably wide while a fully
-         loaded profile shrinks to fit rather than wrapping to a second line. */
-      grid-template-columns: none;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
     }
 
 
     .grade-summary-cell {
       border-radius: 10px;
-      padding: var(--space-1) var(--space-1) var(--space-2);
+      padding: var(--space-1) 2px;
     }
 
 

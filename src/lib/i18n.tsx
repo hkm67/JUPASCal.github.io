@@ -48,6 +48,10 @@ const LangContext = createContext<LangContextValue | null>(null);
 function translate(lang: Lang, key: string, vars?: Vars): string {
   const entry = TABLE[key];
   let value = entry ? entry[lang] ?? entry.en : key;
+  if (value.includes("{")) {
+    value = value.replaceAll("{entryYear}", __ADMISSION_CYCLE__)
+      .replaceAll("{cohortYear}", String(Number(__ADMISSION_CYCLE__) - 1));
+  }
   if (vars) {
     for (const [name, v] of Object.entries(vars)) {
       value = value.split(`{${name}}`).join(String(v));

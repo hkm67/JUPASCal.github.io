@@ -20,7 +20,8 @@ const BROAD_TO_EXACT: Record<CatCLanguage, Record<string, string>> = {
   spanish: { A: "C2", B: "C1", C: "B2", D: "B1", E: "A2" },
   japanese: { A: "N1", B: "N2", C: "N3" },
   korean: { A: "Grade 6", B: "Grade 5", C: "Grade 4", D: "Grade 3" },
-  urdu: { A: "A", B: "B++", C: "B", D: "C", E: "D" },
+  // Urdu uses the literal letters. In particular, D cannot alias a C pass.
+  urdu: {},
 };
 
 const POLICIES: Record<string, Policy> = {
@@ -78,7 +79,9 @@ const POLICIES: Record<string, Policy> = {
     french: { C2: 7, C1: 7, B2: 6, B1: 5, A2: 4 },
     german: { C2: 7, C1: 7, B2: 6, B1: 5, A2: 4 },
     spanish: { C2: 7, C1: 7, B2: 6, B1: 5, A2: 4 },
-    urdu: { "A++": 7, "A+": 7, A: 7, "B++": 6, "B+": 5, B: 4 },
+    // The 2026 calculator gives C, D and E 3, 2 and 1. The native
+    // 2027 entry table overrides this historical scale for Lingnan.
+    urdu: { "A++": 7, "A+": 7, A: 7, "B++": 6, "B+": 5, B: 4, C: 3, D: 2, E: 1 },
   },
   EdUHK: {
     japanese: { N1: 7, N2: 5, N3: 4 },
@@ -152,6 +155,16 @@ export function isCategoryCGrade(grade: string): boolean {
   return normalizeCategoryCGrade(grade) !== undefined;
 }
 
+// Old saved plans used A–E before the language-specific buttons existed.
+// Exact grades always win, especially Urdu where A through E are real grades.
+export function exactCategoryCGrade(subject: string, grade: string): string | undefined {
+  const language = categoryCLanguage(subject);
+  const normalized = normalizeCategoryCGrade(grade);
+  if (!language || !normalized || normalized === "U") return undefined;
+  if (LEVEL_OPTIONS[language].includes(normalized)) return normalized;
+  return BROAD_TO_EXACT[language][normalized];
+}
+
 export function categoryCBasePoints(
   programme: Programme,
   subject: string,
@@ -163,6 +176,11 @@ export function categoryCBasePoints(
   const normalized = normalizeGradeForLookup(grade);
   if (!language || !normalized || normalized === "U") return 0;
 
+  const override = programme.score_conversion_table?.category_c_by_language?.[subject];
+  if (override) {
+    const level = exactCategoryCGrade(subject, grade);
+    return level ? override[level] ?? override[level.toUpperCase()] ?? 0 : 0;
+  }
   const policy = scorePolicyFor(programme);
   const languagePolicy = policy?.[language];
   if (languagePolicy) return languagePolicy[normalized] ?? 0;
@@ -202,12 +220,17 @@ export function categoryCCanSatisfyElective(
   if (note.includes("except") && (note.includes("other language") || note.includes("category c"))) return false;
 
   const language = categoryCLanguage(subject);
-  const normalized = normalizeCategoryCGrade(grade);
+  const normalized = programme.admission_year === 2027 ? exactCategoryCGrade(subject, grade) : normalizeCategoryCGrade(grade);
   if (!language || !normalized || normalized === "U") return false;
 
   const threshold = electiveThresholdFor(programme)?.[language];
   if (threshold && !meetsLevelThreshold(language, normalized, threshold)) return false;
 
+  const equivalent = programme.category_c_eligibility_levels?.[subject]?.[normalized];
+  if (equivalent !== undefined) return equivalent >= Number(pool.grade);
+  // A language can fulfil the entry requirement even when the institution
+  // publishes no score conversion for it.
+  if (threshold && programme.category_c_policy === "score_excluded") return Number(pool.grade) <= 2;
   const points = categoryCBasePoints(programme, subject, normalized, programme.score_conversion_table.category_c || {});
   return points !== undefined && points > 0;
 }

@@ -11,7 +11,8 @@
 // polishing, and 中文 is produced properly (the raw strings are English-only).
 import type { Lang, Translate } from "./i18n";
 import { localizedShortSubject } from "./subjectsI18n";
-import type { Constraint, Programme } from "../types/jupas";
+import type { Constraint, FormulaYear, Programme } from "../types/jupas";
+import { entryPolicy, entryYear } from "./scoreBasis";
 
 const FORMULA_N: Record<string, number> = { best4: 4, best5: 5, best6: 6, best7: 7 };
 
@@ -27,13 +28,14 @@ export type FormulaDescription = { text: string; raw: string | null; showOfficia
 
 export function describeFormula(
   programme: Programme,
-  year: "2025" | "2026",
+  year: FormulaYear,
   lang: Lang,
   t: Translate
 ): FormulaDescription {
-  const raw = (year === "2025" ? programme.formula_2025 : programme.formula_2026) ?? null;
+  if (year === entryYear(programme)) programme = entryPolicy(programme);
+  const raw = programme[`formula_${year}`] ?? null;
   const rawStr = (raw ?? "").trim();
-  const fid = year === "2025" ? programme.formula_2025_id : programme.formula_2026_id;
+  const fid = programme[`formula_${year}_id`];
   const constraints: Constraint[] = programme.calculation_constraints ?? [];
 
   const N = fid ? FORMULA_N[fid] : undefined;

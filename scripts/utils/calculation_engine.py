@@ -1,5 +1,8 @@
 import json
 import re
+from decimal import Decimal, ROUND_HALF_UP
+from functools import cache
+from pathlib import Path
 
 CAT_C_SUBJECTS = {
     "French: Advanced Diploma of French Language Studies / Diploma of French Language Studies",
@@ -91,7 +94,7 @@ SHUE_YAN_LEVEL_2_POLICY = {
     "french": {"A": 2, "B": 2, "C": 2},
     "german": {"A": 2, "B": 2, "C": 2},
     "spanish": {"A": 2, "B": 2, "C": 2},
-    "urdu": {"A": 2, "B": 2, "C": 2, "D": 2},
+    "urdu": {"A": 2, "B": 2, "C": 2},
 }
 
 SSSDP_SCORE_POLICIES = {
@@ -155,7 +158,7 @@ EXACT_POLICIES = {
         "french": {"C2": 7, "C1": 7, "B2": 6, "B1": 5, "A2": 4},
         "german": {"C2": 7, "C1": 7, "B2": 6, "B1": 5, "A2": 4},
         "spanish": {"C2": 7, "C1": 7, "B2": 6, "B1": 5, "A2": 4},
-        "urdu": {"A++": 7, "A+": 7, "A": 7, "B++": 6, "B+": 5, "B": 4},
+        "urdu": {"A++": 7, "A+": 7, "A": 7, "B++": 6, "B+": 5, "B": 4, "C": 3, "D": 2, "E": 1},
     },
     "EdUHK": {
         "japanese": {"N1": 7, "N2": 5, "N3": 4},
@@ -220,13 +223,31 @@ def exact_score_policy_for(programme):
             return EXACT_POLICIES["HKMU"]
     return None
 
+_EUROPEAN_GRADES = dict(zip("ABCDE", ("C2", "C1", "B2", "B1", "A2")))
+_LEGACY_GRADES = {
+    "french": _EUROPEAN_GRADES, "german": _EUROPEAN_GRADES, "spanish": _EUROPEAN_GRADES,
+    "japanese": {"A": "N1", "B": "N2", "C": "N3"},
+    "korean": {"A": "GRADE 6", "B": "GRADE 5", "C": "GRADE 4", "D": "GRADE 3"},
+}
+
+
 def category_c_base_points(programme, subject, grade, fallback_table):
     if not is_category_c_subject(subject):
         return None
+    if programme.get("category_c_policy") in ("none", "score_excluded"):
+        return 0
     language = category_c_language(subject)
     normalized = str(grade or "").strip().upper()
     if not language or not normalized or normalized == "U":
         return 0
+    override = programme.get("score_conversion_table", {}).get("category_c_by_language", {}).get(subject)
+    if override is not None:
+        # Exact grades, including literal Urdu letters, take priority over
+        # aliases from plans created before the language-specific picker.
+        points = {key.upper(): value for key, value in override.items()}
+        if normalized not in points:
+            normalized = _LEGACY_GRADES.get(language, {}).get(normalized, normalized)
+        return points.get(normalized, 0)
     exact_policy = exact_score_policy_for(programme)
     exact_language_policy = exact_policy.get(language) if exact_policy else None
     if exact_language_policy is not None and normalized in exact_language_policy:
@@ -237,11 +258,112 @@ def category_c_base_points(programme, subject, grade, fallback_table):
         return language_policy.get(normalized, 0)
     return fallback_table.get(normalized, 0)
 
+@cache
+def _hkust_subjects():
+    path = Path(__file__).resolve().parents[2] / "data/raw/subjects.canonical.json"
+    registry = json.loads(path.read_text(encoding="utf-8"))
+    modules = registry["math_extended"]
+    aliases = {
+        "Mathematics Compulsory Part": registry["core"][2],
+        "Mathematics Extended Part (Calculus and Statistics) - Module 1": modules["module_1"],
+        "Mathematics Extended Part (Algebra and Calculus) - Module 2": modules["module_2"],
+        modules["combined"]: modules["module_1"],
+    }
+    # CSD is an entrance requirement only. Registry order breaks scoring ties.
+    categories = dict.fromkeys(registry["core"][:3], "Core")
+    categories.update(dict.fromkeys(modules.values(), "Category A"))
+    for letter in "abc":
+        categories.update(dict.fromkeys(registry["category_" + letter], "Category " + letter.upper()))
+    return categories, aliases, (set(modules.values()), set(registry["category_b"]), set(registry["category_c"]))
+
+
+@cache
+def _hkust_cents(points, weight):
+    # The university rounds each contribution before choosing the best allocation.
+    value = Decimal(str(points)) * Decimal(str(weight)) * 100
+    return int(value.to_integral_value(rounding=ROUND_HALF_UP))
+
+
+def _hkust_score(subject_scores, programme, bonus):
+    """Maximise the ordered pools and sixth-subject bonus together, in cents."""
+    categories, aliases, single_result_groups = _hkust_subjects()
+    rows = {aliases.get(s["subject"], s["subject"]): s for s in subject_scores
+            if s["grade"] and s["grade"] != "U"}
+    candidates = [s for s in categories if s in rows]
+    for name in candidates:
+        row = rows[name]
+        if categories[name] == "Category B":
+            level = {"ATTAINED WITH DISTINCTION (I)": 3, "ATTAINED WITH DISTINCTION (II)": 4}
+            row["base_points"] = (level.get(str(row["grade"]).strip().upper(), 0)
+                                  if programme["apl_policy"] == "any" else 0)
+        row.update(weight=1, weighted_points=row["base_points"])
+
+    def base(name):
+        return rows[name]["base_points"]
+
+    # The calculator has one result each for M1/M2, ApL and other languages.
+    # An entered ApL result counts towards the six rows even if worth zero.
+    for group in single_result_groups:
+        members = [s for s in candidates if s in group]
+        if len(members) > 1:
+            best = max(members, key=base)
+            candidates = [s for s in candidates if s not in group or s == best]
+    steps = programme["hkust_formula_steps"]
+    required = {aliases.get(s["subject"], s["subject"]): s["weight"]
+                for s in steps if s["type"] == "required"}
+    remaining = [s for s in candidates if s not in required]
+    rate = bonus["max_attainable_weighting"] * bonus["bonus_percentage"] / 100
+    bonus_allowed = bonus["bonus_eligible_categories"] if len(candidates) > bonus["subject_count"] else ()
+
+    def options(step):
+        allowed = {aliases.get(s, s) for s in step["subject_filter"]}
+        weights = {aliases.get(s, s): group["weight"] for group in step["weights"] for s in group["subjects"]}
+        return {s: weights.get(s, 1) for s in remaining
+                if (not allowed or s in allowed) and categories[s] in step["eligible_categories"]}
+
+    def allocate(pools, available):
+        if not pools:
+            extra = max((s for s in available if categories[s] in bonus_allowed and base(s) >= 3),
+                        key=base, default=None)
+            return (_hkust_cents(base(extra), rate), [(extra, rate, True)]) if extra else (0, [])
+        results = []
+        for name, weight in pools[0].items():
+            if name in available:
+                total, picks = allocate(pools[1:], [s for s in available if s != name])
+                results.append((_hkust_cents(base(name), weight) + total, [(name, weight, False), *picks]))
+        # An unfillable science slot stays empty instead of taking an arts subject.
+        return max(results, key=lambda x: x[0]) if results else allocate(pools[1:], available)
+
+    branches = next((s["options"] for s in steps if s["type"] == "better_of"),
+                    [[s for s in steps if s["type"] == "best_from_pool"]])
+    # Sparse profiles visit only as many pool positions as there are remaining rows.
+    results = (allocate([options(s) for s in branch[:len(remaining)]], remaining) for branch in branches)
+    total, picks = max(results, key=lambda x: x[0])
+    selected = []
+    fixed = [(s, w, False) for s, w in required.items() if s in candidates]
+    for name, weight, extra in fixed + picks:
+        row = rows[name]
+        points = _hkust_cents(base(name), weight)
+        if name in required:
+            total += points
+        row.update(used=True, weight=weight, weighted_points=points / 100,
+                   is_best_of=name not in required and not extra, is_bonus=extra,
+                   bonus_value=f"+{weight:g}x" if extra else "")
+        selected.append(row)
+    return {"final_score": total / 100, "selected": selected, "all_scores": subject_scores}
+
+
 def calculate_programme_score(student_grades, programme, year="2025"):
     """
     Calculates the score for a specific programme and returns a detailed breakdown.
     year: "2025" or "2026" (determines which weights/formula to use)
     """
+    if str(year) == "2026":
+        programme = dict(programme)
+        if "entry_category_c_policy" in programme:
+            programme["category_c_policy"] = programme["entry_category_c_policy"]
+        if "entry_constraints" in programme:
+            programme["calculation_constraints"] = programme["entry_constraints"]
     weights = programme.get(f"subject_weights_{year}", {})
     best_of_pools = programme.get(f"best_of_weights_{year}", [])
     formula_id = programme.get(f"formula_{year}_id")
@@ -271,6 +393,10 @@ def calculate_programme_score(student_grades, programme, year="2025"):
             "bonus_value": ""
         })
 
+    for constraint in constraints:
+        if constraint["type"] == "hkust_weighted_best":
+            return _hkust_score(subject_scores, programme, constraint)
+
     # 2. Handle Best-Of Pools (e.g. M1 or M2 x 2.0)
     for pool in best_of_pools:
         pool_cands = [s for s in subject_scores if s["subject"] in pool["subjects"]]
@@ -284,8 +410,16 @@ def calculate_programme_score(student_grades, programme, year="2025"):
 
     # 3. Handle Max Weighted Subjects Constraint (e.g. CUHK Science)
     for c in constraints:
+        if c["type"] == "best_of_math_extended_or_category_c":
+            choices = [s for s in subject_scores if is_category_c_subject(s["subject"])
+                       or s["subject"].startswith("Mathematics Extended Part")]
+            for other in sorted(choices, key=lambda s: s["weighted_points"], reverse=True)[1:]:
+                other["used"] = True
         if c["type"] == "max_weighted_subjects":
-            subject_scores.sort(key=lambda x: x["weight"], reverse=True)
+            order = ("weight", "weighted_points")
+            if c.get("order") == "weighted_score":
+                order = ("weighted_points", "weight", "base_points")
+            subject_scores.sort(key=lambda x: tuple(x[k] for k in order), reverse=True)
             weighted_count = 0
             for s in subject_scores:
                 if s["weight"] > 1.0:
@@ -333,8 +467,11 @@ def calculate_programme_score(student_grades, programme, year="2025"):
             selected_subjects.append(s)
             
     # B. Compulsory pools (Pick best N from pool)
+    reserved = 0
     for pool in compulsory_pools:
         pool_cands = sorted([s for s in subject_scores if s["subject"] in pool["subjects"] and not s["used"]], key=lambda x: x["weighted_points"], reverse=True)
+        if pool.get("reserve"):
+            reserved += max(0, pool["count"] - len(pool_cands))
         for i in range(min(pool["count"], len(pool_cands))):
             cand = pool_cands[i]
             cand["used"] = True
@@ -342,10 +479,11 @@ def calculate_programme_score(student_grades, programme, year="2025"):
     
     # C. Fill remaining with best weighted scores
     remaining = [s for s in subject_scores if not s["used"]]
-    remaining.sort(key=lambda x: x["weighted_points"], reverse=True)
+    polyu = any(c["type"] == "additional_bonus_6th" or c.get("polyu_style") for c in constraints)
+    remaining.sort(key=lambda x: (x["weighted_points"], polyu and x["base_points"] < 3), reverse=True)
 
     for s in remaining:
-        if len(selected_subjects) >= target_count: break
+        if len(selected_subjects) + reserved >= target_count: break
         
         # Mutual Exclusivity Check
         is_conflict = False
@@ -361,38 +499,19 @@ def calculate_programme_score(student_grades, programme, year="2025"):
     # 6. Post-Selection Bonus
     for c in constraints:
         # Generic Multiplier-based (HKU/PolyU)
-        if c["type"] == "bonus_6th" and len(selected_subjects) == 5:
-            bonus_cand = sorted([s for s in subject_scores if not s["used"]], key=lambda x: x["base_points"], reverse=True)
+        slots = {"bonus_6th": 5, "additional_bonus_6th": 5, "bonus_7th": 6}
+        if c["type"] in slots and len(selected_subjects) + reserved == slots[c["type"]]:
+            bonus_cand = sorted([s for s in subject_scores if not s["used"]
+                                 and (not polyu or s["base_points"] >= 3)],
+                                key=lambda x: x["weighted_points"], reverse=True)
             if bonus_cand:
                 bc = bonus_cand[0]
-                # If PolyU, check for Level 3+
-                if c.get("polyu_style") and bc["base_points"] < 3:
-                    continue
-                
-                # Update internal points for breakdown
-                bc["weight"] = c["multiplier"]
-                bc["weighted_points"] = bc["weighted_points"] * c["multiplier"]
-                
-                bc.update({"used": True, "is_bonus": True, "bonus_value": f"+{c['multiplier']}x"})
+                multiplier = c.get("multiplier", 0.1)
+                bc["weight"] *= multiplier
+                bc["weighted_points"] *= multiplier
+                bc.update({"used": True, "is_bonus": True, "bonus_value": f"+{multiplier}x"})
                 selected_subjects.append(bc)
         
-        # HKUST Style (% of Highest Attainable)
-        if c["type"] == "hkust_weighted_best" and len(selected_subjects) == c["subject_count"]:
-            bonus_cand = sorted([s for s in subject_scores if not s["used"]], key=lambda x: x["base_points"], reverse=True)
-            if bonus_cand:
-                bc = bonus_cand[0]
-                bonus_pct = c["bonus_scale"].get(str(bc["grade"]), 0)
-                if bonus_pct > 0:
-                    current_total = sum(s["weighted_points"] for s in selected_subjects)
-                    ha_score = programme.get("max_achievable_score") or current_total
-                    bonus_points = ha_score * bonus_pct
-                    
-                    # Update internal points for breakdown
-                    bc["weighted_points"] = bonus_points
-                    
-                    bc.update({"used": True, "is_bonus": True, "bonus_value": f"+{bonus_pct*100}%"})
-                    selected_subjects.append(bc)
-
     final_score = sum(s["weighted_points"] for s in selected_subjects)
     
     return {

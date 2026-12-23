@@ -29,10 +29,13 @@ export function AboutPage({ onClose }: Props) {
         <header className="about-hero">
           <p className="eyebrow">{t("about.eyebrow")}</p>
           <h1 className="about-title" id="about-title">
-            JUPASCal <span className="about-title-year">2026</span>
+            JUPASCal <span className="about-title-year">{__ADMISSION_CYCLE__}</span>
           </h1>
           <p className="about-lede">{t("about.lede")}</p>
           <p className="about-free">{t("about.free")}</p>
+          {__WORKBOOK_AVAILABLE__ && (
+            <p><a href="./excel/" target="_blank" rel="noopener">{t("about.excel")}</a></p>
+          )}
         </header>
 
         <ul className="about-facts">
@@ -45,7 +48,7 @@ export function AboutPage({ onClose }: Props) {
             <span>{t("about.facts.programmes")}</span>
           </li>
           <li>
-            <strong>2025</strong>
+            <strong>{Number(__ADMISSION_CYCLE__) - 1}</strong>
             <span>{t("about.facts.baselines")}</span>
           </li>
         </ul>

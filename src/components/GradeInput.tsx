@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react";
-import { APL_GRADES, CAT_A_SUBJECTS, CAT_B_SUBJECTS, CAT_C_SUBJECTS, CORE_SUBJECTS, CSD_GRADES, DSE_GRADES, M12_SUBJECT, M1_SUBJECT, M2_SUBJECT } from "../lib/subjects";
+import { APL_GRADES, APL_SLOTS, CAT_A_SUBJECTS, CAT_B_LEGACY, CAT_B_SUBJECTS, CAT_C_SUBJECTS, CORE_SUBJECTS, CSD_GRADES, CSD_SUBJECT, DSE_GRADES, LANGUAGE_SLOTS, LS_SUBJECT, M12_SUBJECT, M1_SUBJECT, M2_SUBJECT, courseIdentity, cycle } from "../lib/subjects";
 import { categoryCLevelOptions } from "../lib/categoryC";
 import { localizedShortSubject, localizedSubject, localizedSubjectChip } from "../lib/subjectsI18n";
 import { useLang, type Lang } from "../lib/i18n";
@@ -29,6 +29,8 @@ type Props = {
 };
 
 const ELECTIVE_SLOTS = ["elective-1", "elective-2", "elective-3", "elective-4"];
+const currentApL = CAT_B_SUBJECTS.filter(s => !CAT_B_LEGACY.has(s));
+const earlierApL = CAT_B_SUBJECTS.filter(s => CAT_B_LEGACY.has(s));
 
 // The subjects the candidate has actually entered a grade for, in display order
 // (cores, extended maths, electives, Cat-C language, ApL). Used by the retaker
@@ -39,13 +41,14 @@ function enteredSubjectList(grades: StudentGrades): string[] {
     if (subject && grades[subject] && grades[subject] !== "U" && !out.includes(subject)) out.push(subject);
   };
   for (const subject of CORE_SUBJECTS) push(subject);
+  if (cycle >= 2027) push(LS_SUBJECT);
   // Extended maths is stored under the specific module key that holds the grade.
   push(M1_SUBJECT);
   push(M2_SUBJECT);
   push(M12_SUBJECT);
   for (const slot of ELECTIVE_SLOTS) push(grades[`${slot}:subject`]);
-  push(grades["cat-c:subject"]);
-  push(grades["cat-b:subject"]);
+  for (const slot of LANGUAGE_SLOTS) push(grades[`${slot}:subject`]);
+  for (const slot of APL_SLOTS) push(grades[`${slot}:subject`]);
   return out;
 }
 
@@ -72,6 +75,8 @@ export const GradeInput = memo(({ grades, onChange, onReset, retakenSubjects = [
   const [internalCollapsed, setInternalCollapsed] = useState(false);
   const collapsed = controlledCollapsed ?? internalCollapsed;
   const [isStuck, setIsStuck] = useState(false);
+  const [showLegacy, setShowLegacy] = useState(false);
+  const legacyOpen = showLegacy || Boolean(grades[LS_SUBJECT]);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   function setCollapsed(next: boolean | ((current: boolean) => boolean)) {
@@ -91,6 +96,9 @@ export const GradeInput = memo(({ grades, onChange, onReset, retakenSubjects = [
     return () => observer.disconnect();
   }, []);
   const slotSubjects = ELECTIVE_SLOTS.map((slot) => grades[`${slot}:subject`] || "");
+  const overlappingSciences = hasScienceOverlap(slotSubjects);
+  const languages = LANGUAGE_SLOTS.map(slot => grades[`${slot}:subject`] || "");
+  const electiveCount = [...ELECTIVE_SLOTS, ...LANGUAGE_SLOTS, ...APL_SLOTS].filter(slot => gradeForSlot(grades, slot)).length;
 
   // Retaker checklist. `retakerExpanded` lets the user open the section before
   // ticking anything; it's also implicitly open whenever any subject is marked.
@@ -143,6 +151,14 @@ export const GradeInput = memo(({ grades, onChange, onReset, retakenSubjects = [
       if (grade) next[subject] = grade;
     } else {
       delete next[`${slot}:subject`];
+      // Clear a row without leaving earlier empty slots ahead of later results.
+      const group = slot.startsWith("cat-c") ? LANGUAGE_SLOTS : APL_SLOTS;
+      for (let i = group.indexOf(slot); i >= 0 && i + 1 < group.length; i++) {
+        const following = `${group[i + 1]}:subject`;
+        if (!next[following]) break;
+        next[`${group[i]}:subject`] = next[following];
+        delete next[following];
+      }
     }
     onChange(cleanGradeState(next));
   }
@@ -167,6 +183,7 @@ export const GradeInput = memo(({ grades, onChange, onReset, retakenSubjects = [
 
   function reset() {
     onReset();
+    setShowLegacy(false);
     setCollapsed(false);
     if (window.matchMedia?.(MOBILE_MEDIA_QUERY).matches) {
       document.querySelector(".grade-panel")?.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -205,15 +222,31 @@ export const GradeInput = memo(({ grades, onChange, onReset, retakenSubjects = [
         <div className="grade-grid">
           {CORE_SUBJECTS.map((subject) => (
             <div className="field" key={subject}>
-              <span>{localizedSubject(subject, lang)}</span>
+              <span className="field-head">
+                {localizedSubject(subject, lang)}
+                {cycle >= 2027 && subject === CSD_SUBJECT && !readOnly && !grades[LS_SUBJECT] && (
+                  <button type="button" className="legacy-toggle" aria-expanded={legacyOpen}
+                    aria-label={t("grade.legacy")} onClick={() => setShowLegacy(!showLegacy)}>
+                    {legacyOpen ? "−" : "+"} {t("grade.sum.ls")}
+                  </button>
+                )}
+              </span>
               <GradeButtons
                 value={grades[subject] || ""}
-                grades={subject.includes("Citizenship") ? CSD_GRADES.filter(Boolean) : DSE_GRADES.filter(Boolean)}
+                grades={subject === CSD_SUBJECT ? CSD_GRADES.filter(Boolean) : DSE_GRADES.filter(Boolean)}
                 disabled={readOnly}
                 onChange={(grade) => setGrade(subject, grade)}
               />
             </div>
           ))}
+          {cycle >= 2027 && legacyOpen && (
+            <div className="field ls-field">
+              <span>{t("grade.legacy")}</span>
+              <GradeButtons value={grades[LS_SUBJECT] || ""} grades={DSE_GRADES.filter(Boolean)}
+                disabled={readOnly} onChange={(grade) => setGrade(LS_SUBJECT, grade)} />
+              <small className="muted">{t("grade.legacyHint")}</small>
+            </div>
+          )}
           <div className="field">
             <span className="field-head">
               {t("grade.mathExt")}
@@ -272,47 +305,71 @@ export const GradeInput = memo(({ grades, onChange, onReset, retakenSubjects = [
             );
           })}
 
-          <div className="elective-row">
-            <select
-              aria-label={t("grade.catCLang")}
-              value={grades["cat-c:subject"] || ""}
-              disabled={readOnly}
-              onChange={(event) => setElective("cat-c", event.target.value, grades[grades["cat-c:subject"]] || "")}
-            >
-              <option value="">{t("grade.catCLang")}</option>
-              {CAT_C_SUBJECTS.map((subject) => <option key={subject} value={subject}>{localizedShortSubject(subject, lang)}</option>)}
-            </select>
-              <GradeButtons
-                value={grades["cat-c:subject"] ? grades[grades["cat-c:subject"]] || "" : ""}
-                grades={categoryCLevelOptions(grades["cat-c:subject"] || "")}
-                disabled={readOnly || !grades["cat-c:subject"]}
-                compact
-                fit
-                onChange={(grade) => setElective("cat-c", grades["cat-c:subject"], grade)}
-              />
-          </div>
+          {LANGUAGE_SLOTS.map((slot, index) => {
+            const subject = languages[index];
+            if (index && !subject && (!languages[index - 1] || readOnly)) return null;
+            const label = t("grade.catCLang") + (index ? ` ${index + 1}` : "");
+            return (
+              <div className="elective-row" key={slot}>
+                <select aria-label={label} value={subject} disabled={readOnly}
+                  onChange={(event) => {
+                    const selected = event.target.value;
+                    const grade = grades[subject];
+                    setElective(slot, selected, categoryCLevelOptions(selected).includes(grade) ? grade : "");
+                  }}>
+                  <option value="">{label}</option>
+                  {CAT_C_SUBJECTS.map(s => (
+                    <option key={s} value={s} disabled={s !== subject && languages.includes(s)}>
+                      {localizedShortSubject(s, lang)}
+                    </option>
+                  ))}
+                </select>
+                <GradeButtons value={grades[subject] || ""} grades={categoryCLevelOptions(subject)}
+                  disabled={readOnly || !subject} compact fit onChange={(grade) => setElective(slot, subject, grade)} />
+              </div>
+            );
+          })}
 
-          <div className="elective-row">
-            <select
-              aria-label={t("grade.catBApl")}
-              value={grades["cat-b:subject"] || ""}
-              disabled={readOnly}
-              onChange={(event) => setElective("cat-b", event.target.value, grades[grades["cat-b:subject"]] || "")}
-            >
-              <option value="">{t("grade.catBApl")}</option>
-              {CAT_B_SUBJECTS.map((subject) => <option key={subject} value={subject}>{localizedSubject(subject, lang)}</option>)}
-            </select>
-              <GradeButtons
-                value={grades["cat-b:subject"] ? grades[grades["cat-b:subject"]] || "" : ""}
-                grades={APL_GRADES.filter(Boolean)}
-                labels={APL_GRADE_LABELS}
-                disabled={readOnly || !grades["cat-b:subject"]}
-                compact
-                fit
-                onChange={(grade) => setElective("cat-b", grades["cat-b:subject"], grade)}
-              />
-          </div>
+          {APL_SLOTS.map((slot, index) => {
+            const subject = grades[`${slot}:subject`] || "";
+            if (index && !subject && (!grades["cat-b:subject"] || readOnly)) return null;
+            const label = t(index ? "grade.aplSecond" : "grade.catBApl");
+            const other = grades[index ? "cat-b:subject" : "cat-b-2:subject"];
+            const option = (s: string) => (
+              <option key={s} value={s} disabled={!!other && courseIdentity(s) === courseIdentity(other)}>
+                {localizedSubject(s, lang)}
+              </option>
+            );
+            return (
+              <div className="elective-row" key={slot}>
+                <select aria-label={label} value={subject} disabled={readOnly}
+                  onChange={(event) => setElective(slot, event.target.value, grades[subject] || "")}>
+                  <option value="">{label}</option>
+                  {currentApL.map(option)}
+                  {earlierApL.length > 0 && <optgroup label={t("grade.aplPrevious")}>{earlierApL.map(option)}</optgroup>}
+                </select>
+                <GradeButtons value={grades[subject] || ""} grades={APL_GRADES.filter(Boolean)}
+                  labels={APL_GRADE_LABELS} disabled={readOnly || !subject} compact fit
+                  onChange={(grade) => setElective(slot, subject, grade)} />
+              </div>
+            );
+          })}
         </div>
+        {overlappingSciences && (
+          <p className="warning elective-limit science-overlap" role="status">
+            {t("grade.scienceOverlap")}{" "}
+            <a href="https://admissions.hkmu.edu.hk/ug/jupas/" target="_blank" rel="noopener noreferrer">
+              {t("grade.hkmuCalculator")} ↗
+            </a>
+          </p>
+        )}
+        {cycle >= 2027 && electiveCount > 4 && (
+          <p className="warning elective-limit" role="status">
+            {t("grade.electiveLimit")}{" "}
+            <a href="https://www.hkeaa.edu.hk/en/hkdse/assessment/subject_information/category_c_subjects/faq2025/q4.html"
+              target="_blank" rel="noopener noreferrer">{t("grade.examRules")} ↗</a>
+          </p>
+        )}
         {onRetakenChange || retakenSubjects.length ? (
           <>
             <hr className="grade-section-divider" />
@@ -419,10 +476,8 @@ function cleanGradeState(grades: StudentGrades) {
 
 export function GradeTitleSummary({ grades }: { grades: StudentGrades }) {
   const { t, lang } = useLang();
-  // The 3rd/4th elective + Cat-C language + Cat-B (ApL) pills only appear once a
-  // subject is picked for them — so the always-present pills (core + M1/2 + first
-  // two electives) stay wide and the summary stays on a single row instead of
-  // being padded out by empty slots most students never use.
+  // Show additional electives and qualifications only when a subject is
+  // selected. The summary wraps as the student adds more results.
   const showIfPicked = (slot: string) => Boolean(grades[`${slot}:subject`]);
   // Extended-maths pill reflects the chosen module (M1 / M2) once a grade is
   // entered; with no grade it stays the generic M1/2 label (the module toggle
@@ -434,14 +489,21 @@ export function GradeTitleSummary({ grades }: { grades: StudentGrades }) {
     { key: "Chi", label: t("grade.sum.chi"), grade: grades["Chinese Language"] },
     { key: "Eng", label: t("grade.sum.eng"), grade: grades["English Language"] },
     { key: "Math", label: t("grade.sum.math"), grade: grades["Mathematics (Compulsory Part)"] },
-    { key: "CSD", label: t("grade.sum.csd"), grade: grades["Citizenship and Social Development"] },
+    { key: "CSD", label: t("grade.sum.csd"), grade: grades[CSD_SUBJECT] },
+    ...(cycle >= 2027 && grades[LS_SUBJECT] ? [{ key: "LS", label: t("grade.sum.ls"), grade: grades[LS_SUBJECT] }] : []),
     { key: "M1/2", label: extLabel, grade: extGrade },
     ...electiveItem(grades, "elective-1", "E1", lang),
     ...electiveItem(grades, "elective-2", "E2", lang),
     ...(showIfPicked("elective-3") ? electiveItem(grades, "elective-3", "E3", lang) : []),
     ...(showIfPicked("elective-4") ? electiveItem(grades, "elective-4", "E4", lang) : []),
-    ...(showIfPicked("cat-c") ? [{ key: "Lang", label: t("grade.sum.lang"), grade: gradeForSlot(grades, "cat-c") }] : []),
-    ...(showIfPicked("cat-b") ? [{ key: "ApL", label: t("grade.sum.apl"), grade: aplGradeLabel(gradeForSlot(grades, "cat-b")) }] : []),
+    ...LANGUAGE_SLOTS.filter(showIfPicked).map((slot, i) => ({
+      key: slot, label: t("grade.sum.lang") + (showIfPicked("cat-c-2") ? i + 1 : ""),
+      grade: gradeForSlot(grades, slot),
+    })),
+    ...APL_SLOTS.filter(showIfPicked).map((slot, i) => ({
+      key: slot, label: t("grade.sum.apl") + (showIfPicked("cat-b-2") ? i + 1 : ""),
+      grade: aplGradeLabel(gradeForSlot(grades, slot)),
+    })),
   ];
 
   return (
@@ -468,6 +530,16 @@ function electiveItem(grades: StudentGrades, slot: string, placeholder: string, 
 function gradeForSlot(grades: StudentGrades, slot: string) {
   const subject = grades[`${slot}:subject`];
   return subject ? grades[subject] : undefined;
+}
+
+// HKEAA Regulation 2.3 restricts overlapping sciences in one examination.
+// A profile can also contain grades from several sittings.
+function hasScienceOverlap(subjects: string[]) {
+  const combined = subjects.filter(s => s.startsWith("Combined Science:"));
+  const single = subjects.filter(s => ["Biology", "Chemistry", "Physics"].includes(s));
+  return combined.length > 1 ||
+    (subjects.includes("Integrated Science") && single.length + combined.length > 0) ||
+    single.some(s => combined.some(c => c.includes(s)));
 }
 
 // Compact the long ApL result name for the summary pill (D2 / D1 / At).

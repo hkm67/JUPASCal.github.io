@@ -103,47 +103,38 @@ The VLM extraction gives us the real 2025 weights, so the 2025 fields must be bu
 from them, not copied. Keep the Year Labeling Rule intact: 2025 logic for scoring vs
 2025 benchmarks; 2026 requirements for eligibility.
 
-## Programmes that genuinely changed for 2026 (verified from both booklets)
+## CUHK changes for 2026 entry
 
-| Code | 2025 (real) | 2026 (real) |
-|------|-------------|-------------|
-| JS4725 Biotech/Entrep/Healthcare | none | best-2 of Eng/Bio/Chem ×1.5, **must include Bio/Chem** |
-| JS4903 Bachelor of Laws | Eng ×2, must include Chi+Eng+Math | none, **must include Eng only** |
-| JS4100 Public Humanities | none | Chi ×1.5, Eng ×1.5 |
-| JS4428 Financial Technology | elective pool ×1.5 | elective pool ×1.25 |
-| JS4109 Religious Studies | none | Eng ×1.25 |
-| JS4070 Linguistics | none | Eng ×1.2 |
+| Code | 2025 calculation | 2026 calculation |
+| --- | --- | --- |
+| JS4725 Biotechnology, Entrepreneurship and Healthcare Management | Best five at ordinary weight | Include Biology or Chemistry. Give the best two of English, Biology and Chemistry ×1.5. |
+| JS4903 Bachelor of Laws | Include Chinese, English and Mathematics. Give English ×2. | Include English plus the best four others, all at ordinary weight. |
+| JS4100 Public Humanities | Ordinary weight | Chinese and English ×1.5 |
+| JS4109 Religious Studies | Ordinary weight | English ×1.25 |
+| JS4070 Linguistics | Ordinary weight | English ×1.2 |
 
-New-for-2026 programme (no 2025 history): **JS4898** Diplomacy & International Studies.
+JS4898 Diplomacy and International Studies first appears for 2026 entry.
 
-## Benchmark handling for the changed programmes
+**JS4428 Financial Technology** has the same multipliers in both
+[2025](../../Reference%282026%29/CUHK/af_2025_CUHK.pdf#page=3) and
+[2026](https://www.jupas.edu.hk/f/page/13821/CUHK_2026.pdf#page=3).
+The source tables assign ×1.25 to Chinese and English, ×1.75 to Mathematics
+and M1 or M2, and ×1.5 to Biology, BAFS, Chemistry, Economics, ICT and
+Physics. The earlier reading of ×1.25 for the six electives was wrong.
+Check the continuation of the row before interpreting a line break as a
+new multiplier.
 
-When a programme's formula changes, the stored 2025 benchmark (computed with the OLD
-formula) is no longer comparable to a 2026-formula-scored student. Three cases, all
-routed through `Reference(2026)/CUHK/cuhk_weight_corrections.json`:
+## How the comparison uses the published results
 
-1. **Official recalc published** — CUHK prints the 2025 scores recalculated with the
-   2026 formula on the [Programme-specific Requirements and Score Calculator](https://admission.cuhk.edu.hk/application/jupas/programme-specific-requirements-and-score-calculator/)
-   page (a "(1)" footnote), e.g. **JS4725** (UQ 33.75 / Med 33 / LQ 32.44 / 2026 exp 32). Use those directly; keep `subject_weights`/
-   `best_of_weights_2025` = 2026 so the student is scored on the same basis. This is the
-   same model as the HKUST School of Engineering simulated scores
-   (`[[hkust-simulated-scores-6th-bonus]]`). `score_basis: "cuhk_2026_recalculated"`.
+CUHK [recalculated the 2025 results for JS4725](https://admission.cuhk.edu.hk/application/jupas/programme-specific-requirements-and-score-calculator/)
+under the 2026 formula. Use `cuhk_2026_recalculated` with upper quartile
+33.75, median 33, lower quartile 32.44 and expected score 32. Use the
+same subject rules for the student. This explains why the validator
+reports four CUHK changes and the table lists five.
 
-2. **Self-simulated (CORE-subject weighting only)** — no official recalc, but CUHK
-   publishes the per-subject grade profile of the UQ/median/LQ admitted students
-   (`cuhk_grades_2025.json`, from the admission-score PDF). Our calculator fed those
-   profiles reproduces the published 2025 scores EXACTLY, so we re-apply the 2026
-   weighting to the **named core subjects** (Chinese/English/Maths) and recompute — the
-   anonymised electives stay ×1 (unknowable). e.g. **JS4070** (Eng ×1.2), **JS4109**
-   (Eng ×1.25), **JS4100** (Chi+Eng ×1.5). `score_basis: "cuhk_2026_simulated"`.
-   **Caveats** (it is a 3-point estimate, not CUHK's full-cohort recalc): a strong
-   weighting re-orders the 3 sampled students (JS4100's median<LQ before sorting), so we
-   SORT the recomputed scores to keep uq≥median≥lq; and some LQ profiles are absent, so
-   LQ is estimated from the median's uplift. Only viable when the weighting is on named
-   cores — **elective**-weighted changes (JS4428, JS4725's pool) can't be self-simulated.
-
-3. **Weighting removed / elective-only change, no recalc** — keep the real 2025 formula
-   vs the real 2025 benchmark (consistent), and let the automatic "Weighting changed"
-   pill tell the user the 2026 formula differs. e.g. **JS4903** (Eng ×2 removed — 2025
-   scoring stays right for a fair comparison with the past score), **JS4428** (elective
-   pool ×1.5→×1.25).
+JS4903, JS4070, JS4100 and JS4109 keep the published 2025 results with
+the matching 2025 formula. Show the 2026 differences in the programme
+detail. An earlier simulation reweighted three representative profiles
+per programme. Those profiles do not identify every elective or recover
+the ordering of a full cohort. The owner retired that simulation in
+July 2026. See the [archived corrections](../../Reference%282026%29/CUHK/cuhk_weight_corrections.json).

@@ -2,24 +2,15 @@
   "_comment": "VLM-verified CUHK weight/score corrections (see docs/manuals/VLM_WEIGHT_EXTRACTION.md). CUHK's coded API `weight` feed is sometimes STALE, and a few programmes changed their 2026 scoring formula while CUHK published 2025 admission scores RECALCULATED with the new formula. Authoritative source = the 'Useful Information for JUPAS Applicants' booklets, transcribed by VLM from both the 2025 and 2026 editions. unify_2026_data.py applies these as overrides before year-changes detection. Edit this file (not the JSON) when a new cycle's VLM diff finds a correction.",
   "_verified": "2026-07-06 from Useful-Information-for-JUPAS-Applicants-2025.pdf and -2026.pdf",
 
-  "JS4903": {
-    "_note": "Bachelor of Laws. Booklet 2026 REMOVED the English x2 weighting (now only 'English must be included'); CUHK's API still returns AENGL:2 (stale). 2025 (English x2 + Chi/Eng/Math must-include) is correct and unchanged, so scoring stays right; this only fixes the 2026 reference display.",
-    "subject_weights_2026": {}
+  "JS4264": {
+    "_note": "The 2026 handbook lists the same BBA(IBBA)–JD degree under both Business Administration and Law. Keep the existing LAW grouping for suggestions regardless of which duplicate formula is parsed first.",
+    "faculty": "LAW"
   },
 
-  "JS4428": {
-    "_note": "Financial Technology. Elective pool multiplier dropped x1.5 (2025) -> x1.25 (2026); the API/2025 value x1.5 leaked into 2026. Core weights (Eng/Chi x1.25, Maths x1.75, M1/M2 x1.75) unchanged.",
-    "subject_weights_2026": {
-      "English Language": 1.25,
-      "Chinese Language": 1.25,
-      "Mathematics (Compulsory Part)": 1.75,
-      "Biology": 1.25,
-      "Chemistry": 1.25,
-      "Physics": 1.25,
-      "Business, Accounting and Financial Studies": 1.25,
-      "Economics": 1.25,
-      "Information and Communication Technology": 1.25
-    }
+  "JS4903": {
+    "_note": "Bachelor of Laws. Booklet 2026 REMOVED the English x2 weighting (now only 'English must be included'); CUHK's API still returns AENGL:2 (stale). 2025 (English x2 + Chi/Eng/Math must-include) is correct and unchanged, so scoring stays right; this only fixes the 2026 reference display.",
+    "formula_2026": "English Language + Best 4 subjects",
+    "subject_weights_2026": {}
   },
 
   "JS4725": {
@@ -33,7 +24,9 @@
     }
   },
 
-  "_sim_comment": "The following 3 programmes gained a CORE-subject weighting (Chinese/English) for 2026 that CUHK did NOT republish a recalculated admission total for. REVERTED to strict-2025 (2026-07, user decision): the REAL 2025 formula was UNWEIGHTED, so that is the source of truth — the student is scored on the actual (unweighted) 2025 basis and compared against CUHK's REAL published 2025 admission scores (no simulated 2026-basis benchmark, no copying the 2026 weighting onto 2025). The genuine 2026 weighting still lives in subject_weights_2026 only and surfaces to users as an automatic 'weighting changed' year-change pill + 'what changed' panel — same treatment as JS4903/JS4428. We intentionally no longer set subject_weights_2025 or scores_2025 or score_basis here; the earlier self-simulation (score_basis='cuhk_2026_simulated', sw25=sw26, re-scored benchmarks) is retired. See docs/manuals/VLM_WEIGHT_EXTRACTION.md.",
+  "_js4428_review": "The 2025 and 2026 tables both give Chinese and English ×1.25 and the six specified electives ×1.5. See af_2025_CUHK.pdf and https://www.jupas.edu.hk/f/page/13821/CUHK_2026.pdf page 3. No override is required.",
+
+  "_sim_comment": "The following 3 programmes gained a CORE-subject weighting (Chinese/English) for 2026 that CUHK did NOT republish a recalculated admission total for. REVERTED to strict-2025 (2026-07, user decision): the REAL 2025 formula was UNWEIGHTED, so that is the source of truth — the student is scored on the actual (unweighted) 2025 basis and compared against CUHK's REAL published 2025 admission scores (no simulated 2026-basis benchmark, no copying the 2026 weighting onto 2025). The genuine 2026 weighting still lives in subject_weights_2026 only and surfaces to users as an automatic 'weighting changed' year-change pill + 'what changed' panel — same treatment as JS4903. We intentionally no longer set subject_weights_2025 or scores_2025 or score_basis here; the earlier self-simulation (score_basis='cuhk_2026_simulated', sw25=sw26, re-scored benchmarks) is retired. See docs/manuals/VLM_WEIGHT_EXTRACTION.md.",
 
   "JS4070": {
     "_note": "Linguistics. 2025 UNWEIGHTED (source of truth); 2026 adds English x1.2 (VLM-confirmed real change, in sw26 only, shown as a year-change pill). Real published 2025 uq/med/lq all 24.5. No override applied."

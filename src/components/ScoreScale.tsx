@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { BenchmarkBand, ProgrammeResult } from "../types/jupas";
-import { effectiveBenchmarks } from "../lib/results";
+import { bandLabelKey, effectiveBenchmarks } from "../lib/results";
 import { useLang, type Translate } from "../lib/i18n";
 
 // Short band caption used in the score-bubble aria text.
@@ -45,12 +45,21 @@ export function ScoreScale({ result, showScore = true }: Props) {
   const { lq, median, uq, source } = effectiveBenchmarks(result.programme);
   const medLabel = source === "mean" ? "MEAN" : source === "expected" ? "EST" : "MED";
   const total = result.calculation.totalScore;
+  const caption = result.programme.admission_year === 2027
+    ? t(bandLabelKey(result.band, result)) : shortBandLabel(t, result.band);
   // Eligibility gates the band signal: if the student can't apply at all, a high
   // score sitting "Above UQ" (green) is misleading, so the bubble/arrow/marker
   // get the red "not eligible" treatment that overrides the band colour. Mirrors
   // the Compare row's `.mc-row-filled.is-ineligible` rule.
   const ineligibleCls = result.eligibility.eligible ? "" : " is-ineligible";
 
+  if (result.calculation.incomplete) {
+    return (
+      <div className="mc-track-wrap mc-track-empty">
+        <span className="mc-no-data-caption">{t("detail.incomplete")}</span>
+      </div>
+    );
+  }
   if (lq == null && median == null && uq == null) {
     // No benchmark – surface the calculated score (when shown) with a caption,
     // and no bar.
@@ -58,7 +67,7 @@ export function ScoreScale({ result, showScore = true }: Props) {
       <div
         className="mc-track-wrap mc-track-empty"
         role="img"
-        aria-label={t("scale.ariaNoData", { score: total.toFixed(2) })}
+        aria-label={showScore ? t("scale.ariaNoData", { score: total.toFixed(2) }) : t("scale.no2025")}
       >
         {showScore ? (
           <div className={`mc-score-bubble band-no-score is-static${ineligibleCls}`}>{total.toFixed(2)}</div>
@@ -150,13 +159,13 @@ export function ScoreScale({ result, showScore = true }: Props) {
     <div
       className="mc-track-wrap"
       role="img"
-      aria-label={t("scale.ariaFull", {
+      aria-label={showScore ? t(source === "mean" ? "scale.ariaMean" : "scale.ariaFull", {
         score: total.toFixed(2),
         lq: lq ?? "–",
         median: median ?? "–",
         uq: uq ?? "–",
-        band: shortBandLabel(t, result.band),
-      })}
+        band: caption,
+      }) : caption}
     >
       {/* Inner wrapper carries `container-type` (for the bubble-arrow cqw unit)
           and the positioning context. It must NOT be the flex item itself:
@@ -174,7 +183,7 @@ export function ScoreScale({ result, showScore = true }: Props) {
             <div
               className={`mc-score-bubble band-${result.band}${ineligibleCls}`}
               style={{ left: `${Math.max(6, Math.min(94, userPct))}%` }}
-              aria-label={t("scale.ariaBubble", { score: total.toFixed(2), band: shortBandLabel(t, result.band) })}
+              aria-label={t("scale.ariaBubble", { score: total.toFixed(2), band: caption })}
             >
               {total.toFixed(2)}
             </div>

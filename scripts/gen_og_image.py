@@ -1,19 +1,23 @@
-"""Render the 1200x630 social-share (Open Graph) image for JUPASCal.
+"""Render a cycle's Open Graph card for the Node-only website build.
 
-Clean, neutral, on-brand — brand wordmark + a plainly-worded bilingual tagline
-in the app's palette. Run: ~/miniconda3/envs/jupascal/bin/python scripts/gen_og_image.py
-Output: public/og-image.png
+Set JUPAS_CYCLE to preview a year other than the default in package.json.
 """
+import json
+import os
 import pathlib
 from playwright.sync_api import sync_playwright
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / "public" / "og-image.png"
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+CYCLE = os.environ.get("JUPAS_CYCLE") or json.loads((ROOT / "package.json").read_text())["admissionCycle"]
+if CYCLE not in ("2026", "2027"):
+    raise ValueError("Unsupported JUPAS admission cycle")
+OUT = ROOT / "src" / "assets" / f"og-image-{CYCLE}.png"
 
 HTML = """
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&family=Noto+Serif+TC:wght@700&text=2026%20JUPAS%E8%A8%88%E5%88%86%E5%99%A8%28%E9%9D%9E%E5%AE%98%E6%96%B9%29&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&family=Noto+Serif+TC:wght@700&text={{entryYear}}%20JUPAS%E8%A8%88%E5%88%86%E5%99%A8%28%E9%9D%9E%E5%AE%98%E6%96%B9%29&display=swap">
 <style>
   * { margin: 0; box-sizing: border-box; }
   html, body { width: 1200px; height: 630px; }
@@ -40,7 +44,7 @@ HTML = """
 </style></head>
 <body>
   <div class="card">
-    <div class="word"><span class="yr">2026</span> JUPAS 計分器<span class="unofficial">(非官方)</span></div>
+    <div class="word"><span class="yr">{{entryYear}}</span> JUPAS 計分器<span class="unofficial">(非官方)</span></div>
     <div class="rule"></div>
     <div class="tag">比較全港大學各 JUPAS 課程收生分數
       <span class="en">An unofficial JUPAS / DSE admission-score calculator</span>
@@ -54,8 +58,11 @@ HTML = """
 with sync_playwright() as p:
     browser = p.chromium.launch()
     page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
-    page.set_content(HTML, wait_until="networkidle")
-    page.wait_for_timeout(1500)  # let webfonts (incl. CJK) settle
+    page.set_content(HTML.replace("{{entryYear}}", CYCLE), wait_until="networkidle")
+    page.evaluate("document.fonts.ready")
+    assert page.locator(".yr").text_content() == CYCLE
+    assert page.locator(".word").bounding_box()["height"] < 150, "Wordmark wraps onto a second line"
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     page.locator(".card").screenshot(path=str(OUT))
     browser.close()
 

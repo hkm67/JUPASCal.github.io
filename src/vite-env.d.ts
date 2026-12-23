@@ -11,6 +11,7 @@ declare const __PROGRAMME_COUNT__: number;
 // Admission cycle (JUPAS entry year, e.g. "2026") from package.json
 // "admissionCycle". Independent of __APP_VERSION__; see VERSIONING.md.
 declare const __ADMISSION_CYCLE__: string;
+declare const __WORKBOOK_AVAILABLE__: boolean;
 
 // Auto build stamp (git short SHA + YYYY-MM-DD) injected at build time.
 // Identifies the exact deploy; never set by hand. See VERSIONING.md.

@@ -1,14 +1,12 @@
-// Analysis-engine scenario harness — exhaustive invariant check over the
-// portfolio-strategy read (src/lib/analysis.ts → analyzePortfolio).
+// Enumerate three Band A slots over the listed synthetic states. Real data
+// and partial score publications are tested separately in analysis_cases.
 //
-// Run from the staging/ directory:   node scripts/analysis_scenarios.mjs
-//                                     (or `npm run audit:analysis`)
+// Run with JUPAS_CYCLE=2027 npm run audit:analysis or the default cycle.
 //
 // Why this works: analyzePortfolio is a PURE function of a small feature set per
 // pick — the score-band the pick falls in (uq / med / near-med / near-lq /
 // below-lq / far-below-lq / unknown), whether it's eligible, whether it needs an
-// interview, and whether it has few places — plus portfolio-level counts. So the
-// decision space is small enough to enumerate EXHAUSTIVELY rather than sample.
+// interview, and whether it has few places — plus portfolio-level counts.
 // We synthesise ProgrammeResults that land in each band (by setting scores +
 // total so getScoreBand returns it) and feed the REAL analyzePortfolio.
 //
@@ -30,9 +28,11 @@
 //      slot must never make the verdict MORE alarming.
 
 import { build } from "esbuild";
+import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { buildDefines } from "./utils/build_defines.mjs";
+import { cycle, cohort } from "./utils/runtime_data.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const STAGING = resolve(HERE, "..");
@@ -46,7 +46,7 @@ async function loadModule(entry) {
   return import("data:text/javascript;base64," + Buffer.from(res.outputFiles[0].text).toString("base64"));
 }
 
-const { analyzePortfolio } = await loadModule(resolve(STAGING, "src/lib/analysis.ts"));
+const { analyzePortfolio, getScoreBand } = await loadModule(resolve(STAGING, "src/lib/analysis.ts"));
 const t = (k) => k; // identity → finding titles come back as their i18n keys
 
 // ── Band → synthetic scores/total ────────────────────────────────────────────
@@ -55,11 +55,14 @@ const t = (k) => k; // identity → finding titles come back as their i18n keys
 //   below-lq:[24,27)  far-below-lq:(<24)
 const TOTAL = {
   uq: 35, med: 31, "near-med": 29, "near-lq": 27.5, "below-lq": 25, "far-below-lq": 20, unknown: 30,
+  mean: 31, "below-mean": 28, "quartile-interval": 29, estimated: 31, incomplete: 35,
 };
 const KNOWN_BANDS = ["far-below-lq", "below-lq", "near-lq", "near-med", "med", "uq"]; // worst→best
 // Per-slot input states: the 7 bands, plus "ineligible" and "empty".
 const SLOT_STATES = ["uq", "med", "near-med", "near-lq", "below-lq", "far-below-lq", "unknown", "ineligible", "empty"];
-const FILLED_STATES = SLOT_STATES.filter((s) => s !== "empty"); // 8
+if (cycle === "2027") SLOT_STATES.push("mean", "below-mean", "quartile-interval", "estimated", "incomplete");
+const UNRATED = new Set(["unknown", "quartile-interval", "estimated", "incomplete"]);
+const FILLED_STATES = SLOT_STATES.filter((s) => s !== "empty");
 
 let codeSeq = 0;
 // A Band-B-class pick (index ≥ 3): same band machinery, just placed lower.
@@ -67,20 +70,28 @@ function mkPick(state, { interview = false, fewPlaces = false } = {}) {
   if (state === "empty") return null;
   const eligible = state !== "ineligible";
   const band = eligible ? state : "med"; // ineligible: band irrelevant (blocked first)
-  const scores = band === "unknown" ? { median: null, lq: null, uq: null } : { median: 30, lq: 27, uq: 33 };
+  const scores = band === "unknown" ? {} : band === "mean" || band === "below-mean" ? { mean: 30 }
+    : band === "quartile-interval" ? { lq: 27, uq: 33 } : { median: 30, lq: 27, uq: 33 };
   return {
     eligibility: { eligible, details: [] },
-    calculation: { totalScore: TOTAL[band] },
+    calculation: { totalScore: TOTAL[band], incomplete: state === "incomplete" },
     comparisons: [], band: "x", hasScoreData: band !== "unknown",
     programme: {
       jupas_code: "JS" + String(1000 + codeSeq++),
       institution: "HKU",
-      scores_2025: scores,
+      admission_year: Number(cycle),
+      formula_estimated: state === "estimated",
+      ["scores_" + cohort]: scores,
       quota: fewPlaces ? 15 : 120,
       offer_statistics: [],
       ...(interview ? { jupas_requirements: { notes: ["Interview required"] } } : {}),
     },
   };
+}
+
+for (const state of FILLED_STATES) {
+  const expected = UNRATED.has(state) ? "unknown" : state === "ineligible" ? "med" : state;
+  assert.equal(getScoreBand(mkPick(state)), expected, "Incorrect synthetic band " + state);
 }
 
 // states: per-slot state; opts: per-slot {interview,fewPlaces}; tail: extra
@@ -121,7 +132,7 @@ function checkScenario(states, opts, r) {
   const ids = new Set(r.findings.map((f) => f.id));
   const hasCritical = r.findings.some((f) => f.sev === "critical");
   const primaryCount = PRIMARY.filter((id) => ids.has(id)).length;
-  const allFilledUnknown = filled.every((x) => x.s === "unknown");
+  const allFilledUnknown = filled.every((x) => UNRATED.has(x.s));
 
   if (r.tone === "good" && hasCritical) violations.A.push({ states, opts, r });
   if (r.tone === "good" && NEGATIVE_BANDA.some((id) => ids.has(id))) violations.B.push({ states, opts, r });
@@ -141,14 +152,14 @@ function checkScenario(states, opts, r) {
 
 let n = 0;
 
-// ── Pass 1: core Band A, no modifiers (9³, minus all-empty) ───────────────────
+// ── Pass 1: core Band A, no modifiers, excluding the all-empty case ──────────
 for (const s1 of SLOT_STATES) for (const s2 of SLOT_STATES) for (const s3 of SLOT_STATES) {
   const states = [s1, s2, s3];
   if (states.every((s) => s === "empty")) continue;
   n++; checkScenario(states, [], analyze(states));
 }
 
-// ── Pass 2: with interview / few-places modifiers (8 filled states × 4 mods)³ ──
+// ── Pass 2: with and without a small intake in each filled slot ──────────────
 // Interview is no longer a risk input (it's an informational reminder), so the
 // only risk-affecting modifier left to fuzz is few-places.
 const MODS = [{}, { fewPlaces: true }];

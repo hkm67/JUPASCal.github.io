@@ -28,11 +28,11 @@ carries / was accessed.
 | Institution | Counts ApL? | Accepted ApL | Max | Min result | Conversion (II / I / Attained) | Extra weighting | Mechanism |
 |---|---|---|---|---|---|---|---|
 | **HKU** | ❌ No | — | — | — | not counted | — | "additional supporting information" only |
-| **CUHK** | ⚠️ advisory | **Restricted**, 45 progs (3 accept all); per-programme list | — | — | **not scored** | — | extra bonus subject; value unpublished → notify only |
+| **CUHK** | ⚠️ advisory | **Restricted**, 45 progs (3 accept all); per-programme list | — | Dist (I) | **not scored** | — | extra bonus subject; value unpublished → notify only |
 | **HKUST** | ✅ bonus | **11 progs** (JS5101/5102/5103/5118/5181/5411/5412/5711/5811/5812/5813) | 1 (bonus) | Dist (I) | 4 / 3 / not counted | none | **6th-subject bonus** (≤5%), never in Best-5 |
 | **PolyU** | ✅ Best-5 | **Per-programme list** with per-subject weight (published) | 1 | Dist (I) | L4 / L3 / 0 | via weight (5/7/10), not a multiplier | one relevant ApL, weighted like a Cat-A elective |
 | **CityU** | ✅ elective | **Restricted to 9 programmes** (JS1040–1044, JS1300, JS1805–1807) | 1 | Dist (I) | 4 / 3 / not counted | none | one elective, listed programmes only |
-| **HKBU** | ✅ elective | **Per-programme** (some ✓, some "specified subjects", some ✕); **2nd elective only** | 1 | Dist (I) | 4 / 3 / not counted | none | 2nd elective only; 1st must be Cat A |
+| **HKBU** | ✅ elective | **Per-programme** (some ✓, some "specified subjects", some ✕); **2nd elective only** | 1 | Dist (I) | 4 / 3 / not counted | JS2310 has 15 weighted courses in the 2026 picker | 2nd elective only, 1st must be ordinary Cat A |
 | **LingnanU** | ✅ Best-5 | **per-programme** (17/23 recognise; calculator-derived) | 1 | Attained | L4 / L3 / **L3** | none (×1.0) | per-programme × per-subject recognition (from its calculator) |
 | **EdUHK** | ✅ Best-5 | **Any** at Distinction | 1 (HD: 2) | Dist (I) | 4 / 3 / 0 | **×1.5** on specified ApL for 13 progs | one elective; some progs boost specific ApL |
 | **HKMU** | ✅ Best-5 | **Any** | 2 | **Attained** | 4 / 3 / **2** | none (equal weight) | Best-5 across Cat A/B/C |
@@ -101,7 +101,13 @@ ApL (Dist (I)+) may fulfil the **second elective** only (the **first elective mu
 be Category A**, excluding M1/M2). Acceptance is **per programme**: some accept
 Category B ✓, some only "specified subjects" (e.g. JS2620 → PE-related), some **✕
 do not accept** (e.g. JS2610, Chinese Medicine JS2410/JS2420). Dist II=4 / Dist I=3;
-bare Attained not credited. Normal weight (×1).
+bare Attained not credited. Most courses have a multiplier of 1.
+
+The [Communication table](../../Reference%282026%29/HKBU/apl_sources/comm-apl-2026-entry.pdf#page=2)
+lists 21 JS2310 multipliers above 1, of which 15 match the 2026 picker.
+`scripts/extraction/hkbu_apl_2026.py` reads the separate JS2310 and JS2370
+columns. These weights apply to the 2026 formula. The historical 2025
+comparison keeps the earlier weighting.
 - https://admissions.hkbu.edu.hk/programmes.html — each programme's **Requirements tab** carries the actual Category B treatment (3 formats: a specified-subjects PDF e.g. JS2020; an on-page list e.g. JS2025; or "accepts all ApL"). Scraped by `scripts/extraction/hkbu_apl_extract.py` → `Reference(2026)/HKBU/hkbu_apl.json` (source PDFs cached under `Reference(2026)/HKBU/apl_sources/`).
 - https://admissions.hkbu.edu.hk/content/ao/en/what-is-new/news/general-entrance-requirements-for-the-2026-Entry.html — GER summary (Sep 2025).
 - **Our model (beta.14):** per-programme from the programme pages — **13 any / 3 none (JS2410/JS2420/JS2610) / 6 specified lists** (JS2020, JS2025, JS2310, JS2330, JS2370, JS2620). The programme pages corrected the GER PDF on two: **JS2340** is actually `any` (not specified) and **JS2370** is a specified list (not `any`). ✅
@@ -132,7 +138,13 @@ ApL courses ×1.5** (e.g. JS8002 → Interior & Exhibition Design; JS8714 → 10
 - https://www.eduhk.hk/acadprog/downloads/EdUHK_ApL%20Recognition%20and%20Subject%20Weightings.pdf — "Recognition of ApL Subjects and Subject Weightings (2026 Entry)", 6 Oct 2025.
 - https://www.eduhk.hk/acadprog/downloads/EdUHK_Entrance%20Requirements%20and%20Admission%20Score%20Calculation.pdf — GER + score calc.
 - Extracted to `Reference(2026)/EdUHK/eduhk_apl_weights.json` via `scripts/extraction/eduhk_apl_extract.py`.
-- **Our model:** any/1(HD 2)/dist1 + ×1.5 for the 13. ✅ correct.
+- JS8007 and JS8013 apply the ×1.5 weight to a single best result
+  [across Categories A and B](../../Reference%282026%29/EdUHK/EdUHK_ApL_Recognition_and_Subject_Weightings.pdf#page=1).
+  The calculator compares both categories before assigning the multiplier.
+  EdUHK recalculated the 2025 benchmarks using these 2026 weights, so the
+  comparison and entry calculations both apply this rule. The original
+  2025 weights are kept separately for the historical note.
+  The other 11 programmes weight the specified ApL subject directly.
 
 ### HKMU — any ApL, Best-5, Attained = Level 2
 Best-5 may draw from Category A/B/C. **Up to 2** ApL; bare **"Attained" accepted**.
@@ -151,21 +163,36 @@ THEi, UOWCHK).
 |---|---|---|---|---|---|---|
 | HKMU | JSSU | yes, Best-5 | 2 | Attained | 4 / 3 / 2 | hkmu.edu.hk Scores_JUPAS.pdf |
 | HKSYU (Shue Yan) | JSSY | yes, 1 *relevant* | 1 | **Dist (I)** | 4 / 3 / **N/A** | uao.hksyu.edu/en/qualifications/dse |
-| SFU (Saint Francis) | JSSA | yes | — | Attained | 4 / 3 / 2 | af_2025_SSSDP.pdf p.6 |
-| THEi / VTC | JSSV | yes, 1 elective | 1 | Attained | 4 / 3 / 2 | af_2025_SSSDP.pdf p.8; thei.edu.hk/admission/sssdp |
-| HSUHK (Hang Seng) | JSSH | yes, Best-5 | — | Attained | ≈4 / 3 / 2 (comparability) | admission.hsu.edu.hk … hkdse-sssdp |
-| TWC (Tung Wah) | JSST | yes, Best-5 | — | Attained | ≈4 / 3 / 2 (comparability) | twc.edu.hk … admission_requirement |
-| UOWCHK | JSSW | yes, 1, **relevant discipline** | 1 | Attained | 4 / 3 / 2 | uowchk.edu.hk/study-at-uowchk/admission-requirements |
-| HKCHC (Chu Hai) | JSSC | yes, 1 elective | 1 | Attained | not published (assume 4/3/2) | chuhai.edu.hk/en/hkdse-students |
+| SFU (Saint Francis) | JSSA | JSSA02, 04, 05 and 06 | 2 | Attained | 4 / 3 / 2 | af_2025_SSSDP.pdf p.7. Nursing and Physiotherapy are Category A only. |
+| THEi / VTC | JSSV | one elective in the historical total | 1 | Attained | 4 / 3 / 2 | af_2025_SSSDP.pdf pp.9–10 |
+| HSUHK | JSSH | Best 5 estimate | 1 | Attained | estimated 4 / 3 / 2 | The score table omits ApL conversions. |
+| TWC | JSST | entry on eligible courses | 1 | Attained, except JSST03 | no historical points | af_2025_SSSDP.pdf p.12. JSST01 requires Category A and JSST08 names three sciences. |
+| UOWCHK | JSSW | relevant discipline | 1 | Attained | 4 / 3 / 2 | uowchk.edu.hk/study-at-uowchk/admission-requirements |
+| Chu Hai | JSSC02 | no | — | — | none | The JUPAS Architecture listing allows Category A, modules and Other Languages. |
 
-- **Our model (beta.12):** per offering institution (parsed from "Offered by X:") — HKMU max 2/Attained; HKSYU max 1/Dist (I); all others max 1/Attained (=L2). ✅
+**December 2026 review.** The [archived programme listings](../../data/raw/jupas_programme_details_2026.json)
+determine the number and type of qualifying electives. For JSST03, Health Care Practice at Distinction I meets the
+requirement alongside the science alternatives. The historical comparison gives it no points. The [boundary review](JUPAS_2026_BOUNDARY_REVIEW.md)
+explains how the calculator separates scoring from entry.
+
+For THEi, nine of the eleven programmes in the 2026 dataset limit the
+courses that can count towards entry. JSSV03 and JSSV08 accept any
+course. Only Animal Care for JSSV02 matches the 57 courses in the
+2026 picker. JSSV05 and JSSV10 also require a qualifying science or
+Mathematics module. The [archived lists](../../Reference%282026%29/SSSDP/thei_apl_2026.json)
+record the programme pages linked by the June 2026 JUPAS listings.
+Those pages, including [Product Design](https://thei.edu.hk/departments/department-of-design-and-architecture/bachelor-of-arts-honours-product-design/),
+show 2026/27 fees without a separate effective date for the course lists.
+The calculator uses those lists for 2026 entry only. The historical
+comparison follows the 2025 score publication.
+
+For the next cycle use the [2027 guide](ROLLOVER_2027.md).
 
 ---
 
 ## Corrections applied (v0.1.0-beta.12)
 
-The full sweep below reconciled the data model to these official sources. Final ApL
-policy: **225 `none`, 142 `any`, 55 restricted** (42 CUHK + 13 PolyU).
+This historical release predates the later provider corrections and HKUST bonus support. Its ApL counts were **225 `none`, 142 `any`, 55 restricted** (42 CUHK + 13 PolyU).
 
 1. **CityU** ✅ — ApL restricted to the 9 listed programmes; the other 49 → `none`.
 2. **HKUST** ✅ — all 33 → `none`. HKUST ApL is only a capped 6th-subject bonus (≤5%,

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JUPAS Cal · Programme verification</title>
+<style>
+:root { color-scheme:light; --green:#185f51; --dark:#103831; --ink:#142e29; --muted:#526a63; --rule:#dce5df; --pale:#e8f4ee; --paper:#fff; --amber:#854717; }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:#f3f6f3; font:15px/1.5 system-ui,"PingFang HK","Microsoft JhengHei",sans-serif; font-variant-numeric:tabular-nums }
+header { background:var(--dark); color:white; padding:24px 0 60px }
+.wrap { width:min(1260px,94%); margin:auto }
+.row { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap }
+.brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.01em }
+.logo { display:flex; gap:3px; align-items:end; height:23px }
+.logo i { height:11px; width:6px; background:#b7ed9e; border-radius:2px }
+.logo i:nth-child(2) { height:17px }
+.logo i:nth-child(3) { height:23px }
+#build { color:#c2d9d3; font:13px ui-monospace,monospace }
+h1,h2,h3,p { margin:0 }
+h1 { margin-top:21px; font-size:clamp(27px,4vw,40px); line-height:1.15; letter-spacing:-.04em }
+h2 { font-size:22px; line-height:1.3; letter-spacing:-.02em; margin:7px 0 }
+h3 { font-size:16px }
+#status, .badge { display:inline-block; padding:4px 10px; line-height:1.35; border-radius:6px; font-size:13px; font-weight:650; background:var(--pale); color:var(--green) }
+#status { margin-top:18px; color:#163f29; background:#c4f1ab }
+.alert, #status.alert { color:var(--amber); background:#fff1d9 }
+.metrics, .panel { border:1px solid var(--rule); border-radius:14px; background:var(--paper); box-shadow:0 2px 3px #203b2c06; overflow:hidden }
+.metrics { margin:-35px 0 18px; display:grid; grid-template-columns:repeat(4,1fr) }
+.metric { padding:20px 25px; border-left:1px solid var(--rule) }
+.metric:first-child { border-left:0 }
+strong.num { color:var(--dark); display:block; font-size:clamp(22px,2.45vw,31px); line-height:1.28; letter-spacing:-.04em }
+.muted, small, .metric, #count { color:var(--muted); font-size:14px }
+.metric small { font-size:13px }
+summary { cursor:pointer; font-weight:650; padding:14px 20px }
+summary:hover { color:var(--green) }
+a { color:var(--green); text-underline-offset:3px }
+:focus-visible { outline:3px solid #378ab4; outline-offset:-2px }
+p + p { margin-top:9px }
+#scope { margin-bottom:20px }
+#scope>div { padding:0 20px 20px; max-width:1000px }
+#samples { width:min(100%,560px); margin:14px 0; border-collapse:collapse; font-size:14px }
+#samples :is(th,td) { padding:5px 8px; border-bottom:1px solid var(--rule); text-align:right }
+#samples th:first-child { text-align:left }
+#samples thead { background:var(--pale); color:var(--green) }
+#samples tbody th { font-weight:500 }
+#samples td:last-child { position:relative; width:40% }
+#samples .track { position:absolute; top:50%; left:12%; width:45%; height:7px; background:var(--pale); margin:-3px 0 0 }
+#samples .track i { display:block; height:100%; background:var(--green) }
+#seeds { margin-top:8px; color:var(--muted); overflow-wrap:anywhere; font:13px/1.55 ui-monospace,monospace }
+.workspace { display:grid; gap:20px; align-items:start; grid-template-columns:minmax(320px,32%) minmax(0,1fr) }
+aside { position:sticky; top:12px; container-type:inline-size }
+.filters { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:16px 16px 12px }
+input, select, button { color:inherit; font:inherit; min-width:0; background:#fff }
+input, select { padding:10px; border:1px solid #b5c7bf; border-radius:7px; width:100%; font-size:14px }
+#query { grid-column:1/-1; font-size:16px }
+#count { padding:0 16px 10px; font-size:13px }
+#results { overflow-y:auto; max-height:min(60vh,780px); border-top:1px solid var(--rule) }
+#results button { width:100%; display:block; text-align:left; padding:13px 16px; cursor:pointer; border:0; border-bottom:1px solid var(--rule) }
+#results button:hover { background:#f2f8f4 }
+#results button[aria-current=true] { background:#e1f2e9; box-shadow:inset 4px 0 var(--green) }
+#results button b { font-size:14px; color:var(--green) }
+#results button span:last-child { display:block; font-size:14px; line-height:1.36; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#results small { font-size:13px }
+#detail { padding:24px; min-height:240px; overflow-wrap:anywhere; scroll-margin:12px }
+#detail>section { padding-top:18px; margin-top:19px; border-top:1px solid var(--rule) }
+#detail .row h3 { flex-grow:1 }
+#detail .code { font:700 15px ui-monospace,monospace; color:var(--green) }
+.label { padding:2px 0; color:var(--muted); font-size:13px }
+.track { height:9px; border-radius:5px; margin:12px 0; background:#d5dfdc; overflow:hidden }
+.track span { display:block; background:var(--green); height:100% }
+.measure { margin-top:11px; display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)) }
+.measure b { display:block; font-size:19px }
+.notice { background:#f2f6f3; padding:13px 15px; margin-top:10px; border-radius:8px; font-size:14px }
+.notice.caution { background:#fff6e8; color:#704319 }
+.tiles { margin-top:10px; display:flex; gap:7px; flex-wrap:wrap }
+.tiles span { padding:4px 8px; font-size:13px; border:1px solid var(--rule); border-radius:5px }
+#detail details { margin-top:10px; border-radius:8px; border:1px solid var(--rule) }
+#detail summary { padding:11px 14px; font-size:14px }
+#detail details>div { margin:0 14px 15px }
+#detail details p { font-size:14px; margin-top:9px }
+#detail .result { color:var(--green); font-weight:650 }
+#detail li { margin-top:7px }
+footer { padding:20px 0 32px; text-align:center; color:var(--muted); font-size:13px }
+@media(max-width:840px){
+  .workspace { display:block }
+  aside { position:static; margin-bottom:12px }
+  #results { max-height:195px }
+  .metrics { grid-template-columns:repeat(2,1fr) }
+  .metric { padding:13px 16px; border-bottom:1px solid var(--rule) }
+  .metric:nth-child(odd){border-left:0}
+  .metric:nth-child(n+3){border-bottom:0}
+  #detail { padding:17px }
+  #scope { margin-bottom:12px }
+  .measure { grid-template-columns:repeat(2,1fr) }
+  .filters { padding:12px }
+  #build { font-size:12px }
+}
+@media(max-width:480px) {
+  #scope>div { padding:0 14px 14px }
+  #samples { font-size:13px }
+  #samples td:last-child { width:auto }
+  #samples :is(th,td) { padding:6px 4px }
+  #samples .track { display:none }
+  #status { margin-top:0 }
+  .wrap { width:94% }
+  h2 { font-size:19px }
+  .metric { padding:12px; font-size:13px }
+  .metric small { font-size:12px }
+  .filters { grid-template-columns:42% minmax(0,1fr) }
+}
+@container (max-width:345px) { .filters { grid-template-columns:1fr } }
+@media print { aside, #scope, footer { display:none } .workspace { display:block } header { color:black; background:white } .panel { box-shadow:none } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="row"><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>JUPAS Cal</div><span id="build"></span></div>
+<div class="row"><h1 id="title">Programme verification</h1><span id="status"></span></div>
+</div></header>
+<main class="wrap">
+<div class="metrics" id="metrics"></div>
+<details id="scope" class="panel"><summary>How the tests work and what they cover</summary><div id="methods"></div></details>
+<div class="workspace">
+<aside class="panel" aria-label="Find a programme">
+<div class="filters">
+<input id="query" type="search" aria-label="Search by code or name" placeholder="Search by code or name" autocomplete="off">
+<select id="school" aria-label="Institution"><option value="">All institutions</option></select>
+<select id="view" aria-label="Filter by coverage">
+<option value="">All programmes</option><option value="cases">Source examples</option>
+<option value="noCases">No source example</option><option value="absent">No benchmark</option>
+</select>
+</div>
+<div id="count" role="status"></div>
+<nav id="results" aria-label="Matching programmes"></nav>
+</aside>
+<article id="detail" tabindex="-1" class="panel" aria-label="Selected programme"></article>
+</div>
+<footer>JUPAS Cal · Local verification report · Test outcomes do not predict admission.</footer>
+</main>
+<script id="data" type="application/json">{{payload}}</script>
+<script>
+{{script}}
+</script>
+</body>
+</html>

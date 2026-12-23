@@ -140,7 +140,8 @@ def main():
     write(STAGE / "review.json", report)
     lines = [f"# {ENTRY} entry source review", "", f"JUPAS listings retrieved {sources['fetched']}.",
              "Change counts compare published fields. Wording changes can affect these counts.",
-             "Historical formula years are provisional until each institution has been checked.", "",
+             "The counts below use direct JUPAS code matches. Institution checks can supply "
+             "additional benchmarks when a programme changes code. See unified_report.json after building the full dataset.", "",
              "| Group | Listed | New | Removed | With scores | Recalculated | Core changes | Elective changes |",
              "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for school, src in sources["institutions"].items():
@@ -168,7 +169,10 @@ def main():
             field = "name_en" if "name_en" in row["jupas_changes"] else "name_zh"
             lines.append(f"- [{code}]({row['url']}) {old[code][field]} → {roster[code][field]}")
     (STAGE / "REVIEW.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"{len(records)} programmes, {len(removed)} removed, {dict(Counter(r['basis'] for r in records.values()))}")
+    matches = Counter(r["basis"] for r in records.values())
+    print(f"JUPAS code matching found {len(records)} programmes and {len(removed)} removals. "
+          f"{matches['historical']} original scores, {matches['recalculated']} recalculated, "
+          f"{matches['no history']} without a direct match before institution checks.")
 
 
 if __name__ == "__main__":

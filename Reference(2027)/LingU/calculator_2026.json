@@ -1,0 +1,298 @@
+{
+  "source": "https://www.ln.edu.hk/admissions/ug/page/detail/114",
+  "retrieved": "2026-12-23",
+  "calculator_year": 2026,
+  "fixed_subjects": {
+    "D010": "5",
+    "D020": "5",
+    "D030": "5",
+    "D150": "5"
+  },
+  "apl_grade": "D2",
+  "samples": {
+    "D590": {
+      "name": "Sports Coaching and Management",
+      "scores": {}
+    },
+    "D595": {
+      "name": "Marketing in Global Trade",
+      "scores": {}
+    },
+    "D596": {
+      "name": "Practical Accounting for SMEs",
+      "scores": {}
+    },
+    "D597": {
+      "name": "Understanding Financial Services",
+      "scores": {}
+    },
+    "D609": {
+      "name": "Film and Video Studies",
+      "scores": {}
+    },
+    "D612": {
+      "name": "Child Development and Care",
+      "scores": {}
+    },
+    "D617": {
+      "name": "Introduction to Theatre Arts",
+      "scores": {}
+    },
+    "D624": {
+      "name": "Automotive Technology",
+      "scores": {}
+    },
+    "D628": {
+      "name": "Jewellery Arts and Design",
+      "scores": {}
+    },
+    "D631": {
+      "name": "Health and Beauty Keeping in TCM",
+      "scores": {}
+    },
+    "D639": {
+      "name": "Innovative Product Design",
+      "scores": {}
+    },
+    "D643": {
+      "name": "Image Design",
+      "scores": {}
+    },
+    "D646": {
+      "name": "Multimedia Entertainment Studies",
+      "scores": {}
+    },
+    "D649": {
+      "name": "Commercial Comic Art",
+      "scores": {}
+    },
+    "D650": {
+      "name": "TV Infotainment Production",
+      "scores": {}
+    },
+    "D651": {
+      "name": "Radio Host and Programme Production",
+      "scores": {}
+    },
+    "D652": {
+      "name": "Purchasing and Merchandising",
+      "scores": {}
+    },
+    "D653": {
+      "name": "Retail Management",
+      "scores": {}
+    },
+    "D654": {
+      "name": "Understanding Hong Kong Law",
+      "scores": {}
+    },
+    "D655": {
+      "name": "Events Planning and Operation",
+      "scores": {}
+    },
+    "D656": {
+      "name": "Fundamental Health Care",
+      "scores": {}
+    },
+    "D657": {
+      "name": "Building Facilities Engineering",
+      "scores": {}
+    },
+    "D658": {
+      "name": "Electronic Product Design in Action",
+      "scores": {}
+    },
+    "D659": {
+      "name": "Environmental Engineering",
+      "scores": {}
+    },
+    "D661": {
+      "name": "Public Relations and Advertising",
+      "scores": {}
+    },
+    "D663": {
+      "name": "Applied Business Research",
+      "scores": {}
+    },
+    "D664": {
+      "name": "Practical Computerised Accounting",
+      "scores": {}
+    },
+    "D666": {
+      "name": "Exploring Psychology",
+      "scores": {}
+    },
+    "D667": {
+      "name": "Mobile and Online Apps Development",
+      "scores": {}
+    },
+    "D668": {
+      "name": "Interior and Exhibition Design",
+      "scores": {
+        "JS7123": 32.75,
+        "JS7133": 29.0,
+        "JS7204": 31.5,
+        "JS7211": 34.0,
+        "JS7212": 34.0,
+        "JS7213": 34.0,
+        "JS7214": 34.0,
+        "JS7215": 34.0,
+        "JS7216": 34.0,
+        "JS7305": 26.5,
+        "JS7905": 34.0
+      }
+    },
+    "D670": {
+      "name": "Introduction to Cantonese Opera",
+      "scores": {}
+    },
+    "D671": {
+      "name": "Financial Markets and Operations",
+      "scores": {}
+    },
+    "D673": {
+      "name": "Food and Beverage Operations",
+      "scores": {}
+    },
+    "D675": {
+      "name": "Building Technology",
+      "scores": {}
+    },
+    "D678": {
+      "name": "Magazine Editing and Production",
+      "scores": {}
+    },
+    "D679": {
+      "name": "New Media Communication Strategies",
+      "scores": {}
+    },
+    "D680": {
+      "name": "Entrepreneurship for SME",
+      "scores": {}
+    },
+    "D687": {
+      "name": "Accounting in Practice",
+      "scores": {}
+    },
+    "D688": {
+      "name": "Patisserie and Cafe Operations",
+      "scores": {
+        "JS7123": 32.75,
+        "JS7204": 31.5,
+        "JS7211": 34.0,
+        "JS7212": 34.0,
+        "JS7213": 34.0,
+        "JS7214": 34.0,
+        "JS7215": 34.0,
+        "JS7216": 34.0,
+        "JS7305": 26.5
+      }
+    },
+    "D690": {
+      "name": "Jewellery and Accessories Design",
+      "scores": {}
+    },
+    "D692": {
+      "name": "Public Relations and Communication",
+      "scores": {}
+    },
+    "D694": {
+      "name": "Internet of Everything Application",
+      "scores": {}
+    },
+    "D697": {
+      "name": "Creative Advertising",
+      "scores": {}
+    },
+    "D701": {
+      "name": "Display and Jewellery Design",
+      "scores": {}
+    },
+    "D702": {
+      "name": "Film and Transmedia",
+      "scores": {
+        "JS7101": 29.0,
+        "JS7123": 32.75,
+        "JS7133": 29.0,
+        "JS7204": 31.5,
+        "JS7211": 34.0,
+        "JS7212": 34.0,
+        "JS7213": 34.0,
+        "JS7214": 34.0,
+        "JS7215": 34.0,
+        "JS7216": 34.0,
+        "JS7301": 31.5,
+        "JS7305": 26.5,
+        "JS7606": 31.5,
+        "JS7905": 34.0
+      }
+    },
+    "D703": {
+      "name": "Accounting for e-Business",
+      "scores": {
+        "JS7123": 32.75,
+        "JS7204": 31.5,
+        "JS7211": 34.0,
+        "JS7212": 34.0,
+        "JS7213": 34.0,
+        "JS7214": 34.0,
+        "JS7215": 34.0,
+        "JS7216": 34.0,
+        "JS7301": 31.5,
+        "JS7305": 26.5
+      }
+    },
+    "D705": {
+      "name": "Constructing Smart Cities",
+      "scores": {}
+    },
+    "D712": {
+      "name": "Food Innovation and Science",
+      "scores": {
+        "JS7123": 32.75,
+        "JS7204": 31.5,
+        "JS7211": 34.0,
+        "JS7212": 34.0,
+        "JS7213": 34.0,
+        "JS7214": 34.0,
+        "JS7215": 34.0,
+        "JS7216": 34.0,
+        "JS7301": 31.5,
+        "JS7305": 26.5
+      }
+    },
+    "D720": {
+      "name": "AI in Business",
+      "scores": {
+        "JS7123": 32.75,
+        "JS7204": 31.5,
+        "JS7211": 34.0,
+        "JS7212": 34.0,
+        "JS7213": 34.0,
+        "JS7214": 34.0,
+        "JS7215": 34.0,
+        "JS7216": 34.0,
+        "JS7301": 31.5,
+        "JS7305": 26.5,
+        "JS7606": 31.5
+      }
+    },
+    "D726": {
+      "name": "Practical Translation(CHI-ENG)",
+      "scores": {
+        "JS7101": 29.0,
+        "JS7123": 32.75,
+        "JS7204": 31.5,
+        "JS7211": 34.0,
+        "JS7212": 34.0,
+        "JS7213": 34.0,
+        "JS7214": 34.0,
+        "JS7215": 34.0,
+        "JS7216": 34.0,
+        "JS7301": 31.5,
+        "JS7305": 26.5,
+        "JS7606": 31.5
+      }
+    }
+  }
+}

@@ -13,12 +13,13 @@ Severity levels:
   (clean programmes are summarised, not listed)
 
 Usage:
-  python scripts/utils/validate_unified.py [path/to/unified.json]
+  python scripts/utils/validate_unified.py [--full] [path/to/unified.json]
 
 Background: the count logic, synthetic-UQ, and HKU sourcing notes live in the
 project memory; the checks here mirror the 2026-05 audit that found the JS6107
 (HKU "Best of …") under-count and the CityU "Best 4" over-count.
 """
+import argparse
 import json
 import re
 import sys
@@ -35,8 +36,13 @@ SUBJECTS_CANONICAL_FILE = "data/raw/subjects.canonical.json"
 with open(SUBJECTS_CANONICAL_FILE, encoding="utf-8") as _f:
     _REG = json.load(_f)
 _ME = _REG["math_extended"]
+# Audit the 2026 picker. A course becoming selectable in a future cycle
+# must not silently turn an old unusable weight into an apparent match.
+_ACTIVE_APL = [name for name in _REG["category_b"]
+               if _REG.get("category_b_available_from", {}).get(name, 0) <= 2026
+               and name not in _REG.get("category_b_legacy_codes", {})]
 CANONICAL_SUBJECTS = set(
-    _REG["core"] + _REG["category_a"] + _REG["category_c"] + _REG["category_b"]
+    _REG["core"] + _REG["category_a"] + _REG["category_c"] + _ACTIVE_APL
     + [_ME["combined"], _ME["module_1"], _ME["module_2"]]
 )
 SUBJECT_TOKENS = set(_REG["tokens"])
@@ -146,7 +152,11 @@ def perfect_base_score(p, count):
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_PATH
+    parser = argparse.ArgumentParser(description="Check the unified 2026 dataset.")
+    parser.add_argument("path", nargs="?", default=DEFAULT_PATH)
+    parser.add_argument("--full", action="store_true", help="Show all review items in each category")
+    args = parser.parse_args()
+    path = args.path
     data = json.load(open(path, encoding="utf-8"))
     findings = []  # (severity, code, inst, check, message)
 
@@ -234,6 +244,20 @@ def main():
         # "Combined Science (...)", and parser leaks like "2) is NOT considered…").
         # best_of_weights pools are matched the same way and must be canonical too.
         mreq = p.get("min_requirements_2026") or {}
+        if inst in ("SSSDP", "HKMU"):
+            # Funding and the number of grades used in Best 5 do not
+            # determine whether the applicant needs a second elective.
+            expected = 2 if inst == "HKMU" or code.startswith("JSSU") else 1
+            pools = [mreq.get(key) for key in ("elect1", "elect2") if mreq.get(key)]
+            if len(pools) != expected or any(not isinstance(pool, dict) or pool.get("count") != 1
+                                            or not pool.get("subjects") for pool in pools):
+                add("ERROR", p, "elective_count", f"expected {expected} single elective pool(s)")
+            if code.startswith("JSSV"):
+                required = [c.get("subjects", []) for c in p.get("calculation_constraints", [])
+                            if c.get("type") == "compulsory_subjects"]
+                if required != [["Chinese Language", "English Language", "Mathematics (Compulsory Part)",
+                                 "Citizenship and Social Development"]] or conv.get("A") != 2:
+                    add("ERROR", p, "thei", "THEi must include all four cores with CSD worth 2")
         for slot in ("elect1", "elect2"):
             el = mreq.get(slot)
             if isinstance(el, dict):
@@ -343,11 +367,11 @@ def main():
         for check in sorted(by_check):
             items = by_check[check]
             print(f"\n[{check}] {len(items)}")
-            cap = len(items) if sev == "ERROR" else min(len(items), 25)
+            cap = len(items) if sev == "ERROR" or args.full else min(len(items), 25)
             for code, inst, msg in items[:cap]:
                 print(f"  {code} {inst}: {msg}")
             if cap < len(items):
-                print(f"  … and {len(items) - cap} more (run with the check name to see all)")
+                print(f"  … and {len(items) - cap} more (run with --full to see all)")
 
     print(f"\n{'PASS' if n_err == 0 else 'FAIL'} — {n_err} error(s), {n_rev} item(s) for manual review")
     sys.exit(1 if n_err else 0)

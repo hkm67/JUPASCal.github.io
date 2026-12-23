@@ -2,28 +2,30 @@
 // real dataset for a spread of profiles, prints what it proposes, and asserts
 // invariants. Mirrors analysis_cases.mjs (esbuild-bundle the shipped TS).
 //
-// Run from staging/:  node scripts/suggestions_audit.mjs  (npm run audit:suggestions)
+// Run with JUPAS_CYCLE=2027 npm run audit:suggestions or the default cycle.
 //
 // Invariants (exit non-zero on violation):
 //   1. Every suggestion is ELIGIBLE for the student.
-//   2. Every suggestion sits at/above its own median (band ∈ {uq, med}).
+//   2. Every suggestion reaches its own labelled reference.
 //   3. No suggestion is a programme already picked.
 //   4. No suggestion is the very pick it backs up.
 //   5. ≤ 18 suggestions total (6 per slot × 3 A-slots); each forSlot is A1–A3.
-//   6. A suggestion's median ≤ the median of the pick it backs up.
+//   6. The 2027 alternatives meet their own slot and relative score checks.
 //   7. The section shows when there is ≥1 risky Band-A pick OR ≥1 backup found;
 //      risky-slot backups rank before safe-slot ("just in case") ones.
 
 import { build } from "esbuild";
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { buildDefines } from "./utils/build_defines.mjs";
+import { cycle, runtime } from "./utils/runtime_data.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const STAGING = resolve(HERE, ".."); // repo root (app now lives at root)
 const ROOT = STAGING;
-const DATA_FILE = resolve(ROOT, "data/processed/JUPAS_2026_Unified_Data.json");
+const DATA_FILE = resolve(ROOT, runtime.programmes);
 
 async function loadModule(entry) {
   const res = await build({
@@ -43,7 +45,7 @@ const byCode = Object.fromEntries(data.map((p) => [p.jupas_code, p]));
 const G = (core, electives) => ({
   "Chinese Language": core, "English Language": core,
   "Mathematics (Compulsory Part)": core,
-  "Citizenship and Social Development": "Attained",
+  "Citizenship and Social Development": "A",
   ...electives,
 });
 const SCI = (g) => ({ "Biology": g, "Chemistry": g, "Physics": g });
@@ -68,7 +70,24 @@ function marginBelowMedian(p, grades) {
   const r = buildProgrammeResult(p, grades);
   const med = effectiveBenchmarks(p).median;
   if (med == null || r.calculation.totalScore == null) return null;
-  return med - r.calculation.totalScore; // >0 means below median (a reach)
+  return (med - r.calculation.totalScore) / med;
+}
+
+function validateCurrent(s, pick) {
+  const p = s.result.programme;
+  const code = p.jupas_code;
+  assert.ok(!p.formula_estimated && !s.result.calculation.incomplete, code);
+  assert.ok(s.result.eligibility.eligible, code);
+  const target = p.scores_2026[s.band === "med" ? "median" : s.band];
+  assert.ok(target > 0 && s.result.calculation.totalScore >= target, code);
+  assert.ok(["safe", "fair"].includes(getSlotRisk(s.result, s.forSlotIndex)), code);
+  if (pick.eligibility.eligible) {
+    const relativeScore = result => {
+      const { median, mean, uq } = result.programme.scores_2026;
+      return result.calculation.totalScore / (median ?? mean ?? uq);
+    };
+    assert.ok(relativeScore(s.result) + 1e-9 >= relativeScore(pick), code);
+  }
 }
 
 console.log("Alternative-suggestions audit\n" + "=".repeat(78));
@@ -109,7 +128,7 @@ for (const [name, grades] of Object.entries(PROFILES)) {
   for (const s of suggestions) {
     const code = s.result.programme.jupas_code;
     if (!s.result.eligibility.eligible) fail(`${name}: ${code} not eligible`);
-    if (!(s.band === "uq" || s.band === "med")) fail(`${name}: ${code} band=${s.band}`);
+    if (!["uq", "med", "mean"].includes(s.band)) fail(`${name}: ${code} band=${s.band}`);
     if (pickedCodes.has(code)) fail(`${name}: ${code} already picked`);
     if (code === s.forCode) fail(`${name}: ${code} backs up itself`);
     if (!/^A[1-3]$/.test(s.forSlot)) fail(`${name}: ${code} forSlot=${s.forSlot}`);
@@ -117,7 +136,8 @@ for (const [name, grades] of Object.entries(PROFILES)) {
     if (s.forSlotRisky !== RISKY.has(getSlotRisk(picks[s.forSlotIndex], s.forSlotIndex))) fail(`${name}: ${code} forSlotRisky=${s.forSlotRisky} mismatches slot ${s.forSlot} risk`);
     const candMed = effectiveBenchmarks(s.result.programme).median;
     const pickMed = pickMedByCode[s.forCode];
-    if (candMed != null && pickMed != null && candMed > pickMed)
+    if (cycle === "2027") validateCurrent(s, picks[s.forSlotIndex]);
+    else if (candMed != null && pickMed != null && candMed > pickMed)
       fail(`${name}: ${code} median ${candMed} > pick ${s.forCode} median ${pickMed}`);
   }
   // Risky-slot backups must rank before safe-slot ("just in case") backups.
@@ -126,6 +146,53 @@ for (const [name, grades] of Object.entries(PROFILES)) {
     if (!s.forSlotRisky) seenSafe = true;
     else if (seenSafe) { fail(`${name}: risky-slot backup ${s.result.programme.jupas_code} ranked after a safe-slot backup`); break; }
   }
+}
+
+// Exercise every programme as the sole selection in a sparse Band A plan.
+const results = data.map(p => buildProgrammeResult(p, G("5", SCI("5"))));
+let checked = 0;
+for (const [n, result] of results.entries()) {
+  const index = n % 3;
+  const picks = [null, null, null];
+  picks[index] = result;
+  const { suggestions } = suggestAlternatives(picks, results);
+  assert.ok(suggestions.length <= 6);
+  assert.equal(new Set(suggestions.map(s => s.result.programme.jupas_code)).size, suggestions.length);
+  if (getSlotRisk(result, index) === "unknown") assert.equal(suggestions.length, 0);
+  for (const s of suggestions) {
+    assert.equal(s.forSlotIndex, index);
+    assert.equal(s.forCode, result.programme.jupas_code);
+    assert.notEqual(s.result.programme.jupas_code, s.forCode);
+    if (cycle === "2027") validateCurrent(s, result);
+    checked++;
+  }
+}
+assert.ok(checked > 0);
+console.log(`Checked ${checked} suggestions over ${results.length} sparse portfolios for ${cycle}.`);
+
+if (cycle === "2027") {
+  const result = (jupas_code, scores_2026, totalScore) => ({
+    programme: { admission_year: 2027, jupas_code, scores_2026, quota: 45, name_en: "Applied Mathematics" },
+    eligibility: { eligible: true }, calculation: { totalScore },
+  });
+  const reach = result("reach", { median: 29, lq: 26 }, 21);
+  const options = [
+    result("different-scale", { median: 210, lq: 195 }, 230),
+    result("mean-only", { mean: 23 }, 24),
+    result("quartiles", { lq: 12, uq: 17 }, 17),
+    result("unknown-position", { lq: 12, uq: 17 }, 16),
+    result("missing", {}, 90),
+    result("low", { median: 23, lq: 20 }, 22),
+    result("incomplete", { median: 25, lq: 21 }, 29),
+    result("estimated", { mean: 19 }, 23),
+  ];
+  options.at(-2).calculation.incomplete = true;
+  options.at(-1).programme.formula_estimated = true;
+  const sparse = [null, reach, null];
+  const { suggestions } = suggestAlternatives(sparse, options);
+  assert.deepEqual(Object.fromEntries(suggestions.map(s => [s.result.programme.jupas_code, s.band])),
+    { "different-scale": "med", "mean-only": "mean", quartiles: "uq" });
+  assert.deepEqual(suggestAlternatives(sparse, [...options].reverse()).suggestions, suggestions);
 }
 
 console.log("\n" + "=".repeat(78));

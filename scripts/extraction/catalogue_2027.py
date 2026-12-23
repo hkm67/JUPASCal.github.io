@@ -65,7 +65,8 @@ def main():
                          read(STAGE / "CUHK_2027_requirements.json"), read(STAGE / "calculators.json"))
     rows = catalogue["programmes"]
     write(STAGE / f"catalogue_{ENTRY}.json", catalogue)
-    print(f"{ENTRY} preview catalogue: {len(rows)} listed, {sum(bool(r['scorer']) for r in rows)} with scoring")
+    print(f"The standalone {ENTRY} catalogue lists {len(rows)} programmes and scores "
+          f"{sum(bool(r['scorer']) for r in rows)} CityUHK programmes. Use npm run build:2027 for the full app.")
 
 
 if __name__ == "__main__":

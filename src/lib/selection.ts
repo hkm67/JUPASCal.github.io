@@ -136,7 +136,7 @@ function interviewSalience(timing: SelectionTiming | undefined, given?: string):
 function officialItems(p: Programme): SelectionItem[] {
   const list = p.non_academic;
   if (!list || !list.length) return [];
-  const stale = STALE_OFFICIAL_INSTITUTIONS.has(p.institution);
+  const stale = !p.selection_status && STALE_OFFICIAL_INSTITUTIONS.has(p.institution);
   return list.map((r) => {
     const type = r.type as SelectionType;
     const timing = (r.timing as SelectionTiming) || undefined;
@@ -291,6 +291,12 @@ function detectFromHeuristics(p: Programme): SelectionItem[] {
 const SRC_RANK: Record<SelectionSource, number> = { curated: 4, official: 3, text: 2, heuristic: 1 };
 
 export function getSelection(p: Programme): Selection {
+  // A reviewed cycle explicitly records unknowns. Never infer interviews
+  // from a degree name or reintroduce a curated date from another year.
+  if (p.selection_status) {
+    const items = officialItems(p);
+    return { items, confirmed: items.length > 0 && p.selection_status === "verified" };
+  }
   // Merge all four layers, highest-precedence source winning per requirement type:
   //   curated > official (scraped programme.non_academic) > text > heuristic.
   // For institutions with an official interview scrape, the official record is

@@ -1,0 +1,602 @@
+{
+  "entry": 2027,
+  "schedules": {
+    "HKU": {
+      "source": "https://admissions.hku.hk/apply/jupas/interview",
+      "programmes": {
+        "JS6004": {
+          "before": "Mid-June",
+          "after": "Late-July"
+        },
+        "JS6016": {
+          "before": "June",
+          "after": "Late-July"
+        },
+        "JS6028": {
+          "before": "Mid-June",
+          "after": "Late-July"
+        },
+        "JS6042": {
+          "before": "Late-May",
+          "after": "Late-July"
+        },
+        "JS6236": {
+          "before": "Mid-June",
+          "after": "Late-July"
+        },
+        "JS6054": {
+          "after": "Mid-late July"
+        },
+        "JS6133": {
+          "before": "January - June",
+          "after": "Mid-late July"
+        },
+        "JS6286": {
+          "before": "January - June",
+          "after": "Mid-late July"
+        },
+        "JS6298": {
+          "before": "January - June",
+          "after": "Mid-late July"
+        },
+        "JS6755": {
+          "before": "Mid-June",
+          "priority_before": true
+        },
+        "JS6767": {
+          "before": "Mid-June",
+          "priority_before": true
+        },
+        "JS6781": {
+          "before": "Mid-June",
+          "priority_before": true
+        },
+        "JS6793": {
+          "before": "Mid-June",
+          "priority_before": true
+        },
+        "JS6808": {
+          "before": "Mid-June",
+          "priority_before": true
+        },
+        "JS6846": {
+          "before": "Mid-June",
+          "priority_before": true
+        },
+        "JS6860": {
+          "before": "Mid-June",
+          "priority_before": true
+        },
+        "JS6884": {
+          "before": "Mid-June",
+          "priority_before": true
+        },
+        "JS6896": {
+          "before": "Mid-June",
+          "priority_before": true
+        },
+        "JS6107": {
+          "after": "Late-July"
+        },
+        "JS6066": {
+          "after": "Late-July"
+        },
+        "JS6080": {
+          "after": "Late-July"
+        },
+        "JS6092": {
+          "after": "Late-July"
+        },
+        "JS6119": {},
+        "JS6157": {
+          "before": "Mid-June",
+          "after": "Late-July"
+        },
+        "JS6303": {
+          "before": "May / June",
+          "priority_before": true
+        },
+        "JS6315": {
+          "before": "May / June",
+          "priority_before": true
+        },
+        "JS6339": {
+          "before": "May / June",
+          "priority_before": true
+        },
+        "JS6353": {
+          "before": "May / June",
+          "priority_before": true
+        },
+        "JS6365": {
+          "pending": true
+        },
+        "JS6377": {
+          "before": "May / June",
+          "priority_before": true
+        },
+        "JS6937": {
+          "before": "May / June",
+          "priority_before": true
+        },
+        "JS6987": {
+          "before": "May / June",
+          "priority_before": true
+        },
+        "JS6078": {
+          "after": "July 19 - 23"
+        },
+        "JS6406": {
+          "after": "July 19 - 23"
+        },
+        "JS6250": {
+          "before": "June 7 - 8 / June 10 - 11",
+          "after": "July 21 - 22"
+        },
+        "JS6418": {
+          "before": "June 7 - 11 / June 14 - 18 / June 21 - 25",
+          "after": "July 19 - 23"
+        },
+        "JS6456": {
+          "before": "June 14 - 16",
+          "after": "July 21"
+        },
+        "JS6468": {
+          "before": "June 7 - 11 / June 14 - 18 / June 21 - 25",
+          "after": "July 19 - 23"
+        },
+        "JS6482": {
+          "before": "June 17 - 18",
+          "after": "July 22 - 23"
+        },
+        "JS6494": {
+          "before": "June 18",
+          "after": "July 23"
+        },
+        "JS6626": {
+          "before": "June 14 - 16",
+          "after": "July 21"
+        },
+        "JS6949": {
+          "before": "June 17",
+          "after": "July 23"
+        },
+        "JS6688": {
+          "before": "January / June / Early-July",
+          "priority_before": true
+        },
+        "JS6858": {
+          "before": "January / February / June / Early-July",
+          "priority_before": true
+        },
+        "JS6901": {},
+        "JS6705": {},
+        "JS6717": {},
+        "JS6731": {
+          "date": "Mid-June - Late-July"
+        },
+        "JS6743": {
+          "before": "January - June",
+          "priority_before": true
+        },
+        "JS6810": {},
+        "JS6925": {
+          "after": "July 21"
+        },
+        "JS6200": {
+          "before": "January / June",
+          "after": "July"
+        },
+        "JS6224": {
+          "before": "January / June",
+          "after": "July"
+        },
+        "JS6248": {
+          "before": "January / June",
+          "after": "July"
+        },
+        "JS6729": {},
+        "JS6779": {},
+        "JS6999": {
+          "before": "January / June",
+          "after": "July"
+        },
+        "JS6274": {
+          "before": "June 14 - 16"
+        },
+        "JS6822": {
+          "before": "June 17 - 18"
+        },
+        "JS6602": {
+          "before": "January - June",
+          "after": "July"
+        }
+      }
+    },
+    "EdUHK": {
+      "source": "https://www.apply.eduhk.hk/ug/jupas_interview",
+      "programmes": {
+        "JS8001": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8002": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8003": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8004": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8005": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8006": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8007": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8008": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8009": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8010": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8011": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8012": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8013": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8507": {
+          "before": "Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8651": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8663": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8674": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8675": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8685": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8686": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8687": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8688": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8702": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8714": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8726": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        },
+        "JS8727": {
+          "before": "Feb 2027; Mid June 2027",
+          "after": "Mid-Late July 2027"
+        }
+      }
+    },
+    "HKBU": {
+      "source": "https://admissions.hkbu.edu.hk/admissions/hkdse.html",
+      "programmes": {
+        "JS2030": {
+          "before": "May 2027",
+          "after": "End of July 2027"
+        },
+        "JS2050": {
+          "before": "May - June 2027",
+          "after": "End of July 2027"
+        },
+        "JS2110": {
+          "before": "June 2027"
+        },
+        "JS2120": {
+          "before": "June 2027"
+        },
+        "JS2330": {
+          "after": "End of July 2027"
+        },
+        "JS2340": {
+          "before": "June 2027",
+          "after": "End of July 2027"
+        },
+        "JS2370": {
+          "after": "End of July 2027"
+        },
+        "JS2410": {
+          "before": "June 2027",
+          "after": "End of July 2027"
+        },
+        "JS2420": {
+          "before": "June 2027",
+          "after": "End of July 2027"
+        },
+        "JS2660": {
+          "after": "End of July 2027"
+        },
+        "JS2810": {
+          "before": "June 2027",
+          "after": "End of July 2027"
+        },
+        "JS2920": {
+          "before": "June 2027",
+          "after": "End of July 2027"
+        },
+        "JS2930": {
+          "before": "June 2027",
+          "after": "End of July 2027"
+        },
+        "JS2940": {
+          "after": "End of July 2027"
+        },
+        "JS2950": {
+          "before": "June 2027",
+          "after": "End of July 2027"
+        },
+        "JS2960": {
+          "after": "End of July 2027"
+        }
+      }
+    },
+    "PolyU": {
+      "source": "https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-interview-arrangement",
+      "programmes": {
+        "JS3000": {
+          "date": "June/July",
+          "mode": "Group interviews or individual interviews",
+          "page": 0
+        },
+        "JS3003": {
+          "date": "June/July, if necessary",
+          "mode": "Group/ individual interview",
+          "page": 0
+        },
+        "JS3004": {},
+        "JS3005": {},
+        "JS3006": {
+          "date": "June / July",
+          "mode": "Individual / Group interview",
+          "page": 0
+        },
+        "JS3007": {
+          "date": "Late July, if necessary",
+          "mode": "Face-to-face individual and/or small group interviews will be held.",
+          "page": 0
+        },
+        "JS3008": {},
+        "JS3030": {
+          "date": "After the announcement of HKDSE results, if necessary.",
+          "mode": "Face-to-face or online interview",
+          "page": 0
+        },
+        "JS3050": {
+          "date": "Admission interviews are scheduled for all Band A applicants after the submission of a JUPAS application. Selective interviews/assessments are scheduled before the announcement of the HKDSE results. Final interviews/assessments will be held for selected applicants after the announcement of the HKDSE results.",
+          "mode": "Group interviews or individual interviews/ assessments at PolyU.",
+          "page": 0
+        },
+        "JS3060": {
+          "date": "In June, before the release of HKDSE results",
+          "mode": "Group / individual interview",
+          "page": 0
+        },
+        "JS3070": {
+          "date": "July or August",
+          "mode": "Group Interview",
+          "page": 1
+        },
+        "JS3080": {
+          "date": "In June",
+          "mode": "Group interview",
+          "page": 1
+        },
+        "JS3130": {
+          "date": "Admission interviews are scheduled for selected Band A and Band B applicants after the submission of a JUPAS application. Selective interviews/assessments are scheduled before the announcement of the HKDSE results. Final interviews/assessments will be held for selected applicants after the announcement of the HKDSE results.",
+          "mode": "Group interview (face-to-face)",
+          "page": 1
+        },
+        "JS3140": {},
+        "JS3150": {},
+        "JS3160": {},
+        "JS3170": {},
+        "JS3180": {},
+        "JS3211": {
+          "date": "After the announcement of HKDSE results",
+          "mode": "Individual interview",
+          "page": 1
+        },
+        "JS3214": {
+          "date": "Before the announcement of HKDSE results.",
+          "mode": "Individual / Group interview",
+          "page": 1
+        },
+        "JS3220": {
+          "date": "June/July",
+          "mode": "Group interview",
+          "page": 2
+        },
+        "JS3223": {
+          "date": "June/July",
+          "mode": "Group/Individual discussion",
+          "page": 2
+        },
+        "JS3236": {},
+        "JS3237": {},
+        "JS3240": {},
+        "JS3242": {
+          "date": "After the announcement of HKDSE results",
+          "mode": "Individual or group interview",
+          "page": 2
+        },
+        "JS3243": {},
+        "JS3250": {
+          "date": "After the announcement of HKDSE results",
+          "mode": "Group interview (face-to-face or online)",
+          "page": 2
+        },
+        "JS3255": {
+          "date": "After the announcement of HKDSE results, if necessary.",
+          "mode": "Individual or group interview",
+          "page": 2
+        },
+        "JS3290": {},
+        "JS3310": {
+          "date": "One round of admission interviews will be scheduled for all Band A applicants who take “Tourism and Hospitality Studies” subject in the HKDSE before the announcement of the HKDSE results. Another round of admission interviews will be held for other qualified applicants will be scheduled after the announcement of the HKDSE results.",
+          "mode": "Individual interview at PolyU / via online conferencing tool",
+          "page": 3
+        },
+        "JS3320": {},
+        "JS3337": {
+          "date": "Between May and July",
+          "mode": "Individual or group interview (face-to-face or online)",
+          "page": 3
+        },
+        "JS3375": {
+          "date": "Interviews may be arranged after the announcement of the HKDSE results.",
+          "mode": "Individual / Group interview",
+          "page": 3
+        },
+        "JS3478": {},
+        "JS3569": {
+          "date": "Admission interviews are scheduled after the HKDSE results are announced.",
+          "mode": "Portfolio submission (MUST) and interview with portfolio presentation",
+          "page": 3
+        },
+        "JS3612": {},
+        "JS3624": {
+          "date": "After the announcement of HKDSE results",
+          "mode": "Interview and/or test",
+          "page": 3
+        },
+        "JS3636": {
+          "date": "After the announcement of HKDSE results. Students shortlisted for the non-academic admission scheme will be invited for an aptitude test prior to the announcement of HKDSE results.",
+          "mode": "Aptitude Test",
+          "page": 3
+        },
+        "JS3648": {
+          "date": "Between May and August",
+          "mode": "Group interview",
+          "page": 3
+        },
+        "JS3739": {
+          "date": "Interviews may be arranged after the announcement of HKDSE results.",
+          "mode": "Individual / Group interview",
+          "page": 4
+        },
+        "JS3741": {},
+        "JS3789": {
+          "date": "After the announcement of HKDSE results",
+          "mode": "Group interview",
+          "page": 4
+        },
+        "JS3791": {
+          "date": "After the announcement of HKDSE results",
+          "mode": "Group interview",
+          "page": 4
+        },
+        "JS3868": {
+          "date": "July",
+          "mode": "Group/Individual discussion",
+          "page": 4
+        },
+        "JS3923": {
+          "date": "After the announcement of HKDSE results, if necessary",
+          "mode": "Individual or group interview",
+          "page": 4
+        },
+        "JS3997": {
+          "date": "After the announcement of HKDSE results, if necessary",
+          "mode": "Individual or group interview",
+          "page": 4
+        }
+      }
+    },
+    "HKMU": {
+      "source": "https://admissions.hkmu.edu.hk/ug/jupas/",
+      "calculator_sha256": "f02361932ea4bf2c10b09c966eaf05c143edf4366610e6b603b30ea28a3b0bd5",
+      "conditions": {
+        "9520": {
+          "mode": "Group interview (1 hour)",
+          "window": "after"
+        },
+        "9530": {
+          "mode": "Group interview (1 hour)",
+          "window": "after"
+        },
+        "9560": {
+          "mode": "Group interview & Written test (1 hour)",
+          "window": "before or after"
+        },
+        "9580": {
+          "mode": "Group interview (1 hour)",
+          "window": "before or after"
+        },
+        "SU40": {
+          "mode": "Group interview & Written test (half day)",
+          "window": "before or after"
+        },
+        "SU50": {
+          "mode": "Group interview & Written test (half day)",
+          "window": "before or after"
+        },
+        "SU55": {
+          "mode": "Individual & Group interview (half day)",
+          "window": "after"
+        },
+        "SU66": {
+          "mode": "Group interview (1 hour)",
+          "window": "before or after"
+        },
+        "SU67": {
+          "mode": "Group interview (half day)",
+          "window": "after"
+        }
+      }
+    }
+  }
+}

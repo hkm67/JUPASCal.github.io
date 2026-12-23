@@ -3,8 +3,8 @@ import type { OfferStatistic, Programme } from "../types/jupas";
 // Offer / application statistics broken down by JUPAS band. The dataset stores,
 // per programme per year, an "Application" row (how many applicants put the
 // programme in each band) and an "Offer" row (how many offers went to each
-// band). ~95% of offers land in Band A, so a programme's Band B offer count is
-// the honest signal for whether a Band B (or lower) placement is worth a slot.
+// band). A past offer in a particular band is evidence of a past outcome.
+// The institution sets its own admission policy for the next intake.
 
 type BandFigures = { offers: number; apps: number; rate: number | null };
 

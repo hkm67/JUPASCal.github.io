@@ -6,6 +6,8 @@
 import registry from "../../data/raw/subjects.canonical.json";
 
 export const CORE_SUBJECTS = registry.core as string[];
+export const CSD_SUBJECT = CORE_SUBJECTS[3];
+export const LS_SUBJECT = registry.legacy_core;
 
 export const M12_SUBJECT = registry.math_extended.combined as string;
 export const M1_SUBJECT = registry.math_extended.module_1 as string;
@@ -18,8 +20,16 @@ export const CAT_C_SUBJECTS = registry.category_c as string[];
 // An admissions list may include legacy subjects for repeaters or mention a
 // future course. Only offer subjects available in this calculator cycle.
 const availableFrom: Record<string, number> = registry.category_b_available_from;
-const cycle = typeof __ADMISSION_CYCLE__ === "undefined" ? 2026 : Number(__ADMISSION_CYCLE__);
-export const CAT_B_SUBJECTS = registry.category_b.filter((name) => (availableFrom[name] ?? 0) <= cycle);
+export const cycle = typeof __ADMISSION_CYCLE__ === "undefined" ? 2026 : Number(__ADMISSION_CYCLE__);
+export const APL_SLOTS = cycle >= 2027 ? ["cat-b", "cat-b-2"] : ["cat-b"];
+export const LANGUAGE_SLOTS = cycle >= 2027 ? ["cat-c", "cat-c-2", "cat-c-3", "cat-c-4"] : ["cat-c"];
+const renamedCourses = new Map(Object.entries(registry.category_b_renames));
+export function courseIdentity(subject: string): string {
+  return renamedCourses.get(subject) ?? subject;
+}
+export const CAT_B_LEGACY = new Set(Object.keys(registry.category_b_legacy_codes));
+export const CAT_B_SUBJECTS = registry.category_b.filter((name) =>
+  (availableFrom[name] ?? 0) <= cycle && (cycle >= 2027 || !CAT_B_LEGACY.has(name)));
 
 // alias spelling -> canonical, and one canonical name -> its family members
 // (M1/M2, Combined Science). Used by the eligibility matcher to compare subject
@@ -32,6 +42,21 @@ export function canonicalSubject(name: string): string {
   return SUBJECT_ALIASES[name] ?? name;
 }
 
+export function normalizeSubjectKey(name: string) {
+  if (!name) return name;
+  const n = name.toUpperCase();
+  if (n === "MATHEMATICS COMPULSORY PART" || n === "MATHEMATICS" || n === "MATHEMATICS (COMPULSORY PART)") {
+    return "Mathematics (Compulsory Part)";
+  }
+  if ((n.includes("MODULE 1") || n.includes("CALCULUS AND STATISTICS") || n.includes("M1")) && (n.includes("EXTENDED") || n.includes("PART"))) {
+    return "Mathematics Extended Part (Module 1)";
+  }
+  if ((n.includes("MODULE 2") || n.includes("ALGEBRA AND CALCULUS") || n.includes("M2")) && (n.includes("EXTENDED") || n.includes("PART"))) {
+    return "Mathematics Extended Part (Module 2)";
+  }
+  return name;
+}
+
 export const DSE_GRADES = ["", "5**", "5*", "5", "4", "3", "2", "1", "U"];
 export const CSD_GRADES = ["", "A", "U"];
 export const CAT_C_GRADES = ["", "A", "B", "C", "D", "E", "U"];
@@ -40,6 +65,7 @@ export const CAT_C_GRADES = ["", "A", "B", "C", "D", "E", "U"];
 export const APL_GRADES = ["", "Attained with Distinction (II)", "Attained with Distinction (I)", "Attained", "U"];
 
 const SUBJECT_SHORT_NAMES: Record<string, string> = {
+  [LS_SUBJECT]: "LS",
   "Chinese Language": "Chinese",
   "English Language": "English",
   "Mathematics (Compulsory Part)": "Math",

@@ -1,3 +1,4 @@
+import { benchmarks, cohortYear, entryPolicy, entryYear } from "./scoreBasis";
 import { slotLabel } from "./slots";
 import { effectiveBenchmarks } from "./results";
 import { getSelection, selectionTypeKey, type SelectionItem, type SelectionType } from "./selection";
@@ -15,34 +16,31 @@ import type { OfferStatistic, Programme, ProgrammeResult } from "../types/jupas"
 //     suggest "improve a grade"; advice is about choice/ordering + risk.
 //   - Most JUPAS offers come from Band A (A1–A3). Band A is where the
 //     analysis lives. A1, A2, and A3 are a sequence: one strong choice does
-//     not make the band safe if the next slots cannot back it up. Band B and
-//     below are near-noise, so a lower-band place realistically needs you
-//     ABOVE the programme's upper quartile – being above the median there
-//     means little.
+//     not make the band safe if the next slots cannot back it up. About 81%
+//     of the 2026 offers across programmes with current records went to Band A.
+//     The stronger threshold used for lower bands is a planning heuristic.
 //   - Advisor stance: play safe. Surface eligibility first, then warn
 //     loudly when the Band A plan is risky (long shots / few places /
 //     interview-gated).
 //
-// Thresholds are tunable constants grounded in the 2026 dataset's own
-// distributions: Band-A offer rate quartiles ≈ 7% / 13% / 21%; quota
-// quartiles ≈ 20 / 32 / 80.
+// The 417 matched 2026 Band A records have offer-rate quartiles of 6.50%,
+// 12.59% and 21.43%. The 2027 individual quota quartiles are 20, 29, 45.
+// The existing rounded thresholds are still close for this cohort.
 
 // Shared domain thresholds (also consumed by lib/suggestions.ts – import from
 // here, don't re-declare, so the two stay in lockstep).
 export const FEW_QUOTA = 20; // intake at/below this → noisy cut-off, never fully "safe"
 export const A_SLOT_COUNT = 3; // Band A = the first 3 choices (where offers come from)
-const RATE_VERY_HIGH = 7; // Band-A offer rate below this = bottom quartile
-const RATE_HIGH = 12; // below the median Band-A offer rate
-const RATE_MODERATE = 21; // up to the upper quartile
+const RATE_VERY_HIGH = 7;
+const RATE_HIGH = 12;
+const RATE_MODERATE = 21;
 
 // Risk is graded per slot against a programme's benchmarks (UQ / median / LQ);
 // see getSlotRisk. A small intake (few places) is a small sample whose cut-off
 // swings year to year, so it never reads fully "safe" however high the score.
 //
-// Synthetic upper quartile: only HKU/CUHK publish a real UQ, so for everyone
-// else we estimate it from the lower spread: median + K×spread. K>1 so the
-// synthetic UQ sits a little further above the median than the LQ sits below it
-// (admission distributions skew that way).
+// When only a median and LQ are published, the heuristic uses a strong-score
+// threshold of median + K × spread. This is never labelled a published UQ.
 const UQ_K = 1.25;
 // Many programmes publish median == LQ (or only an estimated single figure, e.g.
 // HKBU), giving a zero/degenerate lower spread. Without a floor the score bands
@@ -119,15 +117,19 @@ export type PortfolioAnalysis = {
 
 export function getCompetition(programme: Programme): Competition {
   const stats = programme.offer_statistics || [];
+  const yearWanted = entryYear(programme) === "2027" ? Number(cohortYear(programme)) : null;
   const apps = new Map<number, OfferStatistic>();
   const offers = new Map<number, OfferStatistic>();
   for (const row of stats) {
-    if (!row.Year) continue;
+    if (!row.Year || (yearWanted !== null && row.Year !== yearWanted)) continue;
+    if (typeof row["Band A"] !== "number" || !Number.isFinite(row["Band A"]) || row["Band A"] < 0) continue;
     if (row.Type === "Application") apps.set(row.Year, row);
     else if (row.Type === "Offer") offers.set(row.Year, row);
   }
-  const years = Array.from(new Set([...apps.keys(), ...offers.keys()])).sort((a, b) => b - a);
-  const quota = programme.quota ?? null;
+  // A year with applications but no offer row is missing evidence, not a 0%
+  // admission rate. Reused programme codes can also have old results only.
+  const years = Array.from(apps.keys()).filter(year => offers.has(year)).sort((a, b) => b - a);
+  const quota = programme.quota && programme.quota > 0 ? programme.quota : null;
   if (years.length === 0) {
     return { quota, bandAApps: 0, bandAOffers: 0, rate: null, applicantsPerPlace: null, year: null, tier: "unknown", fewPlaces: false };
   }
@@ -151,21 +153,33 @@ export function getCompetition(programme: Programme): Competition {
 // selection model (official scrape > text > heuristic) in ./selection – no
 // regex here. They feed an informational reminder, never the risk tier.
 
-// Where the student's total sits relative to a programme's 2025 benchmarks
+// Where the student's total sits relative to a programme's cohort benchmarks
 // (higher = better, so UQ > median > LQ). Bands are anchored on the median and
 // sized by the lower spread (median − LQ), floored by SPREAD_FLOOR_FRAC so a
 // degenerate median == LQ doesn't collapse them. The median→LQ gap is split at
 // its midpoint into "near-med"/"near-lq"; below that, "below-lq" is within one
 // more spread and "far-below-lq" is a whole band further down (clearly off).
-export type ScoreBand = "uq" | "med" | "near-med" | "near-lq" | "below-lq" | "far-below-lq" | "unknown";
+export type ScoreBand = "uq" | "med" | "near-med" | "near-lq" | "below-lq" | "far-below-lq"
+  | "mean" | "below-mean" | "unknown";
 
 export function getScoreBand(result: ProgrammeResult): ScoreBand {
-  // Central reference falls back median → mean → expected_score (see
-  // effectiveBenchmarks), so a programme with only a mean/projected figure is
-  // still banded rather than read as "no data".
-  const { lq, median, uq: publishedUq } = effectiveBenchmarks(result.programme);
+  const { lq, median, uq: publishedUq, source } = effectiveBenchmarks(result.programme);
   const total = result.calculation.totalScore;
-  if (median == null || !total) return "unknown";
+  if (result.calculation.incomplete || result.programme.formula_estimated ||
+      !Number.isFinite(total) || total <= 0) return "unknown";
+  if (entryYear(result.programme) === "2027" || result.programme.comparison_mean_only) {
+    if (result.calculation.score_type === "estimated") return "unknown";
+    // HKBU and several SSSDP providers publish a mean only. One figure
+    // cannot establish the distribution or a strong lower-band threshold.
+    if (source === "mean" && median != null) return total >= median ? "mean" : "below-mean";
+    // JSSC02 publishes only LQ and UQ. Inside that interval there is no
+    // evidence of which side of the median this applicant falls on.
+    if (median == null) {
+      if (publishedUq != null && total >= publishedUq) return "uq";
+      return lq != null && total < lq ? "below-lq" : "unknown";
+    }
+  }
+  if (median == null) return "unknown";
   // Lower spread sizing the below-LQ bands, floored so median == LQ (or a
   // missing LQ) doesn't make every below-median score read as "far below LQ".
   // When an actual LQ exists, it remains the hard boundary: scores below the
@@ -212,18 +226,20 @@ export function getSlotRisk(result: ProgrammeResult, index: number): RiskLevel {
   if (!result.eligibility.eligible) return "blocked";
   const band = getScoreBand(result);
   if (band === "unknown") return "unknown";
+  if (band === "mean") return index < 2 ? "fair" : index === 2 ? "risky" : "unknown";
+  if (band === "below-mean") return index < 2 ? "high-risk" : "unsafe";
   const quota = result.programme.quota ?? null;
   const fewPlaces = quota != null && quota <= FEW_QUOTA;
 
   let level: RiskLevel;
   if (index < A_SLOT_COUNT) {
-    const A1: Record<Exclude<ScoreBand, "unknown">, RiskLevel> = {
+    const A1: Record<typeof band, RiskLevel> = {
       uq: "safe", med: "safe", "near-med": "fair", "near-lq": "fair", "below-lq": "high-risk", "far-below-lq": "high-risk",
     };
-    const A2: Record<Exclude<ScoreBand, "unknown">, RiskLevel> = {
+    const A2: Record<typeof band, RiskLevel> = {
       uq: "safe", med: "fair", "near-med": "risky", "near-lq": "risky", "below-lq": "high-risk", "far-below-lq": "unsafe",
     };
-    const A3: Record<Exclude<ScoreBand, "unknown">, RiskLevel> = {
+    const A3: Record<typeof band, RiskLevel> = {
       uq: "safe", med: "risky", "near-med": "high-risk", "near-lq": "unsafe", "below-lq": "unsafe", "far-below-lq": "unsafe",
     };
     level = (index === 0 ? A1 : index === 1 ? A2 : A3)[band];
@@ -245,7 +261,7 @@ export function riskMeta(tier: RiskLevel): { label: string; tone: "good" | "warn
     case "high-risk": return { label: "Highly risky", tone: "alert" };
     case "unsafe": return { label: "Unsafe", tone: "bad" };
     case "blocked": return { label: "Not eligible", tone: "bad" };
-    case "unknown": return { label: "No data", tone: "neutral" };
+    case "unknown": return { label: "Unrated", tone: "neutral" };
   }
 }
 
@@ -330,15 +346,12 @@ export function analyzePortfolio(rawPicks: (ProgrammeResult | null)[], t: Transl
     return p.fewPlaces ? "risky" : "borderline";
   }
   const aBuckets = bandA.map((p) => ({ p, bucket: classifyA(p) }));
-  // "Realistic" = at or above the 2025 median (a genuine shot). Above the
-  // LQ but BELOW the median is "marginal", not realistic – Band A is
-  // competitive, so a below-median pick is a maybe, not a safe bet. An
-  // ineligible pick is never a shot at all.
+  // The same score can have a different risk tier at each slot.
   const aSolid = aBuckets.filter((x) => x.bucket === "solid");
   const aBorderline = aBuckets.filter((x) => x.bucket === "borderline");
   const aMarginal = aBuckets.filter((x) => x.bucket === "borderline" || x.bucket === "risky");
   const aWeak = aBuckets.filter((x) => x.bucket === "reach" || x.bucket === "risky");
-  // "No data" (a new / unrecorded programme with no 2025 benchmark) is its OWN
+  // An unrated programme is its own
   // category, NOT a risk. A reach is below a known range; an unknown is simply
   // unestimable. We keep it out of the "problem" buckets (aUnusable / review)
   // so a no-data pick never reads as a risky choice to replace – instead it
@@ -359,6 +372,7 @@ export function analyzePortfolio(rawPicks: (ProgrammeResult | null)[], t: Transl
   const aLaterSolid = aSolid.filter((x) => x.p.index > 0);
   const hasBandACoverage =
     bandA.length === A_SLOT_COUNT &&
+    !aUnknown.some(x => entryYear(x.p.result.programme) === "2027") &&
     aMissingSlots.length === 0 &&
     aUnusable.length === 0 &&
     aWeak.length === 0 &&
@@ -475,6 +489,9 @@ export function analyzePortfolio(rawPicks: (ProgrammeResult | null)[], t: Transl
   function weakReason(x: { p: PickChance; bucket: ABucket }): string {
     const code = x.p.result.programme.jupas_code;
     const scoreBand = getScoreBand(x.p.result);
+    if (scoreBand === "below-mean") {
+      return t("find.weak.reason.belowMean.one", { slot: x.p.slot, code });
+    }
     if (scoreBand === "near-lq") {
       return t("find.weak.reason.aroundLq.one", { slot: x.p.slot, code });
     }
@@ -495,13 +512,16 @@ export function analyzePortfolio(rawPicks: (ProgrammeResult | null)[], t: Transl
     });
     const aroundLq = items.filter((x) => getScoreBand(x.p.result) === "near-lq");
     const belowMedian = items.filter((x) => getScoreBand(x.p.result) === "near-med");
-    const other = items.filter((x) => !belowRange.includes(x) && !aroundLq.includes(x) && !belowMedian.includes(x));
+    const belowMean = items.filter((x) => getScoreBand(x.p.result) === "below-mean");
+    const other = items.filter((x) => !belowRange.includes(x) && !aroundLq.includes(x)
+      && !belowMedian.includes(x) && !belowMean.includes(x));
     const groupReason = (group: { p: PickChance; bucket: ABucket }[], oneKey: string, manyKey: string) =>
       group.length === 0 ? "" : t(group.length === 1 ? oneKey : manyKey, { slots: listSlots(group.map((x) => slotRef(x.p)), lang) });
     const parts = [
       groupReason(belowRange, "find.weak.reason.belowRange.oneGrouped", "find.weak.reason.belowRange.many"),
       groupReason(aroundLq, "find.weak.reason.aroundLq.oneGrouped", "find.weak.reason.aroundLq.many"),
       groupReason(belowMedian, "find.weak.reason.belowMedian.oneGrouped", "find.weak.reason.belowMedian.many"),
+      groupReason(belowMean, "find.weak.reason.belowMean.oneGrouped", "find.weak.reason.belowMean.many"),
       other.map(weakReason).join(lang === "zh" ? "；" : "; "),
     ].filter(Boolean);
     return parts.join(lang === "zh" ? "；" : "; ");
@@ -531,7 +551,7 @@ export function analyzePortfolio(rawPicks: (ProgrammeResult | null)[], t: Transl
       // No Band A pick at/above the median = no real shot. Separate "you
       // have eligible-but-below-median picks" from "nothing even close"
       // (every A-slot is a reach / ineligible / no data).
-      const bandARefs = bandA.map(slotRef);
+      const bandARefs = bandA.filter(p => p.tier !== "unknown").map(slotRef);
       findings.push({
         id: "band-a-no-anchor",
         severity: "critical",
@@ -703,7 +723,8 @@ export function analyzePortfolio(rawPicks: (ProgrammeResult | null)[], t: Transl
   //    user fills them anyway, at least one should be clearly above the usual
   //    admitted score range. This is a reminder, not a risk warning.
   const lowerBandPossible = bandB.filter((p) => p.tier === "risky");
-  if (bandA.length > 0 && lowerBandPossible.length === 0) {
+  if (bandA.length > 0 && lowerBandPossible.length === 0 &&
+      !bandB.some(p => p.tier === "unknown" && entryYear(p.result.programme) === "2027")) {
     const hasLowerBandChoices = bandB.length > 0;
     findings.push({
       id: "lower-band-buffer",
@@ -721,7 +742,8 @@ export function analyzePortfolio(rawPicks: (ProgrammeResult | null)[], t: Transl
   //    selecting on DSE results alone (interview / portfolio / band choice /
   //    other factors), so the numbers are reference-only, not predictive.
   const scoreCaveat = picks.filter((p) => {
-    const s = p.result.programme.scores_2025 || {};
+    if (p.result.programme.comparison_mean_only) return true;
+    const s = benchmarks(p.result.programme);
     return typeof s.lq === "number" && typeof s.median === "number" && s.lq > s.median;
   });
   if (scoreCaveat.length > 0) {
@@ -764,7 +786,7 @@ export function analyzePortfolio(rawPicks: (ProgrammeResult | null)[], t: Transl
       other: "",
     };
     for (const p of picks) {
-      const consideration = classifyConsideration(p.result.programme.retake?.consideration);
+      const consideration = classifyConsideration(entryPolicy(p.result.programme).retake?.consideration);
       if (!consideration) continue;
       const sentence = CONSIDER_KEY[consideration.kind] ? t(CONSIDER_KEY[consideration.kind]) + " " : "";
       findings.push({
@@ -777,13 +799,18 @@ export function analyzePortfolio(rawPicks: (ProgrammeResult | null)[], t: Transl
     }
   }
 
-  // 8. Band B reality check — a programme placed BELOW Band A (any B/C/D/E slot)
-  //    that gave zero Band B offers on record admits from Band A only, so the
-  //    slot is very unlikely to convert (a competitive programme like Medicine
-  //    put at C8 is the classic case). Uses the per-band OFFER statistics.
+  // 8. For the current cycle require positive Band A offers and no offers
+  //    from any lower band on record. A missing offer table proves neither.
   const bandBNoTake = picks.filter((p) => {
     if (p.index < A_SLOT_COUNT) return false;
-    const { known, takes } = takesBandB(p.result.programme);
+    const programme = p.result.programme;
+    if (entryYear(programme) === "2027") {
+      const offers = (programme.offer_statistics ?? []).filter(row => row.Type === "Offer");
+      return offers.some(row => row.Year === Number(cohortYear(programme)) && Number(row["Band A"]) > 0)
+        && offers.every(row => (["Band B", "Band C", "Band D", "Band E"] as const)
+          .every(band => row[band] === 0));
+    }
+    const { known, takes } = takesBandB(programme);
     return known && !takes;
   });
   if (bandBNoTake.length > 0) {

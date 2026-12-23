@@ -1,21 +1,18 @@
-// Category B — Applied Learning (ApL). Mirrors categoryC.ts, but simpler: every
-// institution we've checked (PolyU + HKUST calculators explicitly; LingU by probe)
-// uses the SAME conversion — Attained with Distinction (II) → DSE Level 4, (I) →
-// Level 3, bare "Attained" → not credited (0). So we don't need a per-institution
-// ApL points scale; we score ApL through each programme's OWN Cat-A conversion
-// table at the equivalent level. Per-PROGRAMME differences live in
-// `programme.apl_policy` (which ApL subjects an elective accepts), emitted by unify.
+// Category B — Applied Learning. Recognition, thresholds, scoring and
+// eligibility can all vary by programme. Convert the accepted equivalent
+// level through the same institution's Category A scale.
 import type { Programme, RequirementPool } from "../types/jupas";
 import { APL_GRADES, CAT_B_SUBJECTS } from "./subjects";
 
 const CAT_B_SET = new Set(CAT_B_SUBJECTS);
 
 // ApL result level (upper-cased) → equivalent DSE level for the score conversion.
-// null = "Attained" (bare pass), not credited by any institution measured.
+// A bare pass has a programme-specific equivalent. A U earns no credit.
 const APL_LEVEL_EQUIV: Record<string, "3" | "4" | null> = {
   "ATTAINED WITH DISTINCTION (II)": "4",
   "ATTAINED WITH DISTINCTION (I)": "3",
   "ATTAINED": null,
+  "U": null,
 };
 
 export function isCategoryBSubject(subject: string): boolean {
@@ -44,6 +41,7 @@ export function canonicalCategoryBGrade(grade: string): string | undefined {
 function categoryBScoreLevel(programme: Programme, grade: string): string | null {
   const norm = normalizeApLGrade(grade);
   const level = APL_LEVEL_EQUIV[norm];
+  if (programme.apl_min_level === "dist2" && level !== "4") return null;
   if (level) return level;
   if (norm === "ATTAINED") {
     if (programme.apl_min_level === "attained") return "2"; // HKMU
@@ -82,8 +80,10 @@ export function categoryBAccepted(programme: Programme, subject: string): boolea
 // Whether THIS ApL subject is recognised as an UNQUANTIFIED advantage only — the
 // programme accepts it (apl_policy) but doesn't score it (CUHK advisory-only).
 // Drives the candidate-facing "recognised bonus" note, never points.
-export function categoryBAdvisory(programme: Programme, subject: string): boolean {
-  return Boolean(programme.apl_advisory_only) && categoryBInPolicy(programme, subject);
+export function categoryBAdvisory(programme: Programme, subject: string, grade: string): boolean {
+  // CUHK awards an unquantified bonus only at Distinction I or II.
+  return Boolean(programme.apl_advisory_only) && categoryBInPolicy(programme, subject)
+    && categoryBScoreLevel(programme, grade) !== null;
 }
 
 // Whether an ApL subject (at `grade`) may FILL an elective slot. Data-driven via
@@ -103,7 +103,7 @@ export function categoryBCanSatisfyElective(
   if (!isCategoryBSubject(subject)) return true; // not an ApL subject — not our concern
   if (programme.apl_bonus_only) return false; // HKUST: ApL is a score bonus, not an elective
   if (programme.apl_advisory_only) return false; // CUHK: extra bonus subject, not an elective
-  const policy = programme.apl_policy;
+  const policy = programme.apl_eligibility_policy ?? programme.apl_policy;
   if (!policy || policy === "none") return false;
   if (Array.isArray(policy) && !policy.includes(subject)) return false;
   const level = categoryBScoreLevel(programme, grade);

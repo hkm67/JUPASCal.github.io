@@ -1,28 +1,31 @@
 # 2027 entry source check
 
-Collected on 23 December 2026 Hong Kong time. The application remains on 2026 entry.
-See the [rollover plan](ROLLOVER_2027.md) for work remaining before release.
+The 23 December 2026 snapshot supports a complete local build for 2027 entry.
+The default build still serves 2026. See the [rollover guide](ROLLOVER_2027.md)
+for both build commands, verification scope and release steps.
 
 ## Reproduce the review offline
 
 Run from the application root using the existing jupascal environment.
 
 ```bash
-npm run audit:2027
-npm run review:2027
+npm run check:2027
+npm run audit:calculators:2027
 ```
 
-The second command verifies the public input checksums in
-`Reference(2027)/JUPAS/checksums.json`, reads the previous cycle's archived feeds
-and unified data, and rebuilds the review in `build/jupas-2027-offline/`.
+The first command checks the 18 entries in `Reference(2027)/JUPAS/checksums.json`
+and the 32 supplementary files in `Reference(2027)/institution_checksums.json`.
+It rebuilds the review in `build/jupas-2027-offline/`, checks the local
+candidate files against a fresh build and runs the extractor tests. The
+second command replays archived university cases and independent checks.
 Compare `REVIEW.md` and `review.json` with a live collection before replacing the snapshot.
 The JSON records the benchmark cohort, proposed scoring year, eligibility year,
 original and revised statistics, joint intake groups and fields that changed.
 Keep `published_scores_2026.json` for the historical roster including removed codes.
 `calculators.json` holds the HKU and PolyU details. CUHK handbook rows and the
 differences with its calculator appear in `CUHK_2027_requirements.json`.
-The final step writes `catalogue_2027.json` for the isolated local preview.
-A programme without a dedicated scorer only shows source data. The CUHK
+The review also writes `catalogue_2027.json` for the original single-file
+CityUHK prototype. Use `npm run build:2027` for the full calculator. The CUHK
 extractor checks the underline under the JS4502 threshold symbol before
 recording ≥40. It keeps the original PDF text in `handbook.notes_raw`.
 CityUHK's [rules and limitations](../../Reference(2027)/CityU/README.md) are archived separately.
@@ -52,8 +55,11 @@ publication changes, inspect it, run the score extractor and follow the CityUHK
 import instructions above before repeating the staged review.
 
 After reviewing source changes, `npm run review:2027 -- --archive` validates
-the live collection and replaces the public JUPAS snapshot. Rerun both offline
-commands and inspect the resulting Git diff. The deployed dataset is separate.
+the live collection and replaces the public JUPAS snapshot. Update the
+institution archives separately. After reviewing each source change,
+`npm run review:2027 -- --record-institutions` records their new checksums.
+Inspect the Git diff and use `npm run data:2027` before repeating the
+offline checks. The live website has a separate deployment step.
 
 ## What was verified
 
@@ -90,34 +96,38 @@ CUHK omits JS4111 and JS4858. HKU JS6236 and PolyU JS3000 indicate unavailable d
 JSSC02 has quartiles only. UOW labels its figures as admission scores without
 specifying the statistic, so the staged field is `admission_score`.
 
-## Checks before integrating the next cycle
+## How the calculator uses these sources
 
-- Confirm programme continuity for renamed and restructured courses. For instance,
-  [PolyU's requirements table](https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-scheme-programme-requirements)
-  references JS3011 under JS3923. The extractor never transfers a score between codes.
-- [HKU](https://admissions.hku.hk/apply/jupas/score-calculator) matched 60/60 codes.
-  [PolyU's dedicated calculator](https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-score-calculator)
-  matched 47/47 with weight tables. The old landing page now returns only banner settings.
-  [CUHK's calculator](https://admission.cuhk.edu.hk/application/jupas/programme-specific-requirements-and-score-calculator/)
-  matched 72/73. The checker saved [JS4472 Robotics](https://www.jupas.edu.hk/en/programme/cuhk/JS4472/)
-  in `missing_feed_details.json`. The [2027 handbook](https://admission.cuhk.edu.hk/wp-content/uploads/2026/10/Useful-Information-for-JUPAS-Applicants-2027.pdf#page=7)
-  covers all 73. Confirm JS4472 and the weighting differences for JS4361 and JS4898 before release.
-- Compare [HKU](https://admissions.hku.hk/apply/jupas/score-calculator) JS6274 and
-  JS6298 and [PolyU](https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-score-calculator)
-  JS3240 against official examples. JS6298 also raises the English minimum from
-  3 to 4. The PolyU feed only gives institution-wide minima.
-- [CityUHK](https://www.cityu.edu.hk/admo/explore/teachers-corner) recalculates all
-  58 historical benchmarks using the new formula year.
-  [EdUHK](https://www.jupas.edu.hk/f/page/13822/EdUHK_2026.pdf) supplies revised
-  lower quartiles and medians for JS8012 (26.5 and 27.5) and JS8702 (26.4 and 26.6).
-  The review preserves their original figures and both sets of weightings.
-  The other 353 matches use a provisional 2026 scoring basis.
-- Check interview, special-subject, alternative entry and retake rules. Review
-  changed notes and renamed programmes before accepting score comparisons.
-  A match on the programme code alone cannot establish comparability.
-- Keep the 2026 extraction commands on their original inputs. Several use cached
-  files or fixed years. For example, the old HKU scraper can combine a current API
-  response with an older local PDF and still exit successfully.
-- Adapt the unifier, calculator, labels, validations, SEO output and deployment
-  file paths together before switching the app cycle. Rebuild from the archived
-  inputs and compare representative calculations with official sources.
+- **414 programmes have a benchmark.** The 413 direct matches above gain
+  one additional reference from [HKMU's calculator](https://admissions.hkmu.edu.hk/ug/jupas/).
+  It gives JSSU75 a median of 17 and a lower quartile of 15. The
+  [published table](https://www.jupas.edu.hk/f/page/13826/HKMU_2026.pdf#page=4)
+  lists the same degree and results under JS9775. The remaining 18 use
+  the entry formula and have no historical comparison. A similar title
+  alone never transfers a score. In particular JS3923 keeps its own record
+  despite the [PolyU table](https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-scheme-programme-requirements)
+  also mentioning the retired JS3011.
+- **60 comparisons use recalculated scores.** [CityUHK](https://www.cityu.edu.hk/admo/explore/teachers-corner)
+  supplies 58 recalculated benchmarks. [EdUHK](https://www.jupas.edu.hk/f/page/13822/EdUHK_2026.pdf)
+  gives revised lower quartiles and medians of 26.5 and 27.5 for JS8012
+  and 26.4 and 26.6 for JS8702. The other 354 comparisons use 2026 rules.
+- **CUHK** still labels its [calculator](https://admission.cuhk.edu.hk/application/jupas/programme-specific-requirements-and-score-calculator/)
+  as 2026 and expects an update in March or April 2027. The 72 entries are
+  useful for the historical comparison. The [2027 handbook](https://admission.cuhk.edu.hk/wp-content/uploads/2026/10/Useful-Information-for-JUPAS-Applicants-2027.pdf#page=7)
+  provides all 73 entry rules, including JS4472 Robotics and the changed
+  weightings on JS4361 and JS4898. Recheck the new form when available.
+- **HKU and PolyU** have current forms covering all 60 and 47 codes,
+  respectively. [HKU](https://admissions.hku.hk/apply/jupas/score-calculator)
+  raises the English minimum on JS6298 to 4 and the Chinese multiplier
+  on JS6274 to 2. [PolyU's calculator](https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-score-calculator)
+  moves JS3240 to the best five weighted subjects. The
+  [programme checks](JUPAS_2027_CUHK_HKU_POLYU.md) distinguish a numeric
+  result from a pass on the two Nursing courses.
+- **Other institutions** have separate [rules and evidence](ROLLOVER_2027.md#what-changed).
+  The [selection archive](../../Reference%282027%29/Selection/README.md)
+  identifies the six cases where invitations or course-specific guidance
+  must resolve a discrepancy. Missing announcements are labelled separately.
+
+Keep the previous cycle's scrapers on their archived inputs. Some use fixed
+years or cached files. A successful run with mixed-year inputs can silently
+pair a current API response with the previous year's handbook.

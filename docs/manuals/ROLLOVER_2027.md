@@ -1,137 +1,342 @@
-# 2027 admission cycle work plan
+# 2027 admission cycle
 
-This is the handoff for two independent release candidates. Keep the website on 2026 entry until the new cycle passes the checks below. A routine push to upstream main deploys the site and requires the owner's explicit approval. Follow [versioning](../../VERSIONING.md) when a release is actually cut.
+The 23 December 2026 snapshot supports two builds. The default is 2026
+entry. The 2027 candidate runs the same React application and worker against
+a separate dataset. It includes the calculator, planner, analysis, bilingual
+programme pages, saved plans, share links and an optional offline workbook.
 
-## Status on 23 December 2026 in Hong Kong
+## Run the sites
 
-The 2026 patch is local. The separate 2027 review is reproducible from public references.
-No publication, version bump or cycle switch has been made.
+Use Node 20.19+ or a supported newer Node release. Install dependencies with
+`npm ci`. The checked-in datasets are sufficient to run either site.
 
-| Check | Current result | Remaining decision |
-|---|---|---|
-| 2026 master data | Only JS4525 and JS4725 changed. Eight boundary tests pass. | Check the 154 advisory items. The counts match the baseline and both runs report zero errors. |
-| 2026 web | Production build, desktop and mobile links, refresh, Back and saved picks pass. | Review the tie rules below before release. |
-| 2026 workbook | JS5101 now requires a sixth subject worth at least 3 base points. JS3004 and JS4601 match the web scoring cases. JS1050–JS1053 assign separate weighted electives. All 11 targeted LibreOffice checks passed. | Check the full workbook separately, including bonus ties and non-standard inputs. |
-| 2027 roster | 432 records and 417 continuing codes with offer and application history. 15 additions and 5 removals. | Review name changes, shared intakes and programmes awaiting approval. |
-| Historical statistics | 418 score records. 413 exact matches, including 60 recalculated comparisons. The other 19 current codes have no direct match. | Verify the scoring basis of the 353 historical comparisons. Never transfer scores by similar titles. |
-| Programme rules | CityUHK, CUHK, HKU and PolyU rule extractions are staged. EdUHK revised figures are preserved separately. | Resolve three CUHK differences, verify PolyU programme minima and compare against independent examples. Finish the remaining institutions' rules and interviews. |
+| Build | Development | Static output | Browser test |
+|---|---|---|---|
+| Default, 2026 | `npm run dev` | `npm run build` → `dist/` | `npm run test:site:2026` |
+| Candidate, 2027 | `npm run dev:2027` | `JUPAS_CYCLE=2027 npm run build` → `build/site-2027/` | `npm run test:site:2027` |
 
-## Open the 2027 preview
+Each browser test starts and stops its own local HTTP server. It checks
+programme deep links, desktop and mobile behaviour, data versions, the
+sitemap, the year of the bundled files and selected scores. The 2027 test
+also checks saved choices with gaps, retired codes, two Applied Learning
+(ApL) courses, four languages, Liberal Studies (LS), Citizenship and Social
+Development (CSD), and the presence or absence of a verified download.
 
-Run `npm run build:2027` and open `build/preview-2027/index.html` directly.
-The single HTML file includes the reviewed catalogue, grade editor and academic
-scorer. It works offline. Switch between English and Traditional Chinese in the
-header. Original institutional text stays in English. The production build does
-not include the preview.
+The site serves the selected year's social preview from `src/assets/` as
+`/og-image.png`. Share URLs include the year in the image query string to
+refresh cached previews. To regenerate the 2027 card with Playwright, run
+`JUPAS_CYCLE=2027 ~/miniconda3/envs/jupascal/bin/python scripts/gen_og_image.py`.
+The Node build uses the checked-in PNG.
 
-- Search by JUPAS code, institution or either name. Filters show new codes,
-  missing scores, calculator discrepancies and programmes with a working scorer.
-- CityUHK supports single-sitting academic estimates for 60 programmes. Load
-  an example or edit grades. The review uses 2027 rules with 2026 admissions
-  statistics where available. Unsupported inputs can return an empty result with
-  an explanation. Review interviews and special qualifications separately.
-- For the other 372 programmes, the preview shows official information and
-  leaves scoring disabled. Resolve formula changes and additional rules before
-  enabling each group. CUHK is next, starting with JS4361, JS4472 and JS4898.
-- `npm run audit:cityu2027` checks 213 examples and compares 1,000 seeded grade
-  sets per programme against an independent search over possible groups of five.
-  Both use the same source tables. This cannot detect every transcription error.
-- `npm run test:preview2027` exercises the built file in offline Chromium on
-  desktop and mobile. It includes an input edit that changes eligibility,
-  a programme with no history, both EdUHK score bases and the CUHK threshold.
+The earlier CityUHK prototype remains available as a separate, single-file
+catalogue. Run `npm run build:preview2027` and `npm run test:preview2027`.
+It is useful for inspecting raw data. Only the full site above calculates
+all programmes.
 
-## 2026 verification
+## Saved plans and share links
 
-| Command | Seeds × profiles | Pairs at 422 programmes |
-|---|---:|---:|
-| `npm run verify:quick` | 1 × 1,000 | 422,000 |
-| `npm run verify:standard` | 10 × 5,000 | 21,100,000 |
-| `npm run verify:release` | 20 × 20,000 | 168,800,000 |
+A link without a year opens as a 2026 plan. The 2027 site identifies the
+earlier cycle, preserves the order and gaps between programme choices
+and flags retired codes. Review those choices before relying on the
+recalculated results. When the 2027 app first opens at the same browser
+origin it copies the 2026 profiles and active selection to a separate
+store. Changes stay in the year where they were made. Returning to 2026
+therefore cannot erase a second language, a newer Applied Learning course
+or Liberal Studies in the 2027 copy. Use **Start fresh** only to erase
+all profiles for both years on that origin. Separate development ports
+have independent storage.
 
-The last suite is reserved for a release candidate. Each worker checks original
-and reversed grade order and counts each pair once. Parallelism defaults to at
-most eight workers. Set `JUPAS_WORKERS` to override it. A missing eligibility
-outcome for any programme, calculation failure or order difference fails the suite.
+After building both sites, run `npm run test:rollover`. It serves the two
+directories in succession on one temporary browser origin, exercises
+clearing retired choices, checks that both years survive switching back
+and verifies the reset using synthetic local data.
 
-The standard suite allocates 30% to general profiles, 20% to thresholds, 15%
-each to high grades and ties, and 10% each to retakes and uncommon subjects.
-These are sample categories, not estimates of the applicant population.
-Repeated inputs are counted separately from distinct grade and retake sets.
-The first run contained 29,380 distinct profiles. Broadening subjects and grades
-raised that to 46,315. Of 50,000 samples, 2,759 met JS4502's requirements.
+`npm run test:verification` opens a fixed link generated by the upstream
+2026 version (`edbcf74`) and checks the current encoders against the 2027
+reader. It tries each of 493 subject and grade pairs for the 2026 picker
+and 697 for the 2027 picker. The Excel test also includes U for each
+of the six Other Languages, giving it 703 individual choices. The tests
+of single results do not exercise every multi-subject combination.
 
-After the standard suite, run `npm run verify:report`. It reads the last
-standard summary and reruns the focused tests. Inspect
-`build/verification/coverage.md`, `boundaries.json` and `weights.json` in the
-same directory. Rerun the standard suite when the data or scorer changes.
+The 2026 version at `edbcf74` omitted the Fashion, Clothing and Textiles
+strand of Technology and Living (eight grades) and U for all 57 Applied
+Learning courses. Those 65 results produced the same link as a blank
+entry. The 2027 reader preserved all 428 other pairs in a comparison
+with that version. Re-enter any omitted result before sharing a new
+link. The current encoders include all of the available choices.
 
-- 2,968 systematic cases check 424 routes. Each uses one valid pair of electives
-  at the minima, then lowers each grade independently. 29 hand-written examples
-  check selected rules against source material for seven programmes.
-- JS1202's legacy Combined Science substitutions differ between routes. The
-  source evidence is inconclusive. The report records the behaviour separately.
-- The weight checks observe actual contributions for 2,508 of 2,533 listed
-  subject weights and at least one contribution for each of 54 best-of pools.
-  The remaining entries include 13 HKUST values with slot-specific formulas,
-  six languages excluded from JS6602 scoring and six JS3160 Applied Learning
-  names outside the subject registry. An unobserved entry requires review
-  before inferring a calculation defect.
-- To reproduce an individual run, use
-  `npm run audit:profiles -- 5000 17 --stratified --check-order` with its seed.
-  Omitting `--stratified` preserves the earlier generator for replay.
+## What changed
 
-## Patch checks
+| Item | Result |
+|---|---|
+| Roster | 432 programmes across nine universities and SSSDP, up from 422. There are 417 continuing codes, 15 additions and 5 removals. |
+| Historical comparison | 414 benchmarks from the 2026 intake. 354 use the 2026 formula. CityUHK's 58 returning programmes and EdUHK JS8012 and JS8702 use figures recalculated under the 2027 rules. |
+| No comparable score | 18 programmes use their 2027 formula without a benchmark, including 14 new codes. No gap or admission band is inferred from a missing score. |
+| Different entry formula | 63 programmes show an additional estimate under the 2027 rules. Historical gaps always use the matching comparison formula. |
+| Applications and offers | The 417 continuing codes retain checked band totals. For 67 codes the intake is shared. The combined quota belongs to the group. |
+| Selection | 256 programmes list 303 activities, of which 250 are interviews. 44 interviews are pre-results, 55 post-results, 67 have separate rounds on both sides and 84 lack a firm classification. |
 
-Run from the application root. The Excel test needs the local template and LibreOffice. It recalculates isolated copies of the affected rows.
-The source checks use the existing jupascal environment.
+HKMU's [2027 calculator](https://admissions.hkmu.edu.hk/ug/jupas/) supplies
+the additional JSSU75 benchmark, with median 17 and lower quartile 15.
+[JUPAS lists the same degree under JS9775](https://www.jupas.edu.hk/f/page/13826/HKMU_2026.pdf#page=4)
+in the 2026 intake. The comparison uses the results HKMU lists directly
+under JSSU75 in its current calculator. Old statistics from
+different courses using JS2030, JS2050, JS3923 or JS3997 are excluded.
+JS2020, JS2060, JS2610, JS3011 and JS9775 have left the active list. A
+saved choice with an unavailable code stays in its original position until
+the user clears it. No replacement is inferred from a similar name.
+
+The [source review](JUPAS_2027_SOURCE_CHECK.md) records the original tables,
+feed coverage and update commands. Detailed rules and known limits are in
+the [CityUHK notes](../../Reference%282027%29/CityU/README.md),
+[CUHK, HKU and PolyU review](JUPAS_2027_CUHK_HKU_POLYU.md),
+[HKUST, EdUHK, HKBU and Lingnan review](JUPAS_2027_UST_EDU_BU_LING.md),
+[HKMU and SSSDP review](JUPAS_2027_PROVIDERS.md),
+[LS rules](JUPAS_2027_LIBERAL_STUDIES.md) and
+[selection archive](../../Reference%282027%29/Selection/README.md).
+
+## Rebuild from archived sources
+
+The Python commands use the configured `jupascal` environment. Install
+Chromium with `"$PY" -m playwright install chromium` when needed.
+The site, rollover and coverage report tests default to Chromium. To test
+another engine, install it with `"$PY" -m playwright install firefox webkit`
+and set `JUPAS_BROWSER` for the command, for example
+`JUPAS_BROWSER=webkit npm run test:site:2027`.
+Keep the two generations separate. Some 2026 collectors read live feeds
+whose year has already changed.
 
 ```bash
-npm run build
-npm run audit:cuhk
-npm run test:verification
-npm run verify:standard
-npm run verify:report
-npm run audit:workbook
-npm run audit:2027
-npm run review:2027
+PY=~/miniconda3/envs/jupascal/bin/python
+npm run check:2027
+npm run audit:calculators:2027
+npm run audit:jupas:2027
 ```
 
-For the browser check, serve `dist/` locally and run
-`~/miniconda3/envs/jupascal/bin/python scripts/test_programme_links.py http://127.0.0.1:PORT`
-with that server's port. The annual review writes to `build/jupas-2027-offline/`.
-The app's active paths come from `package.json` and `scripts/utils/runtime_data.mjs`.
-The field names, language strings, analytics and SEO copy still assume 2026 entry.
+`check:2027` stages the offline review, checks the 2027 output byte for byte
+and runs the extraction and unification tests. For a deliberate update
+run `npm run data:2027`, inspect the source and processed diffs, and repeat
+the checks. `npm run build:2027` regenerates the data before building.
+Avoid concurrent runs of commands that write the same review directory.
 
-The order audit reverses grade input order and checks totals and eligibility.
-For equal weighted contributions, the app preserves a qualifying sixth subject
-for PolyU and the greater unused bonus base for HKUST. With a CUHK weight cap,
-the greater contribution wins a tie between equal multipliers.
-For HKU retakes, equal candidates follow canonical subject order before deductions.
-These are implementation choices pending comparison with institutional calculators.
-The profile audit verifies internal consistency and cannot establish that the
-underlying institutional rules are correct.
+| Path | Contents |
+|---|---|
+| `Reference(2027)/JUPAS/checksums.json` | 18 original inputs, including the main handbook and CityUHK publication |
+| `Reference(2027)/institution_checksums.json` | 32 additional university, provider, EDB and selection files |
+| `build/jupas-2027-offline/REVIEW.md` | Reconciliation against the prior year, before institution supplements |
+| `build/jupas-2027-offline/unified_report.json` | Final formula years, missing scores, warnings and selection status |
+| `data/processed/JUPAS_2027_Unified_Data.json` and `.version` | Generated programme records and the cache identifier |
+| `data/processed/programme_details_2027.json` | Bilingual programme descriptions for the detail view |
 
-## Parallel work
+Changing an archived file requires reviewing its source and the resulting
+data diff. A checksum verifies file identity. It says nothing about whether
+an institution has since published a correction.
 
-| Area | Deliverable | Acceptance check |
-|---|---|---|
-| 2026 corrections | CUHK eligibility, mobile programme links, HKUST workbook bonus | Regression tests for the affected profiles, direct links and bonus boundary. Compare regenerated 2026 data to the pre-update snapshot. |
-| Annual tooling | Cycle settings, reproducible inputs, source comparisons and validation | Rerun offline from archived inputs. Fail on missing or conflicting records. Preserve both raw and recalculated benchmarks. |
-| 2027 admissions | JUPAS details and offer history, institutional rules and historical statistics | Reconcile all roster codes, identify changes and record missing evidence. Start with CityUHK and CUHK, then HKU, EdUHK and PolyU. |
-| QA | Production build, existing audits, eligibility boundaries and synthetic students | Distinguish internal invariants from comparisons with external calculators. Investigate each unexplained difference. |
+## What verification covers
 
-## Integration order
+### Scores and application behaviour
 
-1. **2026 patch candidate**. Reproduce the current data, preserve the original, verify the regression fixes independently, and run the build and audits. Keep the next cycle out of the deployed files.
-2. **2027 source review**. Follow the [source check](JUPAS_2027_SOURCE_CHECK.md). Keep removed codes in history. Check renamed programmes manually before transferring any historical results. Missing history stays missing.
-3. **Calculation review**. For each institution, reconcile the score year, formula year and current eligibility. Check compulsory subjects, best-of pools, bonuses, M1/M2, ApL, other languages, repeaters, alternative requirements and flexible admission. Record interviews separately. Verify against official examples, including borderline grades.
-4. **2027 application candidate**. After reviewing all ten groups, generate the unified application data and details. Migrate TypeScript and Python field names together. Update the bilingual UI, sharing, analysis distributions, workbook, SEO and deployment assets. Test desktop and mobile. Compare Excel with the web scorer for the supported inputs.
-5. **Release and maintenance**. Review the local preview and changelog with the owner. On approval cut the annual minor release, including the admission cycle. Recheck official publications for revised figures, intake, interview schedules and programme changes. Review differences before publishing.
+```bash
+export JUPAS_CYCLE=2027
+npm run test:verification
+npm run audit
+npm run audit:analysis
+npm run audit:analysis:cases
+npm run audit:suggestions
+npm run audit:selection
+npm run verify:quick
+npm run verify:standard
+npm run verify:report
+```
 
-## Recovery
+Repeat with `JUPAS_CYCLE=2026` for the default site. Each seed starts a
+reproducible sequence of profiles. Counts include repeated profiles.
+The report also records distinct grade and retake combinations, ignoring
+input order. Each profile runs against every programme in the selected
+cycle and again with its input order reversed. Each pair is counted once.
 
-The starting application revision is `bf2c668`. The local snapshot under
-`Archives/data-snapshots/2026-12-23-pre-2027-bf2c668/` contains the prior dataset,
-source archive and checksums. It is excluded from Git. The same tracked inputs
-can be recovered with `git archive bf2c668`. Do not publish the workspace's
-private archives or put them into the application.
+| Command | Seeds × profiles | 2026 pairs | 2027 pairs |
+|---|---:|---:|---:|
+| `npm run verify:quick` | 1 × 1,000 | 422,000 | 432,000 |
+| `npm run verify:standard` | 10 × 5,000 | 21,100,000 | 21,600,000 |
+| `npm run verify:release` | 20 × 20,000 | 168,800,000 | 172,800,000 |
+
+The mix is 30% general profiles, 20% near thresholds, 15% high grades,
+15% ties, 10% retakes and 10% uncommon combinations. These proportions
+stress rules and do not model the applicant population. Some profiles
+combine subjects from different sittings. A single larger seed number
+just changes the sequence. More seeds can add distinct profiles, with
+more repetition in groups that use a small range of grades. The report
+shows both counts for each group. The overall distinct count also
+removes duplicates between groups.
+The suites share prefixes, so their totals cannot be added together.
+
+The checks reject inconsistent totals, unexpected deductions, repeated
+selected subjects, changes in eligibility or scores after reversing the
+grades, and programmes without both passing and failing examples. Replay
+one stream with `npm run audit:profiles -- 20000 17 --stratified --check-order`.
+Set `JUPAS_WORKERS` to change the worker count, which defaults to at most eight.
+
+### Systematic academic eligibility
+
+```bash
+export JUPAS_CYCLE=2027
+npm run audit:subjects:2027
+npm run audit:thresholds:2027
+npm run verify:release
+npm run verify:report -- release
+```
+
+The first sweep uses all 6,024 allowed sets of zero to four current
+Category A electives. The two Technology and Living options cannot be
+chosen together. Each set is tested with no module, M1 and M2, and three
+grade patterns with CSD attained. An independent count checks that each
+elective pool and their union can satisfy their required numbers of
+distinct subjects. That gives 54,216 profiles and 23,421,312 programme
+checks. Run `npm run audit:subjects:2026` for the same 54,216 profiles
+against the 422 earlier programmes, totalling 22,879,152 checks.
+
+The second sweep tests all eight grade values for each subject in each
+pool. It groups grades that satisfy exactly the same pools across a
+programme's routes. For example, levels 3 and 4 are equivalent if all
+the relevant minima are 3. It checks every distinct combination of these
+groups against every attainable combination of active core requirements.
+An independent assignment algorithm reserves each subject for at most one
+place. Isolated core tests also include missing results, U and attained
+CSD. Use `JUPAS_THRESHOLD_WORKERS` to tune the run, or
+`npm run audit:thresholds:2027 -- --codes JS1202,JS4238,JS8507` for a
+diagnostic subset that leaves the full report untouched. Run
+`npm run audit:thresholds:2026` to check the earlier rules.
+
+These sweeps cover the encoded **academic subject requirements** for
+this subject set. The score calculation is still sampled. The sweeps
+exclude score gates such as JS4502's 40-point requirement, repeaters,
+legacy science subjects, LS, ApL and Other Languages. Separate tests
+probe them. For example, `audit:calculators:2027` includes single-subject
+checks of every supported ApL grade and every language qualification,
+including U, plus mixed profiles. A passing check against an encoded
+requirement cannot establish that the original source was interpreted
+correctly.
+
+### Boundaries, weights and independent sources
+
+The JUPAS audit runs with `npm run audit:jupas:2027` or
+`npm run audit:jupas:2026`. It independently reads the archived
+requirements for that year and reconstructs choice groups and alternatives from the
+text and aligned table rows, with specific exceptions from the handbook
+or programme descriptions. Its expected answers are independent of the
+calculator and unified rule generator. A changed heading, unknown subject
+or unexpected route fails the check.
+
+For every programme it checks 229 permissible pairs among 20 current
+electives and two modules, with all 64 grade pairings from U through
+5**. It also checks each of those subjects with Japanese N1, single
+results and no electives. The resulting 15,010 profiles keep Chinese,
+English and compulsory Maths at 5 and CSD at Attained. Results cover
+elective eligibility before any score gate.
+
+A second sweep reads each programme's core table, checking row order
+and notes against the original text. It tries all 2,187 combinations of
+Chinese, English and Mathematics (each grade or missing) and CSD
+(attained, unclassified or missing). It fixes the electives to a
+qualifying example. CityUHK JS1202, CUHK JS4238 and EdUHK JS8507 have
+extra examples for alternatives involving Maths or CSD. HKU JS6133
+uses the [normal English minimum](JUPAS_2027_CUHK_HKU_POLYU.md#hku).
+
+| Year | Elective checks | Core checks | Total calls |
+|---|---:|---:|---:|
+| 2026 | 6,334,220 | 938,223 | 7,272,443 |
+| 2027 | 6,484,320 | 960,093 | 7,444,413 |
+
+The two sweeps overlap. They leave most joint combinations of elective
+and core grades unsampled and exclude scoring and discretionary admission.
+
+The report combines the seeded results with grade-boundary tests and
+observations of weighted contributions. The 2027 boundary suite covers 445
+routes in 3,074 systematic cases. A further 433 cases use published
+rules or examples across 143 programmes. The 2026 suite exercises 434
+routes in 2,998 systematic cases, plus 461 source-based cases across
+143 programmes.
+A tie between interchangeable HKUST formula positions is
+reported separately from a direct observation. Some fixed weights describe
+the same subject as an HKUST position. Counts from those columns overlap.
+
+`build/verification-2027/coverage.md` contains the standard results,
+`coverage-release.md` the release results and `coverage-quick.md` the
+quick results. For 2026 use `build/verification/`. Scores, data, tests
+and subject registries are fingerprinted. A change requires rerunning
+the affected checks. The academic sweeps and JUPAS checks appear only when their
+reports match the current scorer. The HTML report lists the commands
+for any missing checks. For a release review run all four extra checks
+(academic subject sets, threshold classes, JUPAS tables and the cross-year
+comparison), then `npm run verify:report -- release --require-all`.
+This command stops before writing a new report if any of the four inputs
+is missing or out of date. The score sample still covers a subset.
+
+Each Markdown file has a matching standalone HTML report. Open it directly
+in a browser, search by course code or name and expand an entry route or
+targeted example. The 2027 filters identify 15 new codes, 18 programmes
+without a benchmark, 60 recalculated benchmarks and 63 separate entry
+estimates. A programme can appear in more than one filter. For selection
+activities, the report separates six cases of conflicting guidance from
+114 programmes awaiting an announcement. Each programme has links to the
+available references for review.
+
+Run `npm run test:reports` after generating both standard reports to test
+all programme views at widths of 1,370, 390 and 320 pixels. The report
+contains test profiles only. No student data or admission probabilities
+are included.
+
+### Cross-year score check
+
+Run `npm run audit:cohort:2026` once for both years. It compares the 2026
+entry formula with the 2026 historical formula in the 2027 candidate.
+It uses the 353 shared codes whose comparison actually uses 2026 rules
+and skips profiles that fail the earlier programme's entrance test.
+This is a consistency check on two implementations of the same year.
+It cannot validate shared assumptions about an institution's rules.
+
+The 601 deterministic profiles yield 181,739 comparable scores. Of those,
+181,348 match exactly. The check recalculates each of the other scores
+and fails on any unexplained difference.
+
+| Difference | Count | Expected treatment |
+| --- | ---: | --- |
+| HKU JS6884 | 202 | HKU's current calculator rounds each contribution to cents. The earlier entry formula retains its original precision. |
+| Tung Wah JSST02 through JSST08 | 189 | The entry calculation allows relevant Applied Learning grades. The [published 2026 scores](https://www.jupas.edu.hk/f/page/3669/SSSDP_2026.pdf#page=12) use the academic subjects only. |
+
+Both reports read `build/verification/cohort-2026.json` and display the
+per-programme results when the input fingerprints match. Regenerate the
+reports after running the check.
+
+### Institution comparisons
+
+`npm run audit:calculators:2027` uses archived university examples, published
+requirements and independent reference calculations. The institution
+manuals explain which checks come from which source. Differences with
+older calculators remain explicit. No single run establishes that every
+programme has an independent 2027 institutional example.
+
+## Workbook and publishing
+
+Run `npm run candidate:2027` to regenerate the data, build the workbook,
+recalculate the expanded sample in LibreOffice and test the full site
+including its verified download. See [workbook instructions](../../scripts/excel/WORKBOOK_2027.md)
+for dependencies and diagnostics. The Node-only build works without
+these tools. Without a matching workbook and verification record it omits
+the download and displays an unavailable message at `/excel/`.
+Use `JUPAS_REQUIRE_WORKBOOK=1` when the build must include the workbook.
+The existing 2026 OneDrive embed belongs only to the 2026 build.
+
+Run `npm run prepare:workbook:2027` after verification and include both
+files in `downloads/2027/` in the release. This directory is separate
+from the ignored local build. The GitHub Pages build needs only Node.
+It verifies the workbook contents, data version and scoring code before
+including the download. Only the 2027 site serves this copy.
+
+Follow [versioning](../../VERSIONING.md) for an annual minor release and
+change `admissionCycle` only at the agreed cutover. Pushing to `upstream
+main` publishes the site and requires explicit owner approval. The
+2026 baseline can be recovered with `git archive bf2c668`. A local
+pre-update snapshot is in `Archives/data-snapshots/2026-12-23-pre-2027-bf2c668/`.
+Keep local archives out of published builds.

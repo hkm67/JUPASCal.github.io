@@ -21,8 +21,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;600;700&display=swap" />
 
-    <title>JUPAS Calculator 2026 – DSE Score Calculator | JUPASCal 收生計分器</title>
-    <meta name="description" content="輸入你的 DSE 成績，按每個 JUPAS 課程的計分比重估算分數，並對比全港十間院校往年的收生分數，了解各志願的排位機會。A free, unofficial JUPAS Calculator & DSE score calculator for all Hong Kong university programmes." />
+    <title>JUPAS Calculator {{entryYear}} – DSE Score Calculator | JUPASCal 收生計分器</title>
+    <meta name="description" content="輸入 DSE 成績，按各聯招課程的科目比重估算分數，並與往年收生分數比較。JUPASCal is a free, unofficial HKDSE score calculator for JUPAS programmes, including SSSDP." />
     <meta name="keywords" content="JUPAS, JUPAS計分, JUPAS收生分數, JUPAS計算機, DSE計算, DSE分數計算, 大學收生分數, JUPAS calculator, DSE score calculator, Hong Kong university admission" />
     <meta name="author" content="JUPASCal" />
     <meta name="robots" content="index, follow" />
@@ -31,10 +31,10 @@
     <!-- Open Graph (used by share-link previews on WhatsApp / Facebook / etc.) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JUPASCal" />
-    <meta property="og:title" content="JUPAS Calculator 2026 – JUPASCal 收生計分器" />
+    <meta property="og:title" content="JUPAS Calculator {{entryYear}} – JUPASCal 收生計分器" />
     <meta property="og:description" content="輸入 DSE 成績，估算各 JUPAS 課程收生分數並對比往年數據，了解各志願的排位機會。" />
     <meta property="og:url" content="https://jupascal.com/" />
-    <meta property="og:image" content="https://jupascal.com/og-image.png?v=2" />
+    <meta property="og:image" content="https://jupascal.com/og-image.png?v={{entryYear}}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="zh_HK" />
@@ -42,9 +42,9 @@
 
     <!-- Twitter / X card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="JUPAS Calculator 2026 – JUPASCal 收生計分器" />
+    <meta name="twitter:title" content="JUPAS Calculator {{entryYear}} – JUPASCal 收生計分器" />
     <meta name="twitter:description" content="輸入 DSE 成績，估算各 JUPAS 課程收生分數並對比往年數據，了解各志願的排位機會。" />
-    <meta name="twitter:image" content="https://jupascal.com/og-image.png?v=2" />
+    <meta name="twitter:image" content="https://jupascal.com/og-image.png?v={{entryYear}}" />
 
     <!-- Structured data: tells search engines this is a free educational web app -->
     <script type="application/ld+json">
@@ -54,7 +54,7 @@
       "name": "JUPASCal",
       "alternateName": "JUPAS Cal · JUPAS 收生計分器",
       "url": "https://jupascal.com/",
-      "description": "An unofficial JUPAS / DSE admission-score calculator: estimate your score under each programme's own weighting and compare it against recent admission scores across Hong Kong's 10 institutions.",
+      "description": "Estimate your HKDSE score for each JUPAS programme and compare it with available {{cohortYear}} admission scores. JUPASCal is unofficial.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web",
       "browserRequirements": "Requires JavaScript.",
@@ -80,12 +80,12 @@
         {
           "@type": "Question",
           "name": "How does JUPASCal calculate my JUPAS score?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It applies each programme's real subject weighting and Best-5 / Best-6 formula to your DSE grades, using the 2025 scoring logic so your result is comparable to that programme's 2025 lower-quartile, median and upper-quartile admission scores. Eligibility is checked against the 2026 entrance requirements." }
+          "acceptedAnswer": { "@type": "Answer", "text": "It applies programme-specific scoring rules to your DSE grades and compares your score with available {{cohortYear}} admission figures on the same basis. Eligibility is checked against the {{entryYear}} entrance requirements." }
         },
         {
           "@type": "Question",
           "name": "Which universities does JUPASCal cover?",
-          "acceptedAnswer": { "@type": "Answer", "text": "All ten JUPAS institutions: HKU, CUHK, HKUST, PolyU, CityUHK, HKBU, Lingnan University, EdUHK, HKMU and the SSSDP programmes." }
+          "acceptedAnswer": { "@type": "Answer", "text": "JUPASCal covers programmes at HKU, CUHK, HKUST, PolyU, CityUHK, HKBU, Lingnan University, EdUHK and HKMU. It also includes programmes offered through the Study Subsidy Scheme for Designated Professions/Sectors (SSSDP)." }
         },
         {
           "@type": "Question",
@@ -140,15 +140,15 @@
            moment the app mounts, so users see it only briefly while JS loads.
            Keep the copy generic — no hard-coded programme count (project UI-copy rule). -->
       <main id="seo-fallback" style="max-width:680px;margin:0 auto;padding:48px 24px;font-family:'Gelasio',Georgia,serif;line-height:1.65">
-        <h1 style="font-size:1.9rem;margin:0 0 10px">JUPAS Calculator 2026 · JUPAS 收生計分器</h1>
+        <h1 style="font-size:1.9rem;margin:0 0 10px">JUPAS Calculator {{entryYear}} · JUPAS 收生計分器</h1>
         <p class="muted" style="margin:0 0 18px">A free, unofficial JUPAS &amp; HKDSE admission-score calculator for Hong Kong university applicants.</p>
-        <p>Enter your HKDSE grades to estimate your admission score under each JUPAS programme's own subject weighting, and compare it against recent lower-quartile, median and upper-quartile admission scores across all ten institutions — HKU, CUHK, HKUST, PolyU, CityUHK, HKBU, Lingnan University, EdUHK, HKMU and the SSSDP programmes.</p>
-        <p lang="zh-Hant">輸入你的 DSE 成績，按每個 JUPAS 課程的計分比重估算分數，並對比全港十間院校往年（下四分位／中位／上四分位）的收生分數，了解各志願的排位機會。</p>
+        <p>Enter your HKDSE grades to estimate your score under each programme's subject weighting. Compare it with recent admission scores where published.</p>
+        <p lang="zh-Hant">輸入你的 DSE 成績，按各聯招課程的科目比重估算分數，並與院校公布的往年收生分數比較。</p>
         <ul>
-          <li>Every JUPAS degree programme across Hong Kong's 10 institutions</li>
-          <li>Each programme's real subject weighting and Best-5 / Best-6 scoring formula</li>
-          <li>Compare against 2025 lower-quartile, median and upper-quartile admission scores</li>
-          <li>Eligibility checked against 2026 entrance requirements</li>
+          <li>All JUPAS programmes for {{entryYear}}, including SSSDP programmes</li>
+          <li>Programme-specific subject weights, scoring formulas and entry requirements</li>
+          <li>Compare against {{cohortYear}} lower-quartile, median and upper-quartile admission scores</li>
+          <li>Eligibility checked against {{entryYear}} entrance requirements</li>
           <li>Free · bilingual (English / 中文) · no sign-up</li>
         </ul>
         <p><a href="/p/">Browse every JUPAS programme · 瀏覽所有 JUPAS 課程 →</a></p>

@@ -1,5 +1,6 @@
 """Checks against the archived public collection and deliberate data failures."""
 import unittest
+from unittest.mock import patch
 from types import SimpleNamespace
 
 import pdfplumber
@@ -8,7 +9,7 @@ from bs4 import BeautifulSoup
 from admission_cycle import BASELINE, read
 from collect_jupas_details import statistics
 from review_cycle import benchmark, changes, revised_scores, verify_roster
-from rollover import ARCHIVE, MANIFEST, hashes
+from rollover import ARCHIVE, MANIFEST, SUPPLEMENTS, hashes, verify_institutions
 
 
 class CycleTests(unittest.TestCase):
@@ -21,10 +22,21 @@ class CycleTests(unittest.TestCase):
 
     def test_archived_coverage(self):
         self.assertEqual(hashes(), read(MANIFEST))
+        verify_institutions()
+        self.assertTrue(read(SUPPLEMENTS).keys().isdisjoint(read(MANIFEST)))
         verify_roster(self.roster, self.old, self.details, self.sources)
         self.assertEqual(len(self.roster), 432)
         self.assertEqual(len(self.roster.keys() & self.old.keys()), 417)
         self.assertEqual(len(self.old.keys() - self.roster.keys()), 5)
+
+    def test_changed_independent_references_are_named(self):
+        altered = read(SUPPLEMENTS)
+        del altered["Selection/schedules.json"]
+        altered["HKMU/calculator.json"] = "different"
+        altered["HKUST/new.pdf"] = "new"
+        with patch("rollover.institution_hashes", return_value=altered):
+            with self.assertRaisesRegex(ValueError, "HKMU/calculator.json.*HKUST/new.pdf.*Selection/schedules.json"):
+                verify_institutions()
 
     def test_missing_or_inconsistent_details(self):
         missing = self.details.copy()

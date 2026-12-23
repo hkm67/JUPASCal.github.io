@@ -2809,3 +2809,34 @@
 .retake-source {
   display: inline;
 }
+
+.entry-score {
+  margin: var(--space-3) 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.entry-score summary, .programme-sources summary {
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.entry-score summary strong {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-score p, .programme-sources {
+  margin: 10px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.programme-sources a {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}

@@ -15,5 +15,10 @@
   "conversion": {
     "url": "https://admissions.hkbu.edu.hk/admissions/hkdse.html",
     "text": "Category A: 5**=7, 5*=6, 5=5, 4=4, 3=3, 2=2, 1=1 Category B: Attained with Distinction (II) =4, Attained with Distinction (I) =3 Category C: Exam Year HKDSE Category C Subjects Conversion Scores 7 5.5 4 2.5 1 2025 onwards Japanese N1 N2 N3 - - French, German and Spanish C1, C2 B1, B2 A2 - - Korean Level 6 Level 4, 5 Level 3 - - Urdu A++, A+, A B++ B+, B C, D E 2024 or before French, German, Hindi, Japanese, Spanish, Urdu A B C - -"
+  },
+  "JS2370": {
+    "url": "https://comm.hkbu.edu.hk/en/undergraduate-programmes/admissions/js2370-bachelor-of-communication-hons-in-game-design-and-animation.html",
+    "text": "Category B subjects: related Applied Learning subjects (with “Attained with Distinction (I) or above. Please click here for details.",
+    "link": "https://comm.hkbu.edu.hk/content/dam/comm-assets/document/admissions/comm-apl-2026-entry.pdf"
   }
 }

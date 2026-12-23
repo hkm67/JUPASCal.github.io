@@ -12,11 +12,11 @@
 // specific sections (your-score, pass/fail eligibility) are reframed for a no-user page:
 // the score card prompts you to open the calculator, and eligibility is shown as the
 // programme's REQUIREMENTS. Every CTA deep-links into the app (/?p=<CODE>).
-import { runtime } from "../utils/runtime_data.mjs";
+import { cohort, cycle, outputDir, runtime } from "../utils/runtime_data.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "fs";
 
 const SITE = "https://jupascal.com";
-const OUT = "dist";
+const OUT = outputDir;
 const DATA = runtime.programmes;
 const data = JSON.parse(readFileSync(DATA, "utf8"));
 let DETAILS = {};
@@ -31,7 +31,8 @@ try {
   const re = /"([\w.]+)":\s*\{\s*en:\s*"((?:[^"\\]|\\.)*)"\s*,\s*zh:\s*"((?:[^"\\]|\\.)*)"\s*\}/g;
   let m; while ((m = re.exec(src))) STR[m[1]] = { en: m[2].replace(/\\"/g, '"'), zh: m[3].replace(/\\"/g, '"') };
 } catch {}
-const str = (k) => STR[k] || null;
+const str = (k) => STR[k] ? Object.fromEntries(Object.entries(STR[k]).map(([lang, s]) =>
+  [lang, s.replaceAll("{entryYear}", cycle).replaceAll("{cohortYear}", cohort)])) : null;
 
 const cssFiles = (() => {
   try { return readdirSync(`${OUT}/assets`).filter((x) => x.endsWith(".css")).sort((a, b) => (a.startsWith("index") ? -1 : 1) - (b.startsWith("index") ? -1 : 1)); } catch { return []; }
@@ -133,12 +134,11 @@ const enPart = (label) => { const m = String(label).match(/[A-Za-z].*$/); return
 
 function weightItems(p) {
   const out = [];
-  for (const [k, v] of Object.entries(p.subject_weights_2026 || {})) out.push([shortSubj(k), `x${v}`]);
-  for (const pool of p.best_of_weights_2026 || []) out.push([`best ${pool.count ?? 1} of ${(pool.subjects || []).map(shortSubj).join(" / ")}`, `x${pool.weight}`]);
+  for (const [k, v] of Object.entries(p[`subject_weights_${cycle}`] || {})) out.push([shortSubj(k), `x${v}`]);
+  for (const pool of p[`best_of_weights_${cycle}`] || []) out.push([`best ${pool.count ?? 1} of ${(pool.subjects || []).map(shortSubj).join(" / ")}`, `x${pool.weight}`]);
   return out;
 }
-function requirements(p) {
-  const r = p.min_requirements_2026 || {};
+function requirements(r) {
   const rows = [];
   if (r.chi) rows.push([REQ_ZH.chi, esc(r.chi), null]);
   if (r.eng) rows.push([REQ_ZH.eng, esc(r.eng), null]);
@@ -146,7 +146,7 @@ function requirements(p) {
   if (r.csd) rows.push([REQ_ZH.csd, esc(r.csd), null]);
   for (const key of ["elect1", "elect2"]) {
     const e = r[key];
-    if (e && (e.subjects?.length || e.grade)) rows.push([key === "elect1" ? "選修一 Elective 1" : "選修二 Elective 2", esc(e.grade || "—"), (e.subjects || []).join(" / ") || null]);
+    if (e && (e.subjects?.length || e.grade)) rows.push([key === "elect1" ? "選修一 Elective 1" : "選修二 Elective 2", (e.count > 1 ? `${e.count} × ` : "") + esc(e.grade || "—"), (e.subjects || []).join(" / ") || null]);
   }
   return rows;
 }
@@ -161,13 +161,28 @@ function offerStats(p) {
   return { year, apps: app.Total ?? null, appsBandA: app["Band A"] ?? null, offers: off?.Total ?? null, offersBandA: off?.["Band A"] ?? null, quota: app.Quota ?? off?.Quota ?? p.quota ?? null };
 }
 function basisNote(p) {
+  if (p.score_basis === "cityu_2027_recalculated" || p.score_basis === "eduhk_2027_recalculated") {
+    return { en: "The institution recalculated the 2026 admission scores using its 2027 formula.",
+      zh: "院校按 2027 年計分方法重新計算 2026 年收生分數。" };
+  }
   if (p.score_basis === "cuhk_2026_recalculated") return str("detail.cuhkRecalc.note");
   if (p.score_basis === "cuhk_2026_simulated") return str("detail.cuhkSim.note");
+  if (p.score_basis === "cityu_2026_recalculated") return str("detail.cityuRecalc.note");
+  if (p.score_basis === "eduhk_2026_recalculated") return str("detail.eduhkRecalc.note");
+  if (p.score_basis === "hkbu_2026_simulated") return str("detail.hkbuSim.note");
+  if (cycle === "2026" && p.institution === "HKBU" && !p.comparison_mean_only && p.scores_2025?.score_type === "estimated") {
+    return str("detail.hkbuEst.note");
+  }
+  if (isSimulatedEngineering(p)) return str("detail.hkustSim.note");
   if (p.score_basis === "restructured" && p.restructured_from) {
     const s = str("detail.restructured.note");
     return s ? { en: s.en.replaceAll("{from}", p.restructured_from), zh: s.zh.replaceAll("{from}", p.restructured_from) } : null;
   }
   return null;
+}
+
+function isSimulatedEngineering(p) {
+  return cycle === "2026" && p.institution === "HKUST" && p.faculty === "School of Engineering";
 }
 
 // Per-benchmark "how it's computed" box, for the CUHK estimated/recalculated scores.
@@ -180,7 +195,7 @@ function gradeChips(profile) {
   return GKEY.filter(([k]) => profile[k] != null && profile[k] !== "").map(([k, lab]) => `<li class="estgrade"><span>${lab}</span><b>${esc(profile[k])}</b></li>`).join("");
 }
 function estimateDetail(p) {
-  const sg = p.score_grades_2025, s = p.scores_2025 || {};
+  const sg = p[`score_grades_${cohort}`], s = p[`scores_${cohort}`] || {};
   if (!sg || !p.score_basis) return "";
   const isSim = p.score_basis === "cuhk_2026_simulated";
   const rows = BENCH.map(([key, lab]) => {
@@ -257,7 +272,7 @@ function head(title, desc, canonical, extraLd, extraStyle) {
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(desc)}" />
 <meta property="og:url" content="${canonical}" />
-<meta property="og:image" content="${SITE}/og-image.png?v=2" />
+<meta property="og:image" content="${SITE}/og-image.png?v=${cycle}" />
 <meta property="og:site_name" content="JUPASCal" />
 <meta property="og:locale" content="zh_HK" />
 <meta property="og:locale:alternate" content="en_US" />
@@ -274,7 +289,7 @@ ${THEME_SCRIPT}
 </head>
 <body>
 <header class="app-topbar">
-  <div class="app-topbar-left"><a class="app-brand" href="/" aria-label="JUPASCal 2026">${LOGO}<span class="app-brand-name">JUPASCal <span class="app-brand-year">2026</span></span></a></div>
+  <div class="app-topbar-left"><a class="app-brand" href="/" aria-label="JUPASCal ${cycle}">${LOGO}<span class="app-brand-name">JUPASCal <span class="app-brand-year">${cycle}</span></span></a></div>
   <nav class="app-topbar-actions" aria-label="導覽"><a class="topbar-link" href="/p/">所有課程 · All</a></nav>
 </header>`;
 }
@@ -283,65 +298,86 @@ function programmePage(p, siblings) {
   const code = p.jupas_code;
   const nameEn = p.name_en || code, nameZh = p.name_zh || "", inst = p.institution || "";
   const canonical = `${SITE}/p/${code}/`;
-  const s = p.scores_2025 || {};
+  const raw = p[`scores_${cohort}`] || {};
+  const s = p.comparison_mean_only ? { mean: raw.mean } : raw;
   const med = num(s.median), uq = num(s.uq), lq = num(s.lq);
   const witems = weightItems(p);
-  const reqs = requirements(p);
+  const requirement = p[`min_requirements_${cycle}`];
+  const routes = [requirement, ...(requirement.alternatives || [])].map(requirements);
+  const reqs = routes[0];
   const note = basisNote(p);
   const os = offerStats(p);
-  const formulaTxt = p.formula_2026 || p.formula_2025 || "Best 5 subjects";
+  const formulaTxt = (p.formula_estimated ? "估算 · Estimate — " : "") + (p[`formula_${cycle}`] || p[`formula_${cohort}`] || "Best 5 subjects");
   const plainWeights = witems.map(([k, v]) => `${k} ${v}`).join(", ").replace(/&amp;/g, "&");
 
-  const title = `${inst} ${nameEn}${nameZh ? " " + nameZh : ""} (${code}) · ${instZh(inst)}收生分數與計分方法 2026 | JUPASCal`;
-  const desc = `${instShort(inst)}${nameZh ? nameZh + "（" + code + "）" : nameEn + " (" + code + ")"}｜${instZh(inst)}${med != null ? `：2025 年收生中位數 ${med}分` : ""}、2026 入學要求及計分比重。用 JUPASCal 估算你的 JUPAS 分數。`;
-  const summary = `${inst} ${nameEn} (${code}) is a JUPAS undergraduate programme offered by ${instEn(inst)} (${inst}).`
-    + (med != null ? ` Its 2025 median admission score was ${med}${uq != null && lq != null ? ` (upper quartile ${uq}, lower quartile ${lq})` : ""}.` : "")
-    + ` It is scored on ${formulaTxt}${witems.length ? ` with weighting: ${plainWeights}` : " with equal subject weighting"}.`
-    + (os && os.apps != null ? ` In ${os.year} it received ${os.apps} applications for about ${os.quota ?? "?"} places.` : "");
+  const title = `${inst} ${nameEn}${nameZh ? " " + nameZh : ""} (${code}) · ${instZh(inst)}收生分數與計分方法 ${cycle} | JUPASCal`;
+  const recalculated = p.score_basis?.endsWith("_recalculated");
+  const simulated = p.score_basis?.endsWith("_simulated") || isSimulatedEngineering(p);
+  const qualifier = recalculated ? "recalculated " : simulated ? "simulated " : s.score_type === "estimated" ? "estimated " : "";
+  const qualifierZh = recalculated ? `（按 ${cycle} 年比重重算）` : simulated ? "（模擬）" : qualifier ? "（估算）" : "";
+  const desc = `${instShort(inst)}${nameZh ? nameZh + "（" + code + "）" : nameEn + " (" + code + ")"}｜${cycle} 入學要求及計分比重。${med != null ? `${cohort} 年收生中位數${qualifierZh} ${med} 分。` : ""}用 JUPASCal 估算你的 JUPAS 分數。`;
+  // SSSDP is the subsidy scheme. The programme name identifies its provider.
+  const offered = inst === "SSSDP" ? /^Offered by ([^:]+):\s*(.+)$/.exec(nameEn) : null;
+  if (inst === "SSSDP" && !offered) throw new Error(`Missing SSSDP provider for ${code}`);
+  const provider = offered ? instEn(offered[1]) : instEn(inst);
+  const courseName = offered?.[2] ?? nameEn;
+  const summary = `${provider} offers ${courseName} (${code}) through JUPAS${offered ? " under SSSDP" : ""}.`
+    + (med != null ? ` The ${qualifier}median for the ${cohort} intake was ${med}${uq != null && lq != null ? ` (upper quartile ${uq}, lower quartile ${lq})` : ""}.` : "")
+    + (note ? " " + note.en : "")
+    + ` The ${cycle} scoring formula is ${formulaTxt}${witems.length ? ` with the following subject weights, ${plainWeights}` : ""}.`
+    + (os && os.apps != null ? ` In ${os.year} it received ${os.apps} applications.` : "");
   const zhName = nameZh || nameEn, instP = instShort(inst);
   const faqs = [];
   if (med != null) faqs.push({
-    q: `${code} 2025 年收生分數是多少？ · What was the 2025 admission score for ${code}?`,
-    aZh: `${instP}${zhName}（${code}）2025 年收生中位數為 ${med} 分${uq != null ? `，上四分位 ${uq} 分` : ""}${lq != null ? `，下四分位 ${lq} 分` : ""}。${note ? note.zh : ""}`,
-    aEn: `The 2025 median admission score for ${nameEn} (${code}) at ${inst} was ${med}${uq != null ? `, UQ ${uq}` : ""}${lq != null ? `, LQ ${lq}` : ""}.${note ? " " + note.en : ""}`,
+    q: `${code} ${cohort} 年收生分數是多少？ · What was the ${cohort} admission score for ${code}?`,
+    aZh: `${instP}${zhName}（${code}）${cohort} 年收生中位數${qualifierZh}為 ${med} 分${uq != null ? `，上四分位 ${uq} 分` : ""}${lq != null ? `，下四分位 ${lq} 分` : ""}。${note ? note.zh : ""}`,
+    aEn: `The ${qualifier}median for the ${cohort} intake of ${courseName} (${code}) at ${provider} was ${med}${uq != null ? `, UQ ${uq}` : ""}${lq != null ? `, LQ ${lq}` : ""}.${note ? " " + note.en : ""}`,
   });
-  if (reqs.length) faqs.push({
-    q: `${code} 2026 入學要求？ · Entrance requirements for ${code}?`,
-    aZh: `${instP}${zhName}（${code}）2026 年最低入學要求：${reqs.map(([k, v]) => `${zhPart(k)} ${v}`).join("、")}。`,
-    aEn: `${nameEn} (${code}) requires ${reqs.map(([k, v]) => enPart(k.replace(/&amp;/g, "&")) + " L" + v).join("; ")}.`,
+  if (reqs.length && routes.length === 1 && !p.extra_eligibility) faqs.push({
+    q: `${code} ${cycle} 入學要求？ · Entrance requirements for ${code}?`,
+    aZh: `${instP}${zhName}（${code}）${cycle} 年最低入學要求：${reqs.map(([k, v, subjects]) => `${zhPart(k)} ${v}${subjects ? " (" + subjects + ")" : ""}`).join("、")}。`,
+    aEn: `${courseName} (${code}) requires ${reqs.map(([k, v, subjects]) => enPart(k) + " " + v + (subjects ? " (" + subjects + ")" : "")).join(", ")}.`,
   });
   faqs.push({
     q: `${code} 的分數如何計算？ · How is the ${code} score calculated?`,
-    aZh: `${instP}${zhName}以「${formulaTxt}」計分${witems.length ? `，科目比重：${plainWeights}` : "，各科同等比重（×1）"}。`,
-    aEn: `${nameEn} uses ${formulaTxt}${witems.length ? `, with weightings: ${plainWeights}` : " with equal (x1) subject weighting"}.`,
+    aZh: `${instP}${zhName}以「${formulaTxt}」計分${witems.length ? `，科目比重：${plainWeights}` : ""}。`,
+    aEn: `For ${cycle} entry, ${courseName} uses ${formulaTxt}${witems.length ? `, with weightings: ${plainWeights}` : ""}.`,
   });
 
-  const courseLd = { "@context": "https://schema.org", "@type": "Course", name: nameEn, alternateName: nameZh || undefined, description: summary, url: canonical, inLanguage: ["zh-Hant", "en"], isAccessibleForFree: true, provider: { "@type": "CollegeOrUniversity", name: instEn(inst) } };
+  const courseLd = { "@context": "https://schema.org", "@type": "Course", name: courseName, alternateName: (offered ? nameZh.replace(/^由.+?開辦：/, "") : nameZh) || undefined, description: summary, url: canonical, inLanguage: ["zh-Hant", "en"], provider: { "@type": "CollegeOrUniversity", name: provider } };
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(({ q, aZh, aEn }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: aZh + " " + aEn } })) };
   const crumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "JUPASCal", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "All programmes", item: `${SITE}/p/` }, { "@type": "ListItem", position: 3, name: `${nameEn} (${code})`, item: canonical },
   ] };
-  const extraLd = [courseLd, faqLd, crumbLd].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n");
+  const extraLd = [courseLd, faqLd, crumbLd].map((o) => `<script type="application/ld+json">${JSON.stringify(o).replaceAll("<", "\\u003c")}</script>`).join("\n");
 
   const cards = [];
   if (uq != null) cards.push(`<div class="benchmark-card"><span>上四分位 UQ</span><strong>${uq}</strong></div>`);
   if (med != null) cards.push(`<div class="benchmark-card"><span>中位數 MED</span><strong>${med}</strong></div>`);
   if (lq != null) cards.push(`<div class="benchmark-card"><span>下四分位 LQ</span><strong>${lq}</strong></div>`);
+  if (s.mean != null) cards.push(`<div class="benchmark-card"><span>平均數 Mean</span><strong>${s.mean}</strong></div>`);
 
   const badges = [];
-  // "restructured" isn't a scoring change — it's disclosed via basisNote instead.
-  if (p.year_changes?.weighting_changed || (p.score_basis && p.score_basis !== "restructured")) badges.push(`<span class="status change">2026 計分更新 · Scoring updated</span>`);
+  if (recalculated) badges.push(`<span class="status change">收生分數已重算 · Recalculated benchmark</span>`);
+  else if (simulated) badges.push(`<span class="status warn">模擬收生分數 · Simulated benchmark</span>`);
+  else if (s.score_type === "estimated") badges.push(`<span class="status warn">估算收生分數 · Estimated benchmark</span>`);
+  if (p.entry_score_differs || p.year_changes?.weighting_changed || p.year_changes?.formula_changed) badges.push(`<span class="status change">${cycle} 計分更新 · Scoring updated</span>`);
   if (p.quota) badges.push(`<span class="status neutral">學額 Quota ${esc(p.quota)}</span>`);
+  if (p.quota_shared) badges.push(`<span class="status neutral">共用學額 Shared quota ${p.quota_shared.total} · ${esc(p.quota_shared.codes.join(", "))}</span>`);
+  if (p.quota_hint) badges.push(`<span class="status neutral">預計學額 Indicative intake ${esc(p.quota_hint)}</span>`);
+  if (p.is_new) badges.push(`<span class="status neutral">${cycle} 年新聯招編號 · New JUPAS code for ${cycle}</span>`);
 
-  const reqRows = reqs.map(([k, v, note2]) => `<li class="eligibility-cell"><span class="eligibility-cell-mark" aria-hidden="true">·</span><span class="eligibility-cell-subject">${k}</span><span class="eligibility-cell-have"></span><span class="eligibility-cell-need"><em>要求 Req</em><b>${v}</b></span>${note2 ? `<span class="eligibility-cell-note">${esc(note2)}</span>` : ""}</li>`).join("");
+  const reqRows = routes.map(route => route.map(([k, v, note2]) => `<li class="eligibility-cell"><span class="eligibility-cell-mark" aria-hidden="true">·</span><span class="eligibility-cell-subject">${k}</span><span class="eligibility-cell-have"></span><span class="eligibility-cell-need"><em>要求 Req</em><b>${v}</b></span>${note2 ? `<span class="eligibility-cell-note">${esc(note2)}</span>` : ""}</li>`).join("")).join('<li class="muted">或 · Or</li>');
 
   const weightCloud = witems.length ? `<hr class="weight-divider"><button type="button" class="weight-toggle" aria-expanded="false" data-collapse>比重詳情 · Weightings${CHEV}</button><div class="weight-cloud wt-hidden">${witems.map(([k, v]) => `<span class="weight-item"><span>${k}</span><span>${v}</span></span>`).join("")}</div>` : "";
 
-  const estHtml = estimateDetail(p);
+  const estHtml = cycle === "2026" ? estimateDetail(p) : "";
   const offersHtml = offersCard(p);
   const descBlock = extraInfoCard(p);
 
   const links = [];
+  const source = httpsHref(p.benchmark_source);
+  if (source && cards.length) links.push(`<a class="official-link" href="${esc(source)}" target="_blank" rel="noopener noreferrer"><strong>${cohort} 收生分數 · Admission scores</strong><em>${esc(shortUrl(source))}</em></a>`);
   const jupas = httpsHref(p.jupas_url);
   if (jupas) links.push(`<a class="official-link" href="${esc(jupas)}" target="_blank" rel="nofollow noopener"><strong>官方 JUPAS 頁面 Official page</strong><em>${code} · ${esc(inst)}</em></a>`);
   const site = httpsHref((p.programme_websites || [])[0]);
@@ -363,18 +399,22 @@ function programmePage(p, siblings) {
 
     <section class="score-context">
       <div class="score-context-header" style="cursor:default">
-        <div class="score-context-line"><div class="score-context-score"><em>收生分數 · Admission scores</em><strong>2025</strong></div></div>
+        <div class="score-context-line"><div class="score-context-score"><em>收生分數 · Admission scores</em><strong>${cohort}</strong></div></div>
         <p class="score-context-note">往年取錄學生的分數分佈 · Past admitted students</p>
       </div>
-      ${cards.length ? `<div class="benchmark-grid">${cards.join("")}</div>` : `<p class="muted" style="padding:8px 4px">暫無往年收生分數（多為新課程）。No 2025 benchmark on record.</p>`}
+      ${cards.length ? `<div class="benchmark-grid">${cards.join("")}</div>` : `<p class="muted" style="padding:8px 4px">暫無往年收生分數（多為新課程）。No ${cohort} benchmark on record.</p>`}
     </section>
     ${note ? `<p class="muted benchmark-caveat">${esc(note.zh)}<br><span class="seo-en">${esc(note.en)}</span></p>` : ""}
+    ${p.benchmark_note ? `<p class="muted benchmark-caveat">${esc(p.benchmark_note)}</p>` : ""}
+    ${p.entry_score_differs ? `<p class="muted benchmark-caveat">比較分數採用 ${cohort} 年計分方法。入學分數另按 ${cycle} 年規則計算。<br>Compare with the ${cohort} formula. The calculator also shows the ${cycle} entry score.</p>` : ""}
     ${estHtml}
 
-    ${reqs.length ? `<hr class="grade-section-divider"><section class="eligibility-card formula-card"><div class="eligibility-card-eyebrow"><span>入學要求 · Entrance requirements 2026</span></div><hr class="weight-divider"><div class="eligibility-body desktop-open"><ol class="eligibility-rows">${reqRows}</ol></div></section>` : ""}
+    ${reqs.length ? `<hr class="grade-section-divider"><section class="eligibility-card formula-card"><div class="eligibility-card-eyebrow"><span>入學要求 · Entrance requirements ${cycle}</span></div><hr class="weight-divider"><div class="eligibility-body desktop-open"><ol class="eligibility-rows">${reqRows}</ol></div></section>` : ""}
 
-    <hr class="grade-section-divider"><section><div class="formula-year-grid"><div class="formula-card"><span>計分方法 · Scoring 2026</span><p class="formula-text">${esc(formulaTxt)}</p><small>${witems.length ? "另有科目加權（見下方）· Some subjects carry extra weight (see below)" : "各科同等比重（×1）· Equal subject weighting (×1)"}</small>${weightCloud}</div></div></section>
+    <hr class="grade-section-divider"><section><div class="formula-year-grid"><div class="formula-card"><span>計分方法 · Scoring ${cycle}</span><p class="formula-text">${esc(formulaTxt)}</p><small>${witems.length ? "另有科目加權（見下方）· Some subjects carry extra weight (see below)" : "以課程計分方法為準 · Follow the programme formula above"}</small>${weightCloud}</div></div></section>
 
+    ${requirement.conditional_remarks ? `<p class="muted">${esc(requirement.conditional_remarks)}</p>` : ""}
+    ${(p.review_flags || []).map(flag => `<p class="muted">${esc(flag)}</p>`).join("")}
     ${offersHtml}
     ${descBlock}
 
@@ -409,10 +449,10 @@ function indexPage(byInst) {
     .rel-by-code a{display:flex;gap:2px 10px;align-items:baseline;flex-wrap:wrap}
     .rel-by-code .rel-code{margin:0;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;min-width:4.6em;flex:0 0 auto}
     .rel-by-code .rel-zh{order:2}.rel-by-code .rel-en{order:3;margin-left:0}</style>`;
-  return head("所有 JUPAS 課程 2026 — 收生分數及計分方法 | JUPASCal", "瀏覽全港十間院校所有 JUPAS 課程的 2025 年收生分數、計分比重及 2026 入學要求。Browse every JUPAS programme across Hong Kong's 10 institutions.", canonical, "", extra)
+  return head(`所有 JUPAS 課程 ${cycle} — 收生分數及計分方法 | JUPASCal`, `瀏覽各聯招課程的 ${cohort} 年收生分數、計分比重及 ${cycle} 入學要求。Browse all JUPAS programmes, including SSSDP.`, canonical, "", extra)
     + `<main class="app-shell layout-mobile detail-static"><aside class="panel detail-panel">
-    <div class="detail-header"><div class="detail-header-main"><div class="detail-header-text"><p class="eyebrow">所有課程 · All programmes</p><div class="detail-name"><h2>所有 JUPAS 課程</h2><p class="zh-name">Every JUPAS programme (2026)</p></div></div></div></div>
-    <p class="seo-lede">全港十間院校所有 JUPAS 課程。選擇課程查看收生分數、計分比重及入學要求。</p>
+    <div class="detail-header"><div class="detail-header-main"><div class="detail-header-text"><p class="eyebrow">所有課程 · All programmes</p><div class="detail-name"><h2>所有 JUPAS 課程</h2><p class="zh-name">Every JUPAS programme (${cycle})</p></div></div></div></div>
+    <p class="seo-lede">選擇聯招課程（包括 SSSDP 課程）查看收生分數、計分比重及入學要求。</p>
     <div class="seo-cta"><a class="stepper-next-btn" href="/">開啟計算機 · Open the calculator →</a></div>
     ${sections}
   </aside></main>

@@ -4,7 +4,8 @@ import { availableParallelism } from "node:os";
 import { mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { cycle, runtime } from "./utils/runtime_data.mjs";
+import { cycle, runtime, verificationDir } from "./utils/runtime_data.mjs";
+import { auditFingerprint } from "./utils/scoring_inputs.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const presets = {
@@ -68,7 +69,9 @@ async function main() {
   const concurrency = Number(process.env.JUPAS_WORKERS ?? Math.min(8, availableParallelism()));
   if (!Number.isSafeInteger(concurrency) || concurrency < 1) throw new Error("JUPAS_WORKERS must be a positive integer");
   const codes = read(resolve(root, runtime.programmes)).map(p => p.jupas_code);
-  const dir = resolve(root, "build/verification", suite);
+  const fingerprint = auditFingerprint(cycle, "profiles");
+  const version = readFileSync(resolve(root, runtime.version), "utf8").trim();
+  const dir = resolve(root, verificationDir, suite);
   mkdirSync(dir, { recursive: true });
   const run = mkdtempSync(join(dir, "run-"));
   const batch = seeds.slice(0, size);
@@ -93,11 +96,16 @@ async function main() {
   }
   console.log(`${suite}: ${size} seeds × ${count} profiles × ${codes.length} programmes. Reports in ${run}`);
   await Promise.all(Array.from({ length: Math.min(size, concurrency) }, worker));
+  if (reports.some(r => r.version !== version || r.cycle !== cycle || r.fingerprint !== fingerprint) ||
+      auditFingerprint(cycle, "profiles") !== fingerprint ||
+      readFileSync(resolve(root, runtime.version), "utf8").trim() !== version) {
+    throw new Error("The dataset, scorer or test inputs changed during verification. Rerun the suite.");
+  }
   const summary = aggregate(reports, codes, batch, count);
   const pass = !failed.length && !summary.differences && !summary.gaps.length;
   const output = join(dir, "summary.json");
   const temp = join(run, "summary.tmp");
-  writeFileSync(temp, JSON.stringify({ suite, pass, failed, ...summary }, null, 2) + "\n");
+  writeFileSync(temp, JSON.stringify({ suite, version, fingerprint, pass, failed, ...summary }, null, 2) + "\n");
   renameSync(temp, output);
   console.log(`${pass ? "PASS" : "FAIL"} ${summary.pairs} pairs, ${summary.differences} order differences, ${summary.gaps.length} eligibility gaps`);
   console.log(output);

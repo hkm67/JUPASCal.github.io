@@ -142,7 +142,7 @@ export function AppHeader({
             <path fill="#c2922e" d="M293,123 299,126 299,162 291,164 292,124Z"/>
           </svg>
           <span className="app-brand-name">
-            JUPASCal <span className="app-brand-year">2026</span>
+            JUPASCal <span className="app-brand-year">{__ADMISSION_CYCLE__}</span>
           </span>
         </a>
       </div>

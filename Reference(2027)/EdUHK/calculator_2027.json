@@ -1,0 +1,363 @@
+{
+  "source": "https://pappl.eduhk.hk/score-calculator/",
+  "retrieved": "2026-12-23",
+  "cases": [
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "1",
+        "Citizenship and Social Development": "A",
+        "Japanese: Japanese-Language Proficiency Test": "N1",
+        "German: Goethe-Certificate": "C2"
+      },
+      "total": null
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "1",
+        "Citizenship and Social Development": "A",
+        "Japanese: Japanese-Language Proficiency Test": "N1",
+        "German: Goethe-Certificate": "C2",
+        "Spanish: Diploma of Spanish as a Foreign Language": "C2",
+        "French: Advanced Diploma of French Language Studies / Diploma of French Language Studies": "C2"
+      },
+      "total": null
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "1",
+        "Citizenship and Social Development": "A",
+        "History": "2",
+        "Japanese: Japanese-Language Proficiency Test": "N1"
+      },
+      "total": 16.0
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "1",
+        "Citizenship and Social Development": "A",
+        "History": "2",
+        "Japanese: Japanese-Language Proficiency Test": "N1",
+        "German: Goethe-Certificate": "C2"
+      },
+      "total": 16.0
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "1",
+        "Citizenship and Social Development": "A",
+        "History": "2",
+        "Japanese: Japanese-Language Proficiency Test": "N1",
+        "German: Goethe-Certificate": "C2",
+        "Spanish: Diploma of Spanish as a Foreign Language": "C2"
+      },
+      "total": 16.0
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "1",
+        "Citizenship and Social Development": "A",
+        "Child Care and Development": "Attained with Distinction (II)",
+        "Child Care and Education": "Attained with Distinction (II)"
+      },
+      "total": 19.0
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "1",
+        "Citizenship and Social Development": "A",
+        "History": "2",
+        "Child Care and Development": "Attained with Distinction (II)",
+        "Child Care and Education": "Attained with Distinction (II)"
+      },
+      "total": 20.0
+    },
+    {
+      "code": "JS8651",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "Japanese: Japanese-Language Proficiency Test": "N1",
+        "German: Goethe-Certificate": "C2"
+      },
+      "total": null
+    },
+    {
+      "code": "JS8651",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "Japanese: Japanese-Language Proficiency Test": "N1",
+        "German: Goethe-Certificate": "C2",
+        "Spanish: Diploma of Spanish as a Foreign Language": "C2",
+        "French: Advanced Diploma of French Language Studies / Diploma of French Language Studies": "C2"
+      },
+      "total": null
+    },
+    {
+      "code": "JS8651",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "History": "2",
+        "Japanese: Japanese-Language Proficiency Test": "N1"
+      },
+      "total": 17.0
+    },
+    {
+      "code": "JS8651",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "History": "2",
+        "Japanese: Japanese-Language Proficiency Test": "N1",
+        "German: Goethe-Certificate": "C2"
+      },
+      "total": 17.0
+    },
+    {
+      "code": "JS8651",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "History": "2",
+        "Japanese: Japanese-Language Proficiency Test": "N1",
+        "German: Goethe-Certificate": "C2",
+        "Spanish: Diploma of Spanish as a Foreign Language": "C2"
+      },
+      "total": 17.0
+    },
+    {
+      "code": "JS8651",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "Child Care and Development": "Attained with Distinction (II)",
+        "Child Care and Education": "Attained with Distinction (II)"
+      },
+      "total": null
+    },
+    {
+      "code": "JS8651",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "History": "2",
+        "Child Care and Development": "Attained with Distinction (II)",
+        "Child Care and Education": "Attained with Distinction (II)"
+      },
+      "total": 14.0
+    },
+    {
+      "code": "JS8012",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "Geography": "4",
+        "Physics": "4"
+      },
+      "total": 20.5
+    },
+    {
+      "code": "JS8702",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "Physics": "4",
+        "Biology": "4"
+      },
+      "total": 21.6
+    },
+    {
+      "code": "JS8702",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "Integrated Science": "3",
+        "History": "2"
+      },
+      "total": 13.8
+    },
+    {
+      "code": "JS8714",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "Integrated Science": "3",
+        "History": "2"
+      },
+      "total": null
+    },
+    {
+      "code": "JS8007",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "Economics": "4",
+        "AI in Business": "Attained with Distinction (II)"
+      },
+      "total": 18.0
+    },
+    {
+      "code": "JS8013",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "History": "4",
+        "Child Care and Development": "Attained with Distinction (II)"
+      },
+      "total": 18.0
+    },
+    {
+      "code": "JS8714",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "3",
+        "Mathematics (Compulsory Part)": "3",
+        "Citizenship and Social Development": "A",
+        "Integrated Science": "3",
+        "History": "2"
+      },
+      "total": 17.0
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "History": "2"
+      },
+      "total": 11.0
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "U",
+        "History": "2"
+      },
+      "total": null
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "U",
+        "History": "2",
+        "Biology": "2"
+      },
+      "total": 12.0
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "1",
+        "Citizenship and Social Development": "U",
+        "History": "2",
+        "Biology": "2",
+        "Chemistry": "2"
+      },
+      "total": 12.0
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "2",
+        "English Language": "2",
+        "Mathematics (Compulsory Part)": "2",
+        "Citizenship and Social Development": "A",
+        "Biology": "4"
+      },
+      "total": 13.0
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "4",
+        "Mathematics (Compulsory Part)": "5",
+        "Citizenship and Social Development": "A",
+        "Biology": "4"
+      },
+      "total": 20.5
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "4",
+        "Mathematics (Compulsory Part)": "5",
+        "Citizenship and Social Development": "A",
+        "Biology": "4",
+        "History": "1"
+      },
+      "total": 20.5
+    },
+    {
+      "code": "JS8507",
+      "grades": {
+        "Chinese Language": "3",
+        "English Language": "4",
+        "Mathematics (Compulsory Part)": "5",
+        "Citizenship and Social Development": "A",
+        "Biology": "4",
+        "History": "2"
+      },
+      "total": 21.5
+    }
+  ]
+}

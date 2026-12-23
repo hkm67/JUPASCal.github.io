@@ -9,8 +9,9 @@ import { SUBJECTS } from "../lib/strings";
 import { describeFormula } from "../lib/formulaText";
 import { programmeConsideration } from "../lib/retake";
 import { getBandOfferStats } from "../lib/offers";
-import { scoringBasisYear } from "../lib/scoreBasis";
-import { getSelection, selectionTypeKey, selectionTimingKey, selectionSalienceKey, translateSelectionText } from "../lib/selection";
+import { benchmarks, cohortYear, entryYear, entryPolicy, entryRequirements, scoringBasisYear } from "../lib/scoreBasis";
+import { getSelection, selectionTypeKey, selectionTimingKey, selectionSalienceKey } from "../lib/selection";
+import { localizeSelectionNote, localizeSelectionText } from "../lib/selectionNotesI18n";
 import { loadProgrammeDetails, type DescBlock, type ProgrammeDetail } from "../lib/programmeDetails";
 import { localizeElectiveNote, localizeAdmissionNote } from "../lib/requirementI18n";
 import type { CalculationResult, CandidateScore, EligibilityDetail, HkustFormulaStep, OfferStatistic, Programme, ProgrammeResult, YearChanges } from "../types/jupas";
@@ -123,7 +124,7 @@ function safeHref(url: string | null | undefined): string | undefined {
 // benchmark's nature. Scoped by the existing institution + faculty data fields
 // (not a hardcoded code list) so new/renamed Engineering programmes are covered.
 function isHkustSimulatedScore(programme: Programme): boolean {
-  return programme.institution === "HKUST" && programme.faculty === "School of Engineering";
+  return entryYear(programme) === "2026" && programme.institution === "HKUST" && programme.faculty === "School of Engineering";
 }
 
 const HKUST_JUPAS_URL = "https://join.hkust.edu.hk/admissions/jupas";
@@ -144,11 +145,11 @@ const EDUHK_JUPAS_URL = "https://www.apply.eduhk.hk/ug/jupas";
 // mirrored onto the 2026 basis (CityU recalculated / HKBU simulated) — shown
 // under the scoring-logic card so the "2025" facts stay visible and never
 // contradict the year-change pill. Null when the programme isn't mirrored.
-function official2025Line(programme: Programme, t: Translate, lang: Lang): string | null {
-  const weights = programme.subject_weights_2025_official;
+function officialWeightLine(programme: Programme, t: Translate, lang: Lang): string | null {
+  const weights = programme[`subject_weights_${cohortYear(programme)}_official`];
   if (weights == null) return null;
   const parts = Object.entries(weights).map(([subject, w]) => `${localizedShortSubject(subject, lang)} ×${w}`);
-  for (const pool of programme.best_of_weights_2025_official ?? []) {
+  for (const pool of programme[`best_of_weights_${cohortYear(programme)}_official`] ?? []) {
     parts.push(
       `${t("detail.bestOf", { count: pool.count, subjects: pool.subjects.map((s) => localizedShortSubject(s, lang)).join("/") })} ×${pool.weight}`
     );
@@ -369,23 +370,30 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
 
   const { programme, calculation, eligibility } = result;
   const selection = getSelection(programme);
-  const preferredSubjects = preferredSubjectsDisplay(programme.min_requirements_2026?.conditional_remarks, lang);
+  const scores = benchmarks(programme);
+  const cohort = cohortYear(programme);
+  const entry = entryYear(programme);
+  const newProgramme = isNewProgramme(result);
+  const policy = entryPolicy(programme);
+  const legacy = result.hasLiberalStudies ? policy.liberal_studies : undefined;
+  const previous = programme.predecessor_reference;
+  const preferredSubjects = preferredSubjectsDisplay(entryRequirements(programme).conditional_remarks, lang);
   const admissionNotesList = admissionNotes(programme, !!preferredSubjects);
   // Standardized, bilingual formula descriptions (generated from the structured
   // model; raw wording kept as a muted "Official:" line — see describeFormula).
-  const formula2025 = describeFormula(programme, "2025", lang, t);
-  const formula2026 = describeFormula(programme, "2026", lang, t);
+  const referenceFormula = describeFormula(programme, cohort, lang, t);
+  const entryFormula = describeFormula(programme, entry, lang, t);
   // Which weighting the score actually runs on. Programmes whose benchmarks
   // are already on the 2026 basis (CityU recalculated, HKBU simulated, CUHK
   // recalc/sim, HKUST Engineering) score with the 2026 weighting, and every
   // year label below must say so instead of claiming "2025".
   const basisYear = scoringBasisYear(programme);
   const changesNote =
-    basisYear === "2025"
+    basisYear === cohort
       ? t("detail.changes.note")
       : (programme.score_basis ?? "").endsWith("recalculated")
         ? t("detail.changes.noteRecalc", {
-            inst: programme.institution === "CityUHK" ? (lang === "zh" ? "城大" : "CityU") : lang === "zh" ? "中大" : "CUHK",
+            inst: institutionLabel(programme.institution),
           })
         : t("detail.changes.noteSimulated");
 
@@ -419,12 +427,12 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
                 <span className="programme-menu-code"><span className={isSuggested(r.programme.jupas_code) ? "selected-slot-badge is-preview" : "selected-slot-badge"}>{isSuggested(r.programme.jupas_code) ? "★" : prioritySlot(i)}</span>{r.programme.jupas_code}</span>
                 <span className="programme-menu-name">{pickName(r.programme, lang)}</span>
                 <span className="programme-menu-bottom">
-                  <b className="programme-menu-score-value">{r.calculation.totalScore.toFixed(2)}</b>
+                  <b className="programme-menu-score-value">{r.calculation.incomplete ? "—" : r.calculation.totalScore.toFixed(2)}</b>
                   <span className="programme-menu-tags">
                     <span className={r.eligibility.eligible ? "status pass mini" : "status fail mini"}>
                       {r.eligibility.eligible ? t("detail.eligible") : t("detail.ineligible")}
                     </span>
-                    <span className={`band mini ${r.band}`}>{t(bandLabelKey(r.band))}</span>
+                    <span className={`band mini ${r.band}`}>{t(bandLabelKey(r.band, r))}</span>
                   </span>
                 </span>
               </button>
@@ -513,10 +521,11 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
           </div>
           <div className="detail-badges">
             <span className={eligibility.eligible ? "status pass" : "status fail"}>{eligibility.eligible ? t("detail.eligible") : t("detail.reqNotMet")}</span>
-            {isNewProgramme(result) ? (
-              <span className="status new">{t("detail.newProgramme")}</span>
-            ) : (
-              <span className={`band ${result.band}`}>{t(bandLabelKey(result.band))}</span>
+            {newProgramme && (
+              <span className="status new">{t(programme.is_new ? "detail.newCode" : "detail.newProgramme")}</span>
+            )}
+            {(!newProgramme || result.hasScoreData) && (
+              <span className={`band ${result.band}`}>{t(bandLabelKey(result.band, result))}</span>
             )}
             {programme.quota_shared && programme.quota_shared.codes.length > 1 ? (
               <span className="status neutral" title={programme.quota_shared.codes.join(", ")}>
@@ -525,7 +534,7 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
             ) : programme.quota ? (
               <span className="status neutral">{t("detail.quota", { n: programme.quota })}</span>
             ) : null}
-            {programme.scores_2025?.score_type === "estimated" ? <span className="status warn">{t("detail.estimatedBenchmark")}</span> : null}
+            {scores.score_type === "estimated" ? <span className="status warn">{t("detail.estimatedBenchmark")}</span> : null}
             {programme.year_changes?.weighting_changed ? <span className="status change">{t("detail.pill.weightingChanged")}</span> : null}
             {programme.year_changes?.formula_changed ? <span className="status change">{t("detail.pill.formulaChanged")}</span> : null}
           </div>
@@ -576,13 +585,13 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
           >
             <div className="score-context-line">
               <div className="score-context-score">
-                <em>{t("detail.yourScore")}</em>
-                <strong>{calculation.totalScore.toFixed(2)}</strong>
+                <em>{result.entryCalculation ? t("detail.comparisonScore", { year: cohort }) : t("detail.yourScore")}</em>
+                <strong>{calculation.incomplete ? "—" : calculation.totalScore.toFixed(2)}</strong>
               </div>
-              <span className={`band ${result.band}`}>{t(bandLabelKey(result.band))}</span>
+              <span className={`band ${result.band}`}>{t(bandLabelKey(result.band, result))}</span>
             </div>
             <p className="score-context-note">
-              {isNewProgramme(result) || !result.hasScoreData
+              {calculation.incomplete ? t("detail.incomplete") : !result.hasScoreData
                 ? t("detail.noData2025")
                 : t("detail.calcBasis", { year: basisYear })}
               <span className="score-context-tap">
@@ -595,13 +604,24 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
             {auditOpen ? (
               <AuditRows
                 candidates={calculation.allCandidates}
-                formula={formula2025.text || formula2026.text || null}
+                formula={result.hasScoreData && basisYear === cohort ? referenceFormula.text : entryFormula.text}
                 basisYear={basisYear}
                 t={t}
                 lang={lang}
               />
             ) : null}
           </div>
+          {result.entryCalculation ? (
+            <details className="entry-score">
+              <summary>
+                <span>{t("detail.entryScore")}</span>
+                <strong>{result.entryCalculation.totalScore.toFixed(2)}</strong>
+              </summary>
+              <p>{t("detail.entryScoreNote")}</p>
+              <AuditRows candidates={result.entryCalculation.allCandidates} formula={entryFormula.text}
+                basisYear={entry} t={t} lang={lang} />
+            </details>
+          ) : null}
           {calculation.recognizedApL?.length ? (
             <p className="apl-advisory-note">
               {t("detail.aplAdvisoryPre")}
@@ -609,14 +629,14 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
               {t("detail.aplAdvisoryPost")}
             </p>
           ) : null}
-          <RetakeDetailNote programme={programme} penalty={calculation.retakePenalty} isRetaker={isRetaker} t={t} lang={lang} />
+          <RetakeDetailNote programme={policy} penalty={calculation.retakePenalty} isRetaker={isRetaker} t={t} lang={lang} />
           {(() => {
             // The institution's published 2025 admission scores (LQ/Median/UQ) are
             // ALWAYS shown — they exist regardless of whether the student has entered
             // grades. The delta vs the student's own score is overlaid only once there
             // IS a score (i.e. a matching comparison). Only a genuinely score-less
             // programme falls through to the "no benchmark" line.
-            const sc = programme.scores_2025 || {};
+            const sc = scores;
             const refKeys: string[] = ["uq", "median", "lq", "mean"];
             if (sc.median == null && sc.mean == null && sc.expected_score != null) refKeys.push("expected_score");
             const cmpByKey = new Map(result.comparisons.map((c) => [c.key as string, c]));
@@ -653,6 +673,23 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
               </div>
             );
           })()}
+          {entry === "2027" && result.hasScoreData && basisYear === entry ? (
+            <p className="simulated-scores-note">{t("detail.recalculated", { inst: institutionLabel(programme.institution) })}</p>
+          ) : null}
+          {programme.benchmark_note ? <p className="muted benchmark-caveat">{localizeAdmissionNote(programme.benchmark_note, lang)}</p> : null}
+          {programme.comparison_mean_only && programme.scores_2025 && (
+            <p className="muted benchmark-caveat">
+              {t(programme.scores_2025.score_type === "estimated" ? "detail.meanOnlyEstimate" : "detail.meanOnly", {
+                lq: String(programme.scores_2025.lq), median: String(programme.scores_2025.median),
+              })}
+            </p>
+          )}
+          {previous ? (
+            <p className="simulated-scores-note">
+              {t("detail.predecessor", { code: previous.code, score: previous.scores.mean ?? "—" })}{" "}
+              <a href={safeHref(previous.source)} target="_blank" rel="noopener noreferrer">{previous.code} ↗</a>
+            </p>
+          ) : null}
           {isHkustSimulatedScore(programme) ? (
             <div className="simulated-scores-note">
               <p>{t("detail.hkustSim.note")}</p>
@@ -706,7 +743,7 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
               </a>
             </div>
           ) : null}
-          {programme.institution === "HKBU" && programme.scores_2025?.score_type === "estimated" ? (
+          {programme.institution === "HKBU" && scores.score_type === "estimated" ? (
             <div className="simulated-scores-note">
               <p>{t(programme.score_basis === "hkbu_2026_simulated" ? "detail.hkbuSim.note" : "detail.hkbuEst.note")}</p>
               <p className="simulated-scores-formula">{t("detail.hkbuEst.method")}</p>
@@ -750,7 +787,7 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
           {programme.score_basis === "restructured" && programme.restructured_from ? (
             <p className="warning">{t("detail.restructured.note", { from: programme.restructured_from })}</p>
           ) : null}
-          {typeof programme.scores_2025?.lq === "number" && typeof programme.scores_2025?.median === "number" && programme.scores_2025.lq > programme.scores_2025.median ? (
+          {typeof scores.lq === "number" && typeof scores.median === "number" && scores.lq > scores.median ? (
             <p className="muted benchmark-caveat">{t("detail.lqCaveat")}</p>
           ) : null}
         </section>
@@ -768,6 +805,15 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
           lang={lang}
         />
 
+        {legacy && (
+          <p className="muted legacy-policy">
+            {legacy.accepts_for_csd ? t("detail.lsAccepted", { grade: legacy.min_grade }) : t("detail.lsNo")}{" "}
+            {legacy.only_if_csd_not_taken && t("detail.lsRestricted")}{" "}
+            {t(legacy.score_as_csd ? "detail.lsAsCsd" : legacy.counts_for_score ? "detail.lsScored" : "detail.lsUnscored")}{" "}
+            {legacy.review_required && t("detail.lsReview")}{" "}
+            <a href={safeHref(legacy.source)} target="_blank" rel="noopener noreferrer">{t("detail.selection.source")} ↗</a>
+          </p>
+        )}
         {preferredSubjects ? (
           <section className="detail-preferred formula-card">
             <span>{t("detail.preferred")}</span>
@@ -789,10 +835,24 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
           </section>
         ) : null}
 
-        {selection.items.length > 0 ? (
+        {(programme.review_flags?.length || programme.quota_hint) ? (
+          <section className="detail-notes formula-card">
+            <span>{t("detail.studyNotes")}</span>
+            <ul className="detail-notes-list">
+              {programme.quota_hint ? <li>{t("detail.quota", { n: lang === "zh" ? programme.quota_hint.replace(/^around /, "約 ") : programme.quota_hint })}</li> : null}
+              {programme.review_flags?.map((note) => <li key={note}>{localizeAdmissionNote(note, lang)}</li>)}
+            </ul>
+          </section>
+        ) : null}
+
+        {selection.items.length > 0 || programme.selection_status ? (
           <section className="detail-selection formula-card">
               <span>{t("detail.selection.heading")}</span>
-              <p className="muted detail-selection-sub">{t("detail.selection.sub")}</p>
+              {selection.items.length > 0 ? <p className="muted detail-selection-sub">{t("detail.selection.sub")}</p> : null}
+              {programme.selection_status === "unpublished" ? <p className="muted">{t("detail.unpublishedSelection")}</p> : null}
+              {programme.selection_status === "review" ? <p className="muted">{t("detail.reviewSelection")}</p> : null}
+              {programme.selection_status === "verified" && !selection.items.length && !programme.selection_notes?.length
+                ? <p className="muted">{t("detail.noSelectionListed")}</p> : null}
               <ul className="detail-selection-list">
                 {selection.items.map((item) => {
                   const timingKey = selectionTimingKey(item.timing);
@@ -810,38 +870,38 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
                           {item.before ? (
                             <div className="structured-row">
                               <em>{t("sel.structured.before")}</em>
-                              <span>{translateSelectionText(item.before, lang)}</span>
+                              <span>{localizeSelectionText(item.before, lang)}</span>
                             </div>
                           ) : null}
                           {item.after ? (
                             <div className="structured-row">
                               <em>{t("sel.structured.after")}</em>
-                              <span>{translateSelectionText(item.after, lang)}</span>
+                              <span>{localizeSelectionText(item.after, lang)}</span>
                             </div>
                           ) : null}
                           {item.date ? (
                             <div className="structured-row">
                               <em>{t("sel.structured.date")}</em>
-                              <span>{translateSelectionText(item.date, lang)}</span>
+                              <span>{localizeSelectionText(item.date, lang)}</span>
                             </div>
                           ) : null}
                           {item.format ? (
                             <div className="structured-row">
                               <em>{t("sel.structured.format")}</em>
-                              <span>{translateSelectionText(item.format, lang)}</span>
+                              <span>{localizeSelectionText(item.format, lang)}</span>
                             </div>
                           ) : null}
                         </div>
                       ) : item.details && item.details.length ? (
                         <ul className="detail-selection-details">
                           {item.details.map((d, i) => (
-                            <li key={i}>{translateSelectionText(d, lang)}</li>
+                            <li key={i}>{localizeSelectionText(d, lang)}</li>
                           ))}
                         </ul>
                       ) : item.when ? (
                         <span className="detail-selection-source">
                           <span>{t("detail.selection.source")}</span>
-                          <q>{translateSelectionText(item.when, lang)}</q>
+                          <q>{localizeSelectionText(item.when, lang)}</q>
                         </span>
                       ) : null}
                       {item.note ? <span className="detail-selection-note muted">{t(item.note)}</span> : null}
@@ -849,6 +909,8 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
                   );
                 })}
               </ul>
+              {programme.selection_notes?.map(note => <p className="detail-selection-note" key={note}>{localizeSelectionNote(note, lang)}</p>)}
+              <EvidenceLinks urls={programme.selection_sources} label={t("detail.selectionSources")} />
           </section>
         ) : null}
 
@@ -857,17 +919,17 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
         <section>
           {programme.year_changes ? <YearChangesPanel yc={programme.year_changes} note={changesNote} t={t} lang={lang} /> : null}
           <div className="formula-year-grid">
-            {isNewProgramme(result) ? null : (
+            {!result.hasScoreData || (entry === "2027" && basisYear === entry) ? null : (
               <FormulaBlock
-                label={basisYear === "2026" ? t("detail.formulaScoringLabel") : t("detail.formula2025Label")}
-                note={basisYear === "2026" ? t("detail.formulaScoringNote") : t("detail.formula2025Note")}
-                extraNote={official2025Line(programme, t, lang)}
-                formula={formula2025.text}
-                rawFormula={formula2025.showOfficial ? formula2025.raw : null}
-                weights={programme.subject_weights_2025 || {}}
-                pools={programme.best_of_weights_2025 || []}
+                label={basisYear === entry ? t("detail.formulaScoringLabel") : t("detail.formula2025Label")}
+                note={basisYear === entry ? t("detail.formulaScoringNote") : t("detail.formula2025Note")}
+                extraNote={officialWeightLine(programme, t, lang)}
+                formula={referenceFormula.text}
+                rawFormula={referenceFormula.showOfficial ? referenceFormula.raw : null}
+                weights={programme[`subject_weights_${cohort}`] || {}}
+                pools={programme[`best_of_weights_${cohort}`] || []}
                 steps={programme.institution === "HKUST" ? programme.hkust_formula_steps : undefined}
-                defaultOpen={basisYear === "2026"}
+                defaultOpen={basisYear === entry}
                 t={t}
                 lang={lang}
               />
@@ -875,15 +937,17 @@ export function DetailPanel({ results, activeCode, reviewRequest, onActiveCodeCh
             <FormulaBlock
               label={t("detail.formula2026Label")}
               note={t("detail.formula2026Note")}
-              formula={formula2026.text}
-              rawFormula={formula2026.showOfficial ? formula2026.raw : null}
-              weights={programme.subject_weights_2026 || {}}
-              pools={programme.best_of_weights_2026 || []}
-              steps={programme.institution === "HKUST" ? programme.hkust_formula_steps : undefined}
+              formula={entryFormula.text}
+              rawFormula={entryFormula.showOfficial ? entryFormula.raw : null}
+              weights={programme[`subject_weights_${entry}`] || {}}
+              pools={programme[`best_of_weights_${entry}`] || []}
+              steps={programme.institution === "HKUST" ? policy.hkust_formula_steps : undefined}
+              extraNote={entry === "2027" && basisYear === entry ? officialWeightLine(programme, t, lang) : null}
               t={t}
               lang={lang}
             />
           </div>
+          <EvidenceLinks urls={programme.evidence} label={t("detail.reviewSources")} />
         </section>
 
         <OffersBlock programme={programme} />
@@ -1020,6 +1084,17 @@ function DescriptionBlocks({ blocks }: { blocks: DescBlock[] }) {
   );
 }
 
+function EvidenceLinks({ urls, label }: { urls?: string[]; label: string }) {
+  const links = [...new Set(urls?.map(safeHref).filter((s): s is string => !!s))];
+  if (!links.length) return null;
+  return (
+    <details className="programme-sources">
+      <summary>{label}</summary>
+      {links.map(url => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{shortenUrl(url)} ↗</a>)}
+    </details>
+  );
+}
+
 function OfficialLinksCard({ programme }: { programme: Programme }) {
   const { t } = useLang();
   const instSite = safeHref((programme.programme_websites || []).find(Boolean));
@@ -1068,7 +1143,7 @@ function shortenUrl(url: string): string {
   }
 }
 
-function AuditRows({ candidates, formula, basisYear, t, lang }: { candidates: CandidateScore[]; formula?: string | null; basisYear: "2025" | "2026"; t: Translate; lang: Lang }) {
+function AuditRows({ candidates, formula, basisYear, t, lang }: { candidates: CandidateScore[]; formula?: string | null; basisYear: "2025" | "2026" | "2027"; t: Translate; lang: Lang }) {
   const sorted = [...candidates].sort(
     (a, b) => Number(b.used) - Number(a.used) || b.weightedScore - a.weightedScore
   );
@@ -1313,8 +1388,8 @@ function EligibilityBlock({
   // The eligibility rows are produced in the data worker (no language context),
   // so their fixed labels/values arrive in English; localize the known set here.
   const ELIG_LABEL: Record<string, string> = {
-    CHI: "elig.chi", ENG: "elig.eng", MATH: "elig.math", CSD: "elig.csd",
-    "Elective 1": "elig.elective1", "Elective 2": "elig.elective2",
+    CHI: "elig.chi", ENG: "elig.eng", MATH: "elig.math", CSD: "elig.csd", LS: "elig.ls",
+    "Single sitting": "detail.singleSitting", "Elective 1": "elig.elective1", "Elective 2": "elig.elective2",
   };
   const eligLabel = (label: string) => (ELIG_LABEL[label] ? t(ELIG_LABEL[label]) : label);
   const eligValue = (v?: string) =>
@@ -1388,10 +1463,11 @@ function isNewProgramme(result: ProgrammeResult): boolean {
   // A programme is "new for 2026" when JUPAS has published it but has no
   // 2025 admissions data on record yet: no Application/Offer rows in
   // offer_statistics, AND no 2025 score figures.
+  if (result.programme.is_new != null) return result.programme.is_new;
   const stats = result.programme.offer_statistics || [];
   const hasHistorical = stats.some((s) => s.Type === "Application" || s.Type === "Offer");
   if (hasHistorical) return false;
-  const s = result.programme.scores_2025 || {};
+  const s = benchmarks(result.programme);
   const anyScore =
     (s as { median?: number | null }).median != null ||
     (s as { lq?: number | null }).lq != null ||

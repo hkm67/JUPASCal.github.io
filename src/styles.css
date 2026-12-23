@@ -135,6 +135,12 @@ button {
    bottom-CENTER with the same horizontal anchor. Vertical offsets
    differ slightly (FAB sits lower, near the action footer) so the
    pill feels less intrusive than the full banner. */
+.filter-notice.plan-notice {
+  top: calc(env(safe-area-inset-top, 0px) + 78px);
+  bottom: auto;
+  z-index: 55;
+}
+
 .preview-banner {
   position: fixed;
   left: 50%;
@@ -456,7 +462,10 @@ button {
   top: calc(100% + 8px);
   right: 0;
   z-index: 60;
-  min-width: 220px;
+  width: min(260px, calc(100vw - 100px));
+  max-height: calc(100vh - 5rem);
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
   padding: 6px;
   background: var(--surface-strong);
   border: 1px solid var(--line);
@@ -491,6 +500,7 @@ button {
   color: var(--ink);
   font-size: 0.88rem;
   font-weight: 500;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background 140ms ease;
 }

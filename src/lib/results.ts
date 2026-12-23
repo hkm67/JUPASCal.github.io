@@ -1,4 +1,6 @@
 import { applyExtraEligibility, calculateScore, checkEligibility } from "./calculator";
+import { benchmarks, entryRequirements, scoringBasisYear } from "./scoreBasis";
+import { LS_SUBJECT } from "./subjects";
 import { hasPostReleaseInterview, hasPreReleaseOnlyInterview } from "./selection";
 import type { BenchmarkBand, BenchmarkComparison, BenchmarkKey, Programme, ProgrammeResult, StudentGrades } from "../types/jupas";
 
@@ -17,18 +19,26 @@ export type Filters = {
 };
 
 export function buildProgrammeResult(programme: Programme, grades: StudentGrades, retakenSubjects: string[] = []): ProgrammeResult {
-  const calculation = calculateScore(grades, programme, hasHistoricalScores(programme) ? "2025" : "2026", retakenSubjects);
+  const year = programme.admission_year === 2027
+    ? scoringBasisYear(programme) : hasHistoricalScores(programme) ? "2025" : "2026";
+  const calculation = calculateScore(grades, programme, year, retakenSubjects);
+  const entryCalculation = programme.admission_year === 2027 && year !== "2027" &&
+    programme.entry_score_differs
+    ? calculateScore(grades, programme, "2027", retakenSubjects) : undefined;
   const eligibility = applyExtraEligibility(
-    checkEligibility(grades, programme.min_requirements_2026, programme),
+    checkEligibility(grades, entryRequirements(programme), programme, retakenSubjects),
     programme,
     grades,
-    calculation.totalScore,
+    entryCalculation?.totalScore ?? calculation.totalScore,
   );
-  const comparisons = buildComparisons(calculation.totalScore, programme);
-  const band = getBenchmarkBand(calculation.totalScore, programme);
+  const comparable = calculation.incomplete ? 0 : calculation.totalScore;
+  const comparisons = buildComparisons(comparable, programme);
+  const band = getBenchmarkBand(comparable, programme);
   return {
     programme,
     calculation,
+    ...(entryCalculation ? { entryCalculation } : {}),
+    ...(programme.liberal_studies && grades[LS_SUBJECT] ? { hasLiberalStudies: true } : {}),
     eligibility,
     comparisons,
     band,
@@ -105,7 +115,7 @@ export type EffectiveBenchmarks = {
 // fallback, shared by the results band, the analysis risk read, and the score
 // scale, so they never disagree.
 export function effectiveBenchmarks(programme: Programme): EffectiveBenchmarks {
-  const s = programme.scores_2025 || {};
+  const s = benchmarks(programme);
   const lq = s.lq ?? null;
   const uq = s.uq ?? null;
   if (s.median != null) return { lq, median: s.median, uq, source: "actual" };
@@ -116,7 +126,7 @@ export function effectiveBenchmarks(programme: Programme): EffectiveBenchmarks {
 
 export function buildComparisons(totalScore: number, programme: Programme): BenchmarkComparison[] {
   const labels: Record<BenchmarkKey, string> = { uq: "UQ", median: "Median", lq: "LQ", mean: "Mean", expected_score: "Expected" };
-  const scores = programme.scores_2025 || {};
+  const scores = benchmarks(programme);
   // expected_score is shown as a benchmark card ONLY when it's the fallback
   // reference (no median and no mean); beside published quartiles it's redundant.
   const keys: BenchmarkKey[] = ["uq", "median", "lq", "mean"];
@@ -155,7 +165,16 @@ export function bandLabel(band: BenchmarkBand) {
 
 // i18n key for a band's long label — feed to `t()` so band captions localize
 // consistently wherever they render (results table/cards, share, analysis).
-export function bandLabelKey(band: BenchmarkBand): string {
+export function bandLabelKey(band: BenchmarkBand, result?: ProgrammeResult): string {
+  if (result) {
+    const { source, lq } = effectiveBenchmarks(result.programme);
+    if (result.calculation.incomplete) return "band.incomplete";
+    if (result.programme.formula_estimated) return "band.estimate";
+    if (band === "above-median" && source === "mean") return "band.aboveMean";
+    if (band === "below-lq" && lq == null) {
+      return source === "mean" ? "band.belowMean" : "band.belowCentral";
+    }
+  }
   return {
     "above-uq": "bandLong.aboveUq",
     "above-median": "bandLong.aboveMed",
@@ -206,7 +225,7 @@ export function formatPercent(value?: number) {
 }
 
 function hasHistoricalScores(programme: Programme) {
-  const scores = programme.scores_2025 || {};
+  const scores = benchmarks(programme);
   return Boolean(scores.uq || scores.median || scores.lq || scores.mean);
 }
 

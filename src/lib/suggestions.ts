@@ -1,5 +1,6 @@
 import { getScoreBand, getSlotRisk, A_SLOT_COUNT, FEW_QUOTA } from "./analysis";
 import { effectiveBenchmarks } from "./results";
+import { entryYear } from "./scoreBasis";
 import type { ProgrammeResult } from "../types/jupas";
 
 // Alternative / safety programme suggestions.
@@ -37,7 +38,7 @@ export type Suggestion = {
   forSlotIndex: number; // that pick's index in the picks array (A1=0, A2=1, A3=2)
   forCode: string; // that pick's JUPAS code
   forSlotRisky: boolean; // is the backed-up pick risky (vs a safe "just in case" pick)?
-  band: "uq" | "med"; // the student's standing on the candidate
+  band: "uq" | "med" | "mean"; // the student's standing on the candidate
   similarity: number; // ranking aid (higher = closer field match)
   sharedFaculty: boolean;
   fewPlaces: boolean;
@@ -154,16 +155,33 @@ function similarityScore(pick: ProgrammeResult, cand: ProgrammeResult): { score:
   return { score, sharedFaculty };
 }
 
-// The label a suggestion carries. `getScoreBand` returns "uq" off a SYNTHETIC
-// UQ when none is published (median + k·spread), which would wrongly read as
-// "Above UQ". Only HKU/CUHK publish a real UQ, so claim "uq" solely when the
-// student clears a REAL published upper quartile above the median; everything
-// else at/above the median is "med" ("Above median") — accurate, not inflated.
-function suggestionBand(cand: ProgrammeResult): "uq" | "med" {
-  const { median, uq } = effectiveBenchmarks(cand.programme);
+// The comfort heuristic sometimes infers a strong-score threshold. Labels
+// must refer to actual published scores, including a standalone mean or UQ.
+function suggestionBand(cand: ProgrammeResult): Suggestion["band"] {
+  const { median, uq, source } = effectiveBenchmarks(cand.programme);
   const total = cand.calculation.totalScore;
+  if (entryYear(cand.programme) === "2027" || cand.programme.comparison_mean_only) {
+    if (uq != null && total >= uq) return "uq";
+    if (source === "mean") return "mean";
+  }
   if (uq != null && median != null && uq > median && total != null && total >= uq) return "uq";
   return "med";
+}
+
+// Programme weights put raw points on different scales. Compare the
+// student's margin over each programme's own published reference instead.
+function margin(result: ProgrammeResult): number {
+  const { median, uq } = effectiveBenchmarks(result.programme);
+  const reference = median ?? uq;
+  return reference && reference > 0 ? (result.calculation.totalScore - reference) / reference : 0;
+}
+
+function suitableBackup(candidate: ProgrammeResult, pick: ProgrammeResult, index: number): boolean {
+  const candidateTier = getSlotRisk(candidate, index);
+  if (!SAFE_TIERS.has(candidateTier)) return false;
+  if (!pick.eligibility.eligible) return true;
+  if (getSlotRisk(pick, index) === "safe" && candidateTier !== "safe") return false;
+  return margin(candidate) >= margin(pick);
 }
 
 // ── Main ───────────────────────────────────────────────────────────────────────
@@ -200,7 +218,7 @@ export function suggestAlternatives(
     if (pickedCodes.has(r.programme.jupas_code)) return false;
     if (!r.eligibility.eligible) return false;
     const band = getScoreBand(r);
-    return band === "uq" || band === "med";
+    return band === "uq" || band === "med" || band === "mean";
   });
 
   // Assign each candidate to the risky slot it BEST backs up: the highest-
@@ -213,8 +231,9 @@ export function suggestAlternatives(
     for (const r of backableA) {
       const { score, sharedFaculty } = similarityScore(r.result, cand);
       if (score < 1) continue; // a single broad word (0.5) isn't enough — needs a real signal
-      // A safety should not be HARDER than the pick it backs up.
-      if (r.median != null && candMedian != null && candMedian > r.median) continue;
+      if (entryYear(cand.programme) === "2027") {
+        if (!suitableBackup(cand, r.result, r.index)) continue;
+      } else if (r.median != null && candMedian != null && candMedian > r.median) continue;
       if (!best || score > best.score) {
         best = { slot: r.slot, index: r.index, code: r.result.programme.jupas_code, score, sharedFaculty, risky: r.risky };
       }
@@ -275,8 +294,9 @@ function compareSuggestions(a: Suggestion, b: Suggestion): number {
   if (bandRank(a) !== bandRank(b)) return bandRank(a) - bandRank(b);
   if (a.similarity !== b.similarity) return b.similarity - a.similarity;
   if (a.fewPlaces !== b.fewPlaces) return a.fewPlaces ? 1 : -1;
-  const am = effectiveBenchmarks(a.result.programme).median ?? 0;
-  const bm = effectiveBenchmarks(b.result.programme).median ?? 0;
+  const current = entryYear(a.result.programme) === "2027";
+  const am = current ? margin(a.result) : effectiveBenchmarks(a.result.programme).median ?? 0;
+  const bm = current ? margin(b.result) : effectiveBenchmarks(b.result.programme).median ?? 0;
   if (am !== bm) return bm - am;
   return a.result.programme.jupas_code.localeCompare(b.result.programme.jupas_code);
 }

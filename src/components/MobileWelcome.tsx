@@ -87,7 +87,7 @@ export function MobileWelcome({ theme, onThemeChange, onStart, onAbout, exiting 
         <div className="welcome-brand">
           <BrandLogo />
           <span className="app-brand-name">
-            JUPASCal <span className="app-brand-year">2026</span>
+            JUPASCal <span className="app-brand-year">{__ADMISSION_CYCLE__}</span>
           </span>
         </div>
 
