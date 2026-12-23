@@ -321,6 +321,21 @@ def extract_requirements():
     return reqs
 
 
+def published_scores_2026(pdf):
+    """Read original 2026 results separately from the 2027 recalculations in Remarks."""
+    for page in pdf.pages:
+        for table in page.extract_tables():
+            for row in table:
+                if not CODE_RE.fullmatch(row[0] or ""):
+                    continue
+                # Merged cells produce 13 or 15 columns. JS8688 also has
+                # padding inside both score cells. Exclude the subject mean.
+                if len(row) not in (13, 15):
+                    raise ValueError(f"{row[0]}: unknown EdUHK layout")
+                lq, median = [float(v) for v in row[4:-5] if v and v.strip()]
+                yield row[0], {"lq": lq, "median": median}
+
+
 # ---------------------------------------------------------------------------
 # Step 3: Merge and save
 # ---------------------------------------------------------------------------

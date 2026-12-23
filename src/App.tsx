@@ -31,8 +31,8 @@ import { slotLabel } from "./lib/slots";
 import type { SlimResult } from "./lib/dataWorker";
 import type { Profile, Programme, ProgrammeResult, StudentGrades } from "./types/jupas";
 
-const DATA_URL = "/data/processed/JUPAS_2026_Unified_Data.json";
-const VERSION_URL = "/data/processed/JUPAS_2026_Unified_Data.version";
+const DATA_URL = `/data/processed/JUPAS_${__ADMISSION_CYCLE__}_Unified_Data.json`;
+const VERSION_URL = `/data/processed/JUPAS_${__ADMISSION_CYCLE__}_Unified_Data.version`;
 
 // Stable empty reference for allResults before the first worker
 // compute lands – a fresh [] each render would defeat downstream memos.
@@ -657,9 +657,7 @@ function CalculatorApp() {
   }
 
   // Tapping a card in the Analysis view jumps straight to that programme's
-  // detail. Step is already 3 (analysis is a Step-3 sub-view), so setStep(3)
-  // is a no-op and the "reset to comparison list" effect won't fire – the
-  // sub-view swaps from analysis to detail and the DetailPanel opens directly.
+  // detail. Back should return to the analysis that opened it.
   // exitShareMode() is a harmless no-op for the in-flow path (share mode is
   // never entered there) but still drops the standalone desktop page.
   function openProgrammeDetail(code: string) {
@@ -777,29 +775,6 @@ function CalculatorApp() {
     if (filters.band !== "above-uq") setUqNoticeDismissed(false);
   }, [filters.band]);
 
-  // Reset the mobile step-3 view to the comparison list every time the
-  // user (re-)enters step 3. Placed here, with the other unconditional
-  // hooks, so it runs on every render – putting it later in the
-  // component body would sit AFTER the early returns for ShareView /
-  // loadError / loading state and trip a hooks-order violation.
-  // Only reset on a real TRANSITION into step 3 (prev step was not 3) — not on
-  // mount. This keeps a refresh that restores step 3 + its detail/analysis
-  // sub-view (INITIAL_NAV) intact, and is StrictMode-safe (the prev ref is
-  // updated each run, so the dev double-invoke sees no transition).
-  const step3ResetPrevRef = useRef<number | null>(null);
-  useEffect(() => {
-    const prev = step3ResetPrevRef.current;
-    step3ResetPrevRef.current = step;
-    if (prev !== null && prev !== 3 && step === 3) {
-      setMobileDetailOpen(false);
-      setAnalysisOpen(false);
-      setDetailFromAnalysis(false);
-    }
-  }, [step]);
-
-  // Reset the "first compare/detail render" guard whenever the user
-  // leaves Step 3 so re-entering plays the step-level slide cleanly
-  // without the inner pane double-animating.
   // Every step (and every Step-3 sub-view: compare / detail / analysis) opens
   // at the top, killing the cross-tab scroll bleed. The scroll container is
   // .app-shell — NOT the window (html/body are overflow:hidden on mobile) — so
@@ -935,8 +910,15 @@ function CalculatorApp() {
     requestAnimationFrame(tryRestore);
   }, [dataLoaded]);
 
+  // Clear the old sub-view on exit. A programme link can enter Step 3
+  // directly in detail mode, and refresh can restore detail or analysis.
   useEffect(() => {
-    if (step !== 3) lastSeenStep3SubRef.current = null;
+    if (step !== 3) {
+      lastSeenStep3SubRef.current = null;
+      setMobileDetailOpen(false);
+      setAnalysisOpen(false);
+      setDetailFromAnalysis(false);
+    }
   }, [step]);
 
   // After each render in Step 3, remember the current sub-view so the next
@@ -979,7 +961,7 @@ function CalculatorApp() {
   // while in share mode or on a foreign/pasted URL so the two never collide.
   function goBackInApp(): boolean {
     if (step === 3 && analysisOpen) { closeAnalysis(); return true; }
-    if (step === 3 && mobileDetailOpen) {
+    if (step === 3 && mobileDetailOpen && pickedCount > 0) {
       if (detailFromAnalysis) {
         setDetailFromAnalysis(false);
         setMobileDetailDirection("backward");
@@ -1060,6 +1042,7 @@ function CalculatorApp() {
       openBrowseDetail(DEEP_LINK_CODE);
     } else {
       setActiveCode(DEEP_LINK_CODE);
+      setDetailFromAnalysis(false);
       setAnalysisOpen(false);
       setMobileDetailOpen(true);
       setStep(3);
@@ -1500,7 +1483,7 @@ function CalculatorApp() {
   const backLabel =
     step === 2 ? t("app.back.editGrades") :
     step === 3 && analysisOpen ? t("app.back.compare") :
-    step === 3 && mobileDetailOpen ? (detailFromAnalysis ? t("app.back.analysis") : t("app.back.compare")) :
+    step === 3 && mobileDetailOpen && pickedCount > 0 ? (detailFromAnalysis ? t("app.back.analysis") : t("app.back.compare")) :
     step === 3 ? t("app.back.programme") :
     null;
 
@@ -1665,12 +1648,9 @@ function CalculatorApp() {
     />
   ) : null;
 
-  // Mobile step-3 content. Default: the comparison list of all picks
-  // with mini bench-bars. Tap a row → open DetailPanel with a back
-  // button that returns here. The "reset on enter" useEffect lives
-  // higher in the component body (above the early returns) so it
-  // doesn't trip a hooks-order violation.
-  const mobileDetailNode = pickedCount > 0
+  // A direct link can preview a programme before the user has any picks.
+  // In that case Back skips the empty comparison and returns to Step 2.
+  const mobileDetailNode = pickedCount > 0 || (mobileDetailOpen && previewResult)
     ? (
       <div
         key={step3SubView}

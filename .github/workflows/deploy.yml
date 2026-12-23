@@ -40,19 +40,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
+      - name: Build and bundle runtime data
         run: npm run build
-
-      - name: Bundle runtime data + CNAME into the published artifact
-        # The app fetches these at runtime relative to index.html, so they must
-        # sit next to it in the deployed site (they are NOT part of the Vite build).
-        run: |
-          mkdir -p dist/data/processed dist/data/raw
-          cp data/processed/JUPAS_2026_Unified_Data.json dist/data/processed/
-          cp data/processed/JUPAS_2026_Unified_Data.version dist/data/processed/
-          cp data/processed/programme_details_2026.json dist/data/processed/
-          cp data/raw/subjects.canonical.json dist/data/raw/
-          cp CNAME dist/CNAME
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

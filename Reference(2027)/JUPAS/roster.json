@@ -1,0 +1,3026 @@
+{
+  "JS1000": {
+    "jupas_code": "JS1000",
+    "name_en": "BSc Computational Finance and Financial Technology (Streams: Computational Finance / Financial Technology)",
+    "name_zh": "理學士(計算金融及金融科技) (專修：計算金融 / 金融科技)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1000",
+    "institution": "CityUHK"
+  },
+  "JS1001": {
+    "jupas_code": "JS1001",
+    "name_en": "BBA Global Business (Features: 3 Exchanges/Joint Bachelor’s Degree Program with Columbia University (US)/Overseas Summer School & Study Tour/Business Consultancy Project/Scholarship and Sponsorship)",
+    "name_zh": "工商管理學士(環球商業) (特點: 三次海外交流 / 美國哥倫比亞大學雙聯學士學位 / 海外暑期及遊學課程 / 商業諮詢課程 / 獎學金及資助)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1001",
+    "institution": "CityUHK"
+  },
+  "JS1002": {
+    "jupas_code": "JS1002",
+    "name_en": "BBA Accountancy (Streams: Professional Accounting / ESG and Tech)",
+    "name_zh": "工商管理學士(會計) (專修: 專業會計 / 環境，社會，治理和科技)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1002",
+    "institution": "CityUHK"
+  },
+  "JS1005": {
+    "jupas_code": "JS1005",
+    "name_en": "BBA Management (Streams: Strategic Innovation and Entrepreneurship/ Human Capital and Leadership/ General Management)",
+    "name_zh": "工商管理學士 (管理學) (專修 : 戰略創新與創業/ 人力資本與領導力/ 綜合管理)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1005",
+    "institution": "CityUHK"
+  },
+  "JS1007": {
+    "jupas_code": "JS1007",
+    "name_en": "BBA Marketing (Streams: Global Marketing / Marketing Analytics)",
+    "name_zh": "工商管理學士(市場學) (專修: 環球市場營銷 / 營銷數據分析)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1007",
+    "institution": "CityUHK"
+  },
+  "JS1012": {
+    "jupas_code": "JS1012",
+    "name_en": "Economics and Finance (Majors: BBA Business Economics / BBA Finance)",
+    "name_zh": "經濟及金融 [主修: 工商管理學士(商業經濟) / 工商管理學士(金融)]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1012",
+    "institution": "CityUHK"
+  },
+  "JS1013": {
+    "jupas_code": "JS1013",
+    "name_en": "BBA Business Economics (Features: Economic Theory / International Economics / Economic and Business Forecasting / Quantitative Analysis)",
+    "name_zh": "工商管理學士(商業經濟) (特點: 經濟理論 / 國際經濟 / 經濟與商業預測 / 定量分析)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1013",
+    "institution": "CityUHK"
+  },
+  "JS1014": {
+    "jupas_code": "JS1014",
+    "name_en": "BBA Finance (Features: Investment Analysis / Financial Markets / Corporate Finance / Risk Management / Trading Room Workshop)",
+    "name_zh": "工商管理學士(金融) (特點: 投資分析 / 金融市場 / 公司金融/ 風險管理 / 交易室工作坊)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1014",
+    "institution": "CityUHK"
+  },
+  "JS1017": {
+    "jupas_code": "JS1017",
+    "name_en": "Intelligent Information Systems [Majors: BBA Global Business Systems Management / BBA Artificial Intelligence in Business]",
+    "name_zh": "智能資訊系統學 [主修: 工商管理學士(環球商業系統管理) 、工商管理學士(商業人工智能)]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1017",
+    "institution": "CityUHK"
+  },
+  "JS1018": {
+    "jupas_code": "JS1018",
+    "name_en": "BBA Global Business Systems Management (Features: Intelligent Technologies / Global Business / Study Exchange)",
+    "name_zh": "工商管理學士(環球商業系統管理) (特點: 智能科技 / 環球商業 / 海外及内地交流)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1018",
+    "institution": "CityUHK"
+  },
+  "JS1019": {
+    "jupas_code": "JS1019",
+    "name_en": "BBA Artificial Intelligence in Business (Streams: Business Intelligence / Information Systems Auditing / Internet Services and Social Networks / Data Informatics)",
+    "name_zh": "工商管理學士 (商業人工智能) (專修: 商務智能 / 信息系統審計 / 互聯網服務及社交網絡 / 數據信息學)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1019",
+    "institution": "CityUHK"
+  },
+  "JS1026": {
+    "jupas_code": "JS1026",
+    "name_en": "BBA Business Decision Analytics (Streams: Decision Analytics / Data Informatics)",
+    "name_zh": "工商管理學士(商業決策分析) (專修: 決策分析學 / 數據信息學)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1026",
+    "institution": "CityUHK"
+  },
+  "JS1027": {
+    "jupas_code": "JS1027",
+    "name_en": "BBA Global Operations Management (Features: Supply Chain Management / Operations Efficiency / Process Improvement / Operations Analytics / Resource Planning)",
+    "name_zh": "工商管理學士(環球營運管理) (特點: 供應鏈管理 / 營運效率 / 流程改善 / 營運分析 / 資源規劃)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1027",
+    "institution": "CityUHK"
+  },
+  "JS1040": {
+    "jupas_code": "JS1040",
+    "name_en": "Creative Arts and Technology Excellence (CREATE) (Options: Creative Media (School-based)/ BA Creative Media / BSc Creative Media / BAS New Media)",
+    "name_zh": "卓越創藝與科技課程 [選項: 創意媒體(校本課程)、 文學士(創意媒體)、理學士(創意媒體)、文理學士(新媒體)]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1040",
+    "institution": "CityUHK"
+  },
+  "JS1041": {
+    "jupas_code": "JS1041",
+    "name_en": "Creative Media (Majors: BA Creative Media / BSc Creative Media / BAS New Media)",
+    "name_zh": "創意媒體 [主修: 文學士(創意媒體) / 理學士(創意媒體) / 文理學士(新媒體)]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1041",
+    "institution": "CityUHK"
+  },
+  "JS1042": {
+    "jupas_code": "JS1042",
+    "name_en": "BA Creative Media (Features: Animation / Cinema & Photography / Critical Theory & Practices / Game & Playable Media / New Media Art / Sound Art)",
+    "name_zh": "文學士(創意媒體) (特點: 動畫 / 電影及攝影 / 批判理論及實踐 / 遊戲及可玩媒體 / 新媒體藝術 / 聲音藝術)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1042",
+    "institution": "CityUHK"
+  },
+  "JS1043": {
+    "jupas_code": "JS1043",
+    "name_en": "BSc Creative Media (Features: Combination of Creative Media and Computer Science Courses / Animation / Games / Installation / Interactivity)",
+    "name_zh": "理學士(創意媒體) (特點: 結合創意媒體及電腦科學課程 / 動畫 / 遊戲 / 裝置藝術 / 互動媒體)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1043",
+    "institution": "CityUHK"
+  },
+  "JS1044": {
+    "jupas_code": "JS1044",
+    "name_en": "BAS New Media (Features: Media Art / Robotics & AI / Art & Technology / Materials & Digital Fabrication)",
+    "name_zh": "文理學士(新媒體) (特點: 媒體藝術 / 機械人學及人工智能 / 藝術及科技 / 物料及數位製造)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1044",
+    "institution": "CityUHK"
+  },
+  "JS1050": {
+    "jupas_code": "JS1050",
+    "name_en": "International Sustainability Programme for Innovation, Research & Entrepreneurship(INSPIRE) (Majors: BEng Energy Science & Engineering/BEng Environmental Science & Engineering +Features: Global Focus)",
+    "name_zh": "環球可持續發展科創課程 [主修: 工學士(能源科學及工程學) / 工學士(環境科學及工程學)＋特點：環球視野]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1050",
+    "institution": "CityUHK"
+  },
+  "JS1051": {
+    "jupas_code": "JS1051",
+    "name_en": "Energy and Environment (Majors: BEng Energy Science and Engineering / BEng Environmental Science and Engineering)",
+    "name_zh": "能源及環境學 [主修: 工學士(能源科學及工程學) / 工學士(環境科學及工程學)]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1051",
+    "institution": "CityUHK"
+  },
+  "JS1052": {
+    "jupas_code": "JS1052",
+    "name_en": "BEng Environmental Science and Engineering and BBA Finance (Double Degree; Features: Environmental, Social & Governance (ESG) / Green Finance / Environmental Technology / Interdisciplinary Education)",
+    "name_zh": "工學士(環境科學及工程學)與工商管理學士(金融)[雙學位；特點：環境、社會和管治 / 綠色金融 / 環保技術 / 跨學科教育]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1052",
+    "institution": "CityUHK"
+  },
+  "JS1053": {
+    "jupas_code": "JS1053",
+    "name_en": "BSc Environment and Sustainable Business (Features: Environmental Science / Business Sustainability / Environmental, Social & Governance (ESG))",
+    "name_zh": "理學士(環境及可持續發展商業) [特點：環境科學 / 商業可持續發展 / 環境、社會和管治]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1053",
+    "institution": "CityUHK"
+  },
+  "JS1061": {
+    "jupas_code": "JS1061",
+    "name_en": "Bachelor of Laws",
+    "name_zh": "法律學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1061",
+    "institution": "CityUHK"
+  },
+  "JS1062": {
+    "jupas_code": "JS1062",
+    "name_en": "Bachelor of Laws and BBA Accountancy (Double Degree)",
+    "name_zh": "法律學學士與工商管理學士(會計) (雙學位)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1062",
+    "institution": "CityUHK"
+  },
+  "JS1063": {
+    "jupas_code": "JS1063",
+    "name_en": "Bachelor of Laws and Bachelor of Science in Computer Science (Stream: Artificial Intelligence) (Double Degree)",
+    "name_zh": "法律學學士與理學士(計算機科學) (專修: 人工智能)(雙學位)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1063",
+    "institution": "CityUHK"
+  },
+  "JS1070": {
+    "jupas_code": "JS1070",
+    "name_en": "AI, Computing and Transformation (ACT) (Features: Free Choice of Major / One-to-One Advisor / Elite Work Placement / Executive Mentor Scheme / Premium Overseas Exchange / Internship Exchange)",
+    "name_zh": "人工智能 ･ 計算 ･ 突破課程(特點: 自由選擇學院專業學科 / 一對一專業導師 / 精英學生實習培訓 / 專業導師指導計劃 / 頂尖海外大學交流)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1070",
+    "institution": "CityUHK"
+  },
+  "JS1071": {
+    "jupas_code": "JS1071",
+    "name_en": "Data Science (Majors: BSc Data Science / BSc Data and Systems Engineering)",
+    "name_zh": "數據科學 [主修：理學士 (數據科學) / 理學士 (數據與系統工程)]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1071",
+    "institution": "CityUHK"
+  },
+  "JS1072": {
+    "jupas_code": "JS1072",
+    "name_en": "BSc Data Science (Features: Data Science / Machine Learning / Data Mining / Big Data Analysis)",
+    "name_zh": "理學士(數據科學) (特點: 數據科學 / 機器學習 / 數據挖掘 / 大數據分析)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1072",
+    "institution": "CityUHK"
+  },
+  "JS1074": {
+    "jupas_code": "JS1074",
+    "name_en": "BSc Data and Systems Engineering (Features: Data Science / FinTech & Decision Analytics / Industrial AI / Smart City)",
+    "name_zh": "理學士(數據與系統工程) (特點: 數據科學 / 金融科技 / 工業人工智能 / 智慧城市)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1074",
+    "institution": "CityUHK"
+  },
+  "JS1102": {
+    "jupas_code": "JS1102",
+    "name_en": "BSocSc International Relations and Global Affairs (Streams: Asian Studies / International Studies / Development Studies)",
+    "name_zh": "社會科學學士(國際關係及全球事務) (專修: 亞洲研究 / 國際研究 / 發展研究)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1102",
+    "institution": "CityUHK"
+  },
+  "JS1103": {
+    "jupas_code": "JS1103",
+    "name_en": "BA Chinese and History (Streams: Chinese / History and Cultural Heritage)",
+    "name_zh": "文學士(中文及歷史) (專修: 中文 / 歷史及文化遺產)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1103",
+    "institution": "CityUHK"
+  },
+  "JS1104": {
+    "jupas_code": "JS1104",
+    "name_en": "BA English (Streams: English and Professional Communication / Language and Literature)",
+    "name_zh": "文學士(英語語言) (專修: 英語及專業傳意 / 語言及文學)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1104",
+    "institution": "CityUHK"
+  },
+  "JS1106": {
+    "jupas_code": "JS1106",
+    "name_en": "Media and Communication (Majors: BA Digital Television and Broadcasting / BA Media and Communication)",
+    "name_zh": "媒體與傳播 [主修: 文學士(數碼電視與廣播) / 文學士(媒體與傳播)]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1106",
+    "institution": "CityUHK"
+  },
+  "JS1108": {
+    "jupas_code": "JS1108",
+    "name_en": "BSocSc Public Affairs and Management (Streams: Public Affairs and Governance / Public Policy and Management)",
+    "name_zh": "社會科學學士(公共事務與管理) (專修: 公共事務與管治 / 公共政策與管理)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1108",
+    "institution": "CityUHK"
+  },
+  "JS1109": {
+    "jupas_code": "JS1109",
+    "name_en": "BA Linguistics and Language Applications (Features: General Linguistics / Computational Linguistics / Corpus Linguistics / Experimental Linguistics / Language Technology and Applications)",
+    "name_zh": "文學士(語言學及語言應用) (特點: 普通語言學 / 計算語言學 / 語料庫語言學 / 實驗語言學 / 語言技術及應用)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1109",
+    "institution": "CityUHK"
+  },
+  "JS1111": {
+    "jupas_code": "JS1111",
+    "name_en": "BSocSc Crime Science (Features: Crime Prevention / Security Practice / Global Policing / Crime Analytics / Cyber and Future Crimes)",
+    "name_zh": "社會科學學士 (犯罪科學) (特點: 犯罪預防 / 安保實務 / 全球警政 / 犯罪分析 / 科網與未來犯罪)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1111",
+    "institution": "CityUHK"
+  },
+  "JS1112": {
+    "jupas_code": "JS1112",
+    "name_en": "BSocSc Psychology (Streams: Health and Development / Mind and Brain)",
+    "name_zh": "社會科學學士(心理學) (專修: 健康與人類發展 / 大腦與認知)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1112",
+    "institution": "CityUHK"
+  },
+  "JS1113": {
+    "jupas_code": "JS1113",
+    "name_en": "BSocSc Social Work (Features: Social Engagement and Concern for People’s Health and Well-Being / Human Diversities and Sustainability / People-in-Environment Interventions)",
+    "name_zh": "社會科學學士(社會工作) (特點: 社會參與及人文關懷 – 健康與福祉 / 社會多元與持續 / 人在環境的專業介入)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1113",
+    "institution": "CityUHK"
+  },
+  "JS1120": {
+    "jupas_code": "JS1120",
+    "name_en": "Social and Arts Global Excellence (SAGE) [Features: Any major in the College of Liberal Arts and Social Sciences (except for BSocSc Social Work) / Non-local experience / Interdisciplinary]",
+    "name_zh": "卓越全球人文社科課程 [特點: 自由選擇學院內任何一個主修科(社會科學學士(社會工作)除外) / 海外體驗 / 跨領域學習]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1120",
+    "institution": "CityUHK"
+  },
+  "JS1123": {
+    "jupas_code": "JS1123",
+    "name_en": "BSocSc Crime Science and Bachelor of Laws (Double Degree)",
+    "name_zh": "社會科學學士(犯罪科學)與法律學學士 (雙學位)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1123",
+    "institution": "CityUHK"
+  },
+  "JS1200": {
+    "jupas_code": "JS1200",
+    "name_en": "Global Research Enrichment and Technopreneurship (GREAT) [Majors: BSc Chemistry / BSc Computing Mathematics / BSc Physics + Global Research Enrichment and Technopreneurship (GREAT)]",
+    "name_zh": "環球精研與科創課程 [主修：理學士 (化學) / 理學士 (計算數學) / 理學士 (物理學) ＋ 環球精研與科創]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1200",
+    "institution": "CityUHK"
+  },
+  "JS1201": {
+    "jupas_code": "JS1201",
+    "name_en": "Architecture and Civil Engineering (Majors: BEng Building Services Engineering / BEng Civil Engineering / BSc Architecture and Surveying)",
+    "name_zh": "建築學及土木工程學 [主修:工學士(屋宇裝備工程) / 工學士(土木工程) / 理學士(建築學及測量學)]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1201",
+    "institution": "CityUHK"
+  },
+  "JS1202": {
+    "jupas_code": "JS1202",
+    "name_en": "BSc Chemistry (Streams: Comprehensive Chemistry / Cosmetic Chemistry / Forensic Chemistry / Global Research Enrichment and Technopreneurship (GREAT))",
+    "name_zh": "理學士(化學) (專修: 綜合化學 / 化妝品化學 / 鑑證化學 / 環球精研與科創)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1202",
+    "institution": "CityUHK"
+  },
+  "JS1204": {
+    "jupas_code": "JS1204",
+    "name_en": "BSc Computer Science (Streams: Artificial Intelligence / Cybersecurity / Data Science / Multimedia Computing / Software Engineering and Project Management)",
+    "name_zh": "理學士(計算機科學) (專修: 人工智能 / 網絡安全 / 數據科學 / 多媒體計算 / 軟件工程與項目管理)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1204",
+    "institution": "CityUHK"
+  },
+  "JS1205": {
+    "jupas_code": "JS1205",
+    "name_en": "Electrical Engineering (Majors: BEng Computer and Data Engineering / BEng Electronic and Electrical Engineering / BEng Information Engineering / BEng Microelectronics Engineering)",
+    "name_zh": "電機工程學 [主修: 工學士(電子計算機及數據工程學) ／工學士(電子及電機工程學) ／ 工學士(資訊工程學) ／ 工學士(微電子工程學)]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1205",
+    "institution": "CityUHK"
+  },
+  "JS1206": {
+    "jupas_code": "JS1206",
+    "name_en": "BSc Computing Mathematics (Streams: Enriched Mathematics / Financial Mathematics / Global Research Enrichment and Technopreneurship (GREAT))",
+    "name_zh": "理學士 (計算數學) (專修範疇: 數學精研 / 金融數學 / 環球精研與科創)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1206",
+    "institution": "CityUHK"
+  },
+  "JS1207": {
+    "jupas_code": "JS1207",
+    "name_en": "Mechanical Engineering (Majors: BEng Aerospace Engineering / BEng Mechanical Engineering / BEng Nuclear and Risk Engineering)",
+    "name_zh": "機械工程學 [主修: 工學士(航空航天工程) / 工學士(機械工程) / 工學士(核子及風險工程)]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1207",
+    "institution": "CityUHK"
+  },
+  "JS1208": {
+    "jupas_code": "JS1208",
+    "name_en": "BSc Physics [Features: Classical Physics/Modern Physics/Experimental and Computational Physics/Medical Physics/Condensed Matter Physics/Global Research Enrichment and Technopreneurship (GREAT)]",
+    "name_zh": "理學士 (物理學) (特點：經典物理 / 近代物理 / 實驗與電算物理 / 醫學物理 / 凝聚態物理 / 環球精研與科創)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1208",
+    "institution": "CityUHK"
+  },
+  "JS1210": {
+    "jupas_code": "JS1210",
+    "name_en": "BEng Materials Science and Engineering (Features: HKIE Accredited / Industrial and Research Internships / Overseas Double-degrees / Knowledge Transfer / World-leading Research)",
+    "name_zh": "工學士(材料科學及工程) (特點: 香港工程師學會認可 / 工業和科研實習 / 海外雙學位課程 / 知識到應用遷移 / 世界領先的研究)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1210",
+    "institution": "CityUHK"
+  },
+  "JS1211": {
+    "jupas_code": "JS1211",
+    "name_en": "BEng Biomedical Engineering (Features: Medical Technology / Bioinstrumentation / Cell and Tissue Engineering / Biomedical Robotics)",
+    "name_zh": "工學士(生物醫學工程) (特點: 醫療技術 / 生物儀器 / 細胞和組織工程 / 醫療機器人)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1211",
+    "institution": "CityUHK"
+  },
+  "JS1216": {
+    "jupas_code": "JS1216",
+    "name_en": "BEng Intelligent Manufacturing Engineering (Features: Industrial Internet-of-Things / Industrial Big Data / Robotics and Automation / Logistics and Supply Chain / Smart City Engineering)",
+    "name_zh": "工學士(智能製造工程學) (特點: 物聯網 / 工業大數據 / 機器人技術與自動化 / 物流與供應鏈 / 智慧城市工程)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1216",
+    "institution": "CityUHK"
+  },
+  "JS1217": {
+    "jupas_code": "JS1217",
+    "name_en": "Pathway for Research, Innovation, and Multinational Engineering (PRIME) (Free Choice of Major in College of Engineering + Overseas Experience / Interdisciplinary / Engineering Entrepreneurship)",
+    "name_zh": "研究、創新和環球工程課程 (特點: 自由選擇工學院任何主修 十 海外經驗 / 跨學科 / 工程創業)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1217",
+    "institution": "CityUHK"
+  },
+  "JS1218": {
+    "jupas_code": "JS1218",
+    "name_en": "BSc Cybersecurity (Features: System Security / Software Security / Cryptography / Privacy-Enhancing Technologies / Cyber Risk Management)",
+    "name_zh": "理學士 (網絡安全) (特點: 系統安全 / 軟件安全 / 密碼學 / 隱私增強技術 / 網絡風險管理)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1218",
+    "institution": "CityUHK"
+  },
+  "JS1219": {
+    "jupas_code": "JS1219",
+    "name_en": "BEng Innovation and Enterprise Engineering (Features: Engineering / Technology / Innovation / Enterprise / Entrepreneurship)",
+    "name_zh": "工學士(創新與企業工程) (特點: 工程學 / 科技 / 創新 / 企業 / 創業)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1219",
+    "institution": "CityUHK"
+  },
+  "JS1221": {
+    "jupas_code": "JS1221",
+    "name_en": "BSc Computer Science and BSc Computational Finance and Financial Technology(Double Degree;Features:Corporate Accounting & Economics/Computational Finance/Advanced Statistics/Financial Technologies)",
+    "name_zh": "理學士（計算機科學）與理學士（計算金融及金融科技）(雙學位；特點：企業會計與經濟 / 計算金融 / 高階統計 / 建模與演算法 / 金融科技軟件工程)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1221",
+    "institution": "CityUHK"
+  },
+  "JS1300": {
+    "jupas_code": "JS1300",
+    "name_en": "Integrative Bioscience & Bioengineering Programme (Bio3) (Features: Free Choice of Major / Overseas Research Opportunities / Interdisciplinary)",
+    "name_zh": "綜合生物科學與生物工程課程 (特點: 自主選擇主修學科 / 海外頂尖院校研究機會 / 跨學科)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1300",
+    "institution": "CityUHK"
+  },
+  "JS1801": {
+    "jupas_code": "JS1801",
+    "name_en": "Bachelor of Veterinary Medicine (Features: One Health / Animal Health & Welfare / Public Health / Dual Accreditation)",
+    "name_zh": "獸醫學學士 (特點: 健康一體化 / 動物健康與福利 / 公共衞生 / 雙認證獸醫課程)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1801",
+    "institution": "CityUHK"
+  },
+  "JS1805": {
+    "jupas_code": "JS1805",
+    "name_en": "Biomedical Sciences (Majors: BSc Biological Sciences / BSc Biomedical Sciences)",
+    "name_zh": "生物醫學 [主修: 理學士(生物科學) / 理學士(生物醫學)]",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1805",
+    "institution": "CityUHK"
+  },
+  "JS1806": {
+    "jupas_code": "JS1806",
+    "name_en": "BSc Biological Sciences (Features: Bioinformatics/Biochemistry/Genetics/Cellular & Molecular Biology/Immunology/Research Rotation Projects for Hands-on Experience)",
+    "name_zh": "理學士(生物科學) (特點: 生物資訊學/生物化學/遺傳學/細胞與分子生物學/免疫學/參與不同研究項目提供實踐經驗)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1806",
+    "institution": "CityUHK"
+  },
+  "JS1807": {
+    "jupas_code": "JS1807",
+    "name_en": "BSc Biomedical Sciences (Features: Clinical Chemistry / Hematology / Medical Microbiology and Infection / Anatomical Pathology / Immunology / Clinical Placement / Intensive Laboratory Experience)",
+    "name_zh": "理學士(生物醫學) (特點: 臨床化學 / 血液學 / 醫學微生物與感染學 / 解剖病理學 / 免疫學 / 臨床實習 / 密集實驗室經驗)",
+    "url": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1807",
+    "institution": "CityUHK"
+  },
+  "JS4006": {
+    "jupas_code": "JS4006",
+    "name_en": "Anthropology",
+    "name_zh": "人類學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4006",
+    "institution": "CUHK"
+  },
+  "JS4018": {
+    "jupas_code": "JS4018",
+    "name_en": "Chinese Language and Literature",
+    "name_zh": "中國語言及文學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4018",
+    "institution": "CUHK"
+  },
+  "JS4032": {
+    "jupas_code": "JS4032",
+    "name_en": "English",
+    "name_zh": "英文",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4032",
+    "institution": "CUHK"
+  },
+  "JS4044": {
+    "jupas_code": "JS4044",
+    "name_en": "Fine Arts",
+    "name_zh": "藝術",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4044",
+    "institution": "CUHK"
+  },
+  "JS4056": {
+    "jupas_code": "JS4056",
+    "name_en": "History",
+    "name_zh": "歷史",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4056",
+    "institution": "CUHK"
+  },
+  "JS4068": {
+    "jupas_code": "JS4068",
+    "name_en": "Japanese Studies",
+    "name_zh": "日本研究",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4068",
+    "institution": "CUHK"
+  },
+  "JS4070": {
+    "jupas_code": "JS4070",
+    "name_en": "Linguistics",
+    "name_zh": "語言學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4070",
+    "institution": "CUHK"
+  },
+  "JS4082": {
+    "jupas_code": "JS4082",
+    "name_en": "Music",
+    "name_zh": "音樂",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4082",
+    "institution": "CUHK"
+  },
+  "JS4094": {
+    "jupas_code": "JS4094",
+    "name_en": "Philosophy",
+    "name_zh": "哲學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4094",
+    "institution": "CUHK"
+  },
+  "JS4100": {
+    "jupas_code": "JS4100",
+    "name_en": "Public Humanities",
+    "name_zh": "公共人文學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4100",
+    "institution": "CUHK"
+  },
+  "JS4109": {
+    "jupas_code": "JS4109",
+    "name_en": "Religious Studies",
+    "name_zh": "宗教研究",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4109",
+    "institution": "CUHK"
+  },
+  "JS4111": {
+    "jupas_code": "JS4111",
+    "name_en": "Theology",
+    "name_zh": "神學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4111",
+    "institution": "CUHK"
+  },
+  "JS4123": {
+    "jupas_code": "JS4123",
+    "name_en": "Translation",
+    "name_zh": "翻譯",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4123",
+    "institution": "CUHK"
+  },
+  "JS4136": {
+    "jupas_code": "JS4136",
+    "name_en": "China Studies",
+    "name_zh": "中國研究",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4136",
+    "institution": "CUHK"
+  },
+  "JS4202": {
+    "jupas_code": "JS4202",
+    "name_en": "Integrated Bachelor of Business Administration Programme",
+    "name_zh": "工商管理學士綜合課程",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4202",
+    "institution": "CUHK"
+  },
+  "JS4214": {
+    "jupas_code": "JS4214",
+    "name_en": "Global Business Studies",
+    "name_zh": "環球商業學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4214",
+    "institution": "CUHK"
+  },
+  "JS4226": {
+    "jupas_code": "JS4226",
+    "name_en": "Hospitality and Real Estate",
+    "name_zh": "酒店旅遊及房地產",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4226",
+    "institution": "CUHK"
+  },
+  "JS4238": {
+    "jupas_code": "JS4238",
+    "name_en": "Insurance, Financial and Actuarial Analysis",
+    "name_zh": "保險、金融與精算學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4238",
+    "institution": "CUHK"
+  },
+  "JS4240": {
+    "jupas_code": "JS4240",
+    "name_en": "Professional Accountancy",
+    "name_zh": "專業會計學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4240",
+    "institution": "CUHK"
+  },
+  "JS4252": {
+    "jupas_code": "JS4252",
+    "name_en": "Quantitative Finance",
+    "name_zh": "計量金融學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4252",
+    "institution": "CUHK"
+  },
+  "JS4254": {
+    "jupas_code": "JS4254",
+    "name_en": "Interdisciplinary Major Programme in Global Economics and Finance",
+    "name_zh": "環球經濟與金融跨學科主修課程",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4254",
+    "institution": "CUHK"
+  },
+  "JS4264": {
+    "jupas_code": "JS4264",
+    "name_en": "Bachelor of Business Administration (Integrated BBA Programme) and Juris Doctor Double Degree Programme",
+    "name_zh": "工商管理學士（工商管理學士綜合課程）及法律博士雙學位課程",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4264",
+    "institution": "CUHK"
+  },
+  "JS4276": {
+    "jupas_code": "JS4276",
+    "name_en": "Quantitative Finance and Risk Management Science",
+    "name_zh": "計量金融學及風險管理科學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4276",
+    "institution": "CUHK"
+  },
+  "JS4320": {
+    "jupas_code": "JS4320",
+    "name_en": "Human Movement Science and Health Studies",
+    "name_zh": "人體運動科學與健康研究",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4320",
+    "institution": "CUHK"
+  },
+  "JS4329": {
+    "jupas_code": "JS4329",
+    "name_en": "Physical Education, Exercise Science and Health",
+    "name_zh": "健康與體育運動科學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4329",
+    "institution": "CUHK"
+  },
+  "JS4331": {
+    "jupas_code": "JS4331",
+    "name_en": "B.A. (Chinese Language Studies) and B.Ed. (Chinese Language Education)",
+    "name_zh": "文學士 (中國語文研究) 及教育學士 (中國語文教育)",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4331",
+    "institution": "CUHK"
+  },
+  "JS4343": {
+    "jupas_code": "JS4343",
+    "name_en": "B.A. (English Studies) and B.Ed. (English Language Education)",
+    "name_zh": "文學士(英國語文研究)及教育學士(英國語文教育)",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4343",
+    "institution": "CUHK"
+  },
+  "JS4361": {
+    "jupas_code": "JS4361",
+    "name_en": "B.Ed. in Mathematics and Mathematics Education",
+    "name_zh": "教育學士(數學及數學教育)",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4361",
+    "institution": "CUHK"
+  },
+  "JS4372": {
+    "jupas_code": "JS4372",
+    "name_en": "B.Ed. in Early Childhood Education",
+    "name_zh": "教育學士(幼兒教育)",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4372",
+    "institution": "CUHK"
+  },
+  "JS4386": {
+    "jupas_code": "JS4386",
+    "name_en": "B.Sc. in Learning Design and Technology",
+    "name_zh": "理學士（學習設計與科技）",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4386",
+    "institution": "CUHK"
+  },
+  "JS4408": {
+    "jupas_code": "JS4408",
+    "name_en": "Mechanical and Automation Engineering",
+    "name_zh": "機械與自動化工程學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4408",
+    "institution": "CUHK"
+  },
+  "JS4412": {
+    "jupas_code": "JS4412",
+    "name_en": "Computer Science and Engineering",
+    "name_zh": "計算機科學與工程",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4412",
+    "institution": "CUHK"
+  },
+  "JS4416": {
+    "jupas_code": "JS4416",
+    "name_en": "Computational Data Science",
+    "name_zh": "計算數據科學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4416",
+    "institution": "CUHK"
+  },
+  "JS4428": {
+    "jupas_code": "JS4428",
+    "name_en": "Financial Technology",
+    "name_zh": "金融科技學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4428",
+    "institution": "CUHK"
+  },
+  "JS4434": {
+    "jupas_code": "JS4434",
+    "name_en": "Electronic Engineering",
+    "name_zh": "電子工程學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4434",
+    "institution": "CUHK"
+  },
+  "JS4446": {
+    "jupas_code": "JS4446",
+    "name_en": "Information Engineering",
+    "name_zh": "信息工程學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4446",
+    "institution": "CUHK"
+  },
+  "JS4458": {
+    "jupas_code": "JS4458",
+    "name_en": "Systems Engineering and Engineering Management",
+    "name_zh": "系統工程與工程管理",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4458",
+    "institution": "CUHK"
+  },
+  "JS4460": {
+    "jupas_code": "JS4460",
+    "name_en": "Biomedical Engineering",
+    "name_zh": "生物醫學工程學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4460",
+    "institution": "CUHK"
+  },
+  "JS4462": {
+    "jupas_code": "JS4462",
+    "name_en": "Energy and Environmental Engineering",
+    "name_zh": "能源與環境工程學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4462",
+    "institution": "CUHK"
+  },
+  "JS4468": {
+    "jupas_code": "JS4468",
+    "name_en": "Artificial Intelligence: Systems and Technologies",
+    "name_zh": "人工智能：系統與科技",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4468",
+    "institution": "CUHK"
+  },
+  "JS4470": {
+    "jupas_code": "JS4470",
+    "name_en": "Materials Science and Engineering",
+    "name_zh": "材料科學與工程學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4470",
+    "institution": "CUHK"
+  },
+  "JS4472": {
+    "jupas_code": "JS4472",
+    "name_en": "Robotics",
+    "name_zh": "機器人學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4472",
+    "institution": "CUHK"
+  },
+  "JS4501": {
+    "jupas_code": "JS4501",
+    "name_en": "Bachelor of Medicine and Bachelor of Surgery (MBChB)",
+    "name_zh": "內外全科醫學士課程",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4501",
+    "institution": "CUHK"
+  },
+  "JS4502": {
+    "jupas_code": "JS4502",
+    "name_en": "Bachelor of Medicine and Bachelor of Surgery – Global Physician-Leadership Stream (MBChB-GPS)",
+    "name_zh": "內外全科醫學士課程環球醫學領袖培訓專修組別",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4502",
+    "institution": "CUHK"
+  },
+  "JS4513": {
+    "jupas_code": "JS4513",
+    "name_en": "Nursing",
+    "name_zh": "護理學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4513",
+    "institution": "CUHK"
+  },
+  "JS4525": {
+    "jupas_code": "JS4525",
+    "name_en": "Pharmacy",
+    "name_zh": "藥劑學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4525",
+    "institution": "CUHK"
+  },
+  "JS4537": {
+    "jupas_code": "JS4537",
+    "name_en": "Public Health",
+    "name_zh": "公共衞生",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4537",
+    "institution": "CUHK"
+  },
+  "JS4542": {
+    "jupas_code": "JS4542",
+    "name_en": "Chinese Medicine",
+    "name_zh": "中醫學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4542",
+    "institution": "CUHK"
+  },
+  "JS4550": {
+    "jupas_code": "JS4550",
+    "name_en": "Biomedical Sciences",
+    "name_zh": "生物醫學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4550",
+    "institution": "CUHK"
+  },
+  "JS4601": {
+    "jupas_code": "JS4601",
+    "name_en": "Science",
+    "name_zh": "理學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4601",
+    "institution": "CUHK"
+  },
+  "JS4648": {
+    "jupas_code": "JS4648",
+    "name_en": "Earth and Environmental Sciences",
+    "name_zh": "地球與環境科學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4648",
+    "institution": "CUHK"
+  },
+  "JS4682": {
+    "jupas_code": "JS4682",
+    "name_en": "Enrichment Mathematics",
+    "name_zh": "數學精研",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4682",
+    "institution": "CUHK"
+  },
+  "JS4690": {
+    "jupas_code": "JS4690",
+    "name_en": "Enrichment Stream in Theoretical Physics",
+    "name_zh": "理論物理精研",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4690",
+    "institution": "CUHK"
+  },
+  "JS4719": {
+    "jupas_code": "JS4719",
+    "name_en": "Risk Management Science",
+    "name_zh": "風險管理科學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4719",
+    "institution": "CUHK"
+  },
+  "JS4725": {
+    "jupas_code": "JS4725",
+    "name_en": "Biotechnology, Entrepreneurship and Healthcare Management",
+    "name_zh": "生物科技、創業與醫療管理",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4725",
+    "institution": "CUHK"
+  },
+  "JS4733": {
+    "jupas_code": "JS4733",
+    "name_en": "Mathematics and Information Engineering",
+    "name_zh": "數學與信息工程學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4733",
+    "institution": "CUHK"
+  },
+  "JS4750": {
+    "jupas_code": "JS4750",
+    "name_en": "Aerospace Science and Earth Informatics & X Double Major Programme",
+    "name_zh": "航天科學與地球信息學及Ｘ雙主修課程",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4750",
+    "institution": "CUHK"
+  },
+  "JS4760": {
+    "jupas_code": "JS4760",
+    "name_en": "Interdisciplinary Data Analytics & X Double Major Programme",
+    "name_zh": "跨學科數據分析及Ｘ雙主修課程",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4760",
+    "institution": "CUHK"
+  },
+  "JS4801": {
+    "jupas_code": "JS4801",
+    "name_en": "Social Science",
+    "name_zh": "社會科學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4801",
+    "institution": "CUHK"
+  },
+  "JS4812": {
+    "jupas_code": "JS4812",
+    "name_en": "Architectural Studies",
+    "name_zh": "建築學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4812",
+    "institution": "CUHK"
+  },
+  "JS4824": {
+    "jupas_code": "JS4824",
+    "name_en": "Economics",
+    "name_zh": "經濟學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4824",
+    "institution": "CUHK"
+  },
+  "JS4836": {
+    "jupas_code": "JS4836",
+    "name_en": "Geography and Resource Management",
+    "name_zh": "地理與資源管理學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4836",
+    "institution": "CUHK"
+  },
+  "JS4838": {
+    "jupas_code": "JS4838",
+    "name_en": "Urban Studies",
+    "name_zh": "城市研究",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4838",
+    "institution": "CUHK"
+  },
+  "JS4848": {
+    "jupas_code": "JS4848",
+    "name_en": "Government and Public Administration",
+    "name_zh": "政治與行政學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4848",
+    "institution": "CUHK"
+  },
+  "JS4850": {
+    "jupas_code": "JS4850",
+    "name_en": "Journalism and Communication",
+    "name_zh": "新聞與傳播學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4850",
+    "institution": "CUHK"
+  },
+  "JS4858": {
+    "jupas_code": "JS4858",
+    "name_en": "Global Communication",
+    "name_zh": "全球傳播",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4858",
+    "institution": "CUHK"
+  },
+  "JS4862": {
+    "jupas_code": "JS4862",
+    "name_en": "Psychology",
+    "name_zh": "心理學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4862",
+    "institution": "CUHK"
+  },
+  "JS4874": {
+    "jupas_code": "JS4874",
+    "name_en": "Social Work",
+    "name_zh": "社會工作",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4874",
+    "institution": "CUHK"
+  },
+  "JS4886": {
+    "jupas_code": "JS4886",
+    "name_en": "Sociology",
+    "name_zh": "社會學",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4886",
+    "institution": "CUHK"
+  },
+  "JS4892": {
+    "jupas_code": "JS4892",
+    "name_en": "Global Studies",
+    "name_zh": "全球研究",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4892",
+    "institution": "CUHK"
+  },
+  "JS4893": {
+    "jupas_code": "JS4893",
+    "name_en": "Data Science and Policy Studies",
+    "name_zh": "數據科學與政策研究",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4893",
+    "institution": "CUHK"
+  },
+  "JS4898": {
+    "jupas_code": "JS4898",
+    "name_en": "Diplomacy and International Studies",
+    "name_zh": "外交與國際事務",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4898",
+    "institution": "CUHK"
+  },
+  "JS4903": {
+    "jupas_code": "JS4903",
+    "name_en": "Bachelor of Laws",
+    "name_zh": "法學士",
+    "url": "https://www.jupas.edu.hk/en/programme/cuhk/JS4903",
+    "institution": "CUHK"
+  },
+  "JS6004": {
+    "jupas_code": "JS6004",
+    "name_en": "Bachelor of Arts in Architectural Studies",
+    "name_zh": "建築學文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6004",
+    "institution": "HKU"
+  },
+  "JS6016": {
+    "jupas_code": "JS6016",
+    "name_en": "Bachelor of Science in Surveying",
+    "name_zh": "理學士(測量學)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6016",
+    "institution": "HKU"
+  },
+  "JS6028": {
+    "jupas_code": "JS6028",
+    "name_en": "Bachelor of Arts in Landscape Studies",
+    "name_zh": "園境學文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6028",
+    "institution": "HKU"
+  },
+  "JS6042": {
+    "jupas_code": "JS6042",
+    "name_en": "Bachelor of Arts in Urban Studies",
+    "name_zh": "文學士(城市研究)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6042",
+    "institution": "HKU"
+  },
+  "JS6054": {
+    "jupas_code": "JS6054",
+    "name_en": "Bachelor of Arts",
+    "name_zh": "文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6054",
+    "institution": "HKU"
+  },
+  "JS6066": {
+    "jupas_code": "JS6066",
+    "name_en": "Bachelor of Arts and Bachelor of Education in Language Education - English",
+    "name_zh": "文學士及教育學士(語文教育) - 英文教育",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6066",
+    "institution": "HKU"
+  },
+  "JS6078": {
+    "jupas_code": "JS6078",
+    "name_en": "Bachelor of Arts and Bachelor of Laws",
+    "name_zh": "文學士及法學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6078",
+    "institution": "HKU"
+  },
+  "JS6080": {
+    "jupas_code": "JS6080",
+    "name_en": "Bachelor of Arts and Bachelor of Education in Language Education - Chinese",
+    "name_zh": "文學士及教育學士(語文教育) - 中文教育",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6080",
+    "institution": "HKU"
+  },
+  "JS6092": {
+    "jupas_code": "JS6092",
+    "name_en": "Bachelor of Education in Early Childhood Education and Special Education",
+    "name_zh": "教育學士(幼兒教育及特殊教育)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6092",
+    "institution": "HKU"
+  },
+  "JS6107": {
+    "jupas_code": "JS6107",
+    "name_en": "Bachelor of Dental Surgery",
+    "name_zh": "牙醫學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6107",
+    "institution": "HKU"
+  },
+  "JS6119": {
+    "jupas_code": "JS6119",
+    "name_en": "Bachelor of Education and Bachelor of Science",
+    "name_zh": "教育學士及理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6119",
+    "institution": "HKU"
+  },
+  "JS6133": {
+    "jupas_code": "JS6133",
+    "name_en": "Bachelor of Arts Elite Programme",
+    "name_zh": "文學士精英課程",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6133",
+    "institution": "HKU"
+  },
+  "JS6157": {
+    "jupas_code": "JS6157",
+    "name_en": "Bachelor of Science in Speech-Language Pathology",
+    "name_zh": "理學士(言語及語言病理學)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6157",
+    "institution": "HKU"
+  },
+  "JS6200": {
+    "jupas_code": "JS6200",
+    "name_en": "Computing and Data Science (Delta+)",
+    "name_zh": "計算與數據科學(港滬科技菁英)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6200",
+    "institution": "HKU"
+  },
+  "JS6224": {
+    "jupas_code": "JS6224",
+    "name_en": "Bachelor of Arts and Sciences in Applied Artificial Intelligence",
+    "name_zh": "文理學士(應用人工智能)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6224",
+    "institution": "HKU"
+  },
+  "JS6236": {
+    "jupas_code": "JS6236",
+    "name_en": "Bachelor of Arts and Sciences in Design+",
+    "name_zh": "文理學士(設計＋)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6236",
+    "institution": "HKU"
+  },
+  "JS6248": {
+    "jupas_code": "JS6248",
+    "name_en": "Bachelor of Arts and Sciences in Financial Technology",
+    "name_zh": "文理學士(金融科技)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6248",
+    "institution": "HKU"
+  },
+  "JS6250": {
+    "jupas_code": "JS6250",
+    "name_en": "Bachelor of Arts and Sciences in Global Health and Development",
+    "name_zh": "文理學士(環球衞生及發展)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6250",
+    "institution": "HKU"
+  },
+  "JS6274": {
+    "jupas_code": "JS6274",
+    "name_en": "Bachelor of Arts in Global Creative Industries",
+    "name_zh": "文學士(全球創意產業)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6274",
+    "institution": "HKU"
+  },
+  "JS6286": {
+    "jupas_code": "JS6286",
+    "name_en": "Bachelor of Arts in Humanities and Digital Technologies",
+    "name_zh": "文學士(人文及數碼科技)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6286",
+    "institution": "HKU"
+  },
+  "JS6298": {
+    "jupas_code": "JS6298",
+    "name_en": "Bachelor of Arts and Bachelor of Engineering in Artificial Intelligence and Data Science",
+    "name_zh": "文學士及工學學士(人工智能及數據科學)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6298",
+    "institution": "HKU"
+  },
+  "JS6303": {
+    "jupas_code": "JS6303",
+    "name_en": "Bachelor of Engineering Elite Programme",
+    "name_zh": "工學學士精英課程",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6303",
+    "institution": "HKU"
+  },
+  "JS6315": {
+    "jupas_code": "JS6315",
+    "name_en": "Bachelor of Engineering in Data and Systems Engineering",
+    "name_zh": "工學學士(數據與系統工程)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6315",
+    "institution": "HKU"
+  },
+  "JS6339": {
+    "jupas_code": "JS6339",
+    "name_en": "Bachelor of Engineering in Mechanical Engineering",
+    "name_zh": "工學學士(機械工程)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6339",
+    "institution": "HKU"
+  },
+  "JS6353": {
+    "jupas_code": "JS6353",
+    "name_en": "Bachelor of Engineering in Civil Engineering",
+    "name_zh": "工學學士(土木工程)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6353",
+    "institution": "HKU"
+  },
+  "JS6365": {
+    "jupas_code": "JS6365",
+    "name_en": "Bachelor of Engineering in Robotics Engineering",
+    "name_zh": "工學學士(機器人工程學)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6365",
+    "institution": "HKU"
+  },
+  "JS6377": {
+    "jupas_code": "JS6377",
+    "name_en": "Bachelor of Engineering and Master of Science in Engineering in Artificial Intelligence in Engineering",
+    "name_zh": "工學學士與人工智能理學碩士聯合課程",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6377",
+    "institution": "HKU"
+  },
+  "JS6406": {
+    "jupas_code": "JS6406",
+    "name_en": "Bachelor of Laws",
+    "name_zh": "法學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6406",
+    "institution": "HKU"
+  },
+  "JS6418": {
+    "jupas_code": "JS6418",
+    "name_en": "Bachelor of Nursing Advanced Leadership Track",
+    "name_zh": "護理學學士菁英領袖培育專修組別",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6418",
+    "institution": "HKU"
+  },
+  "JS6456": {
+    "jupas_code": "JS6456",
+    "name_en": "Bachelor of Medicine and Bachelor of Surgery",
+    "name_zh": "內外全科醫學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6456",
+    "institution": "HKU"
+  },
+  "JS6468": {
+    "jupas_code": "JS6468",
+    "name_en": "Bachelor of Nursing",
+    "name_zh": "護理學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6468",
+    "institution": "HKU"
+  },
+  "JS6482": {
+    "jupas_code": "JS6482",
+    "name_en": "Bachelor of Chinese Medicine",
+    "name_zh": "中醫全科學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6482",
+    "institution": "HKU"
+  },
+  "JS6494": {
+    "jupas_code": "JS6494",
+    "name_en": "Bachelor of Pharmacy",
+    "name_zh": "藥劑學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6494",
+    "institution": "HKU"
+  },
+  "JS6602": {
+    "jupas_code": "JS6602",
+    "name_en": "Bachelor of Science in Innovation and Technology",
+    "name_zh": "理學士(創新與科技)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6602",
+    "institution": "HKU"
+  },
+  "JS6626": {
+    "jupas_code": "JS6626",
+    "name_en": "Bachelor of Medicine and Bachelor of Surgery (Distinguished MedScholar)",
+    "name_zh": "內外全科醫學士 - 傑出醫科學人",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6626",
+    "institution": "HKU"
+  },
+  "JS6688": {
+    "jupas_code": "JS6688",
+    "name_en": "Science Master Class",
+    "name_zh": "科研專才啟導課程",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6688",
+    "institution": "HKU"
+  },
+  "JS6705": {
+    "jupas_code": "JS6705",
+    "name_en": "Bachelor of Psychology",
+    "name_zh": "心理學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6705",
+    "institution": "HKU"
+  },
+  "JS6717": {
+    "jupas_code": "JS6717",
+    "name_en": "Bachelor of Social Sciences",
+    "name_zh": "社會科學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6717",
+    "institution": "HKU"
+  },
+  "JS6729": {
+    "jupas_code": "JS6729",
+    "name_en": "Bachelor of Science in Actuarial Science",
+    "name_zh": "理學士(精算學)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6729",
+    "institution": "HKU"
+  },
+  "JS6731": {
+    "jupas_code": "JS6731",
+    "name_en": "Bachelor of Social Work",
+    "name_zh": "社會工作學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6731",
+    "institution": "HKU"
+  },
+  "JS6743": {
+    "jupas_code": "JS6743",
+    "name_en": "Bachelor of Social Sciences Elite Programme",
+    "name_zh": "社會科學學士精英課程",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6743",
+    "institution": "HKU"
+  },
+  "JS6755": {
+    "jupas_code": "JS6755",
+    "name_en": "Bachelor of Business Administration",
+    "name_zh": "工商管理學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6755",
+    "institution": "HKU"
+  },
+  "JS6767": {
+    "jupas_code": "JS6767",
+    "name_en": "Bachelor of Economics / Bachelor of Economics and Finance",
+    "name_zh": "經濟學學士 / 經濟金融學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6767",
+    "institution": "HKU"
+  },
+  "JS6779": {
+    "jupas_code": "JS6779",
+    "name_en": "Statistical Decision Sciences",
+    "name_zh": "統計決策科學",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6779",
+    "institution": "HKU"
+  },
+  "JS6781": {
+    "jupas_code": "JS6781",
+    "name_en": "Bachelor of Business Administration in Accounting and Finance / Bachelor of Business Administration in Accounting Data Analytics",
+    "name_zh": "工商管理學學士(會計及財務) / 工商管理學學士(會計數據分析)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6781",
+    "institution": "HKU"
+  },
+  "JS6793": {
+    "jupas_code": "JS6793",
+    "name_en": "Bachelor of Business Administration (Business Analytics)",
+    "name_zh": "工商管理學學士(商業分析)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6793",
+    "institution": "HKU"
+  },
+  "JS6808": {
+    "jupas_code": "JS6808",
+    "name_en": "Bachelor of Business Administration (Law) and Bachelor of Laws",
+    "name_zh": "工商管理學學士(法學)及法學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6808",
+    "institution": "HKU"
+  },
+  "JS6810": {
+    "jupas_code": "JS6810",
+    "name_en": "Bachelor of Social Sciences (Government and Laws) and Bachelor of Laws",
+    "name_zh": "社會科學學士(政治學與法學)及法學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6810",
+    "institution": "HKU"
+  },
+  "JS6822": {
+    "jupas_code": "JS6822",
+    "name_en": "Bachelor of Journalism, Media and Artificial Intelligence",
+    "name_zh": "新聞媒體及人工智能學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6822",
+    "institution": "HKU"
+  },
+  "JS6846": {
+    "jupas_code": "JS6846",
+    "name_en": "Bachelor of Science in Marketing Analytics and Technology",
+    "name_zh": "理學士(營銷分析及科技)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6846",
+    "institution": "HKU"
+  },
+  "JS6858": {
+    "jupas_code": "JS6858",
+    "name_en": "Bachelor of Science and Bachelor of Laws",
+    "name_zh": "理學士及法學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6858",
+    "institution": "HKU"
+  },
+  "JS6860": {
+    "jupas_code": "JS6860",
+    "name_en": "Bachelor of Finance in Asset Management and Private Banking",
+    "name_zh": "金融學學士(資產管理及私人銀行)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6860",
+    "institution": "HKU"
+  },
+  "JS6884": {
+    "jupas_code": "JS6884",
+    "name_en": "Bachelor of Science in Quantitative Finance",
+    "name_zh": "理學士(計量金融)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6884",
+    "institution": "HKU"
+  },
+  "JS6896": {
+    "jupas_code": "JS6896",
+    "name_en": "Bachelor of Business Administration in International Business and Global Management",
+    "name_zh": "工商管理學學士(國際商業及環球管理)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6896",
+    "institution": "HKU"
+  },
+  "JS6901": {
+    "jupas_code": "JS6901",
+    "name_en": "Bachelor of Science",
+    "name_zh": "理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6901",
+    "institution": "HKU"
+  },
+  "JS6925": {
+    "jupas_code": "JS6925",
+    "name_en": "Bachelor of Engineering in Biomedical Engineering",
+    "name_zh": "工學學士(生物醫學工程)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6925",
+    "institution": "HKU"
+  },
+  "JS6937": {
+    "jupas_code": "JS6937",
+    "name_en": "Global Engineering and Business Programme",
+    "name_zh": "環球工程與商業課程",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6937",
+    "institution": "HKU"
+  },
+  "JS6949": {
+    "jupas_code": "JS6949",
+    "name_en": "Bachelor of Biomedical Sciences",
+    "name_zh": "生物醫學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6949",
+    "institution": "HKU"
+  },
+  "JS6987": {
+    "jupas_code": "JS6987",
+    "name_en": "Bachelor of Engineering in Computer Engineering / Electrical Engineering / Electronic Engineering",
+    "name_zh": "工學學士(計算機工程/電機工程/電子工程)",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6987",
+    "institution": "HKU"
+  },
+  "JS6999": {
+    "jupas_code": "JS6999",
+    "name_en": "Computing and Data Science",
+    "name_zh": "計算與數據科學",
+    "url": "https://www.jupas.edu.hk/en/programme/hku/JS6999",
+    "institution": "HKU"
+  },
+  "JS2010": {
+    "jupas_code": "JS2010",
+    "name_en": "Bachelor of Arts (Hons) / Bachelor of Social Sciences (Hons)",
+    "name_zh": "文學士(榮譽) / 社會科學學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2010",
+    "institution": "HKBU"
+  },
+  "JS2025": {
+    "jupas_code": "JS2025",
+    "name_en": "Bachelor of Arts (Hons) in Religion, Philosophy and Ethics",
+    "name_zh": "宗教、哲學及倫理文學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2025",
+    "institution": "HKBU"
+  },
+  "JS2030": {
+    "jupas_code": "JS2030",
+    "name_en": "Bachelor of Arts (Hons) in Music",
+    "name_zh": "音樂文學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2030",
+    "institution": "HKBU"
+  },
+  "JS2050": {
+    "jupas_code": "JS2050",
+    "name_en": "Bachelor of Music (Hons) in Creative Industries",
+    "name_zh": "創意產業音樂學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2050",
+    "institution": "HKBU"
+  },
+  "JS2110": {
+    "jupas_code": "JS2110",
+    "name_en": "Bachelor of Business Administration (Hons) - Accounting Concentration",
+    "name_zh": "工商管理學士(榮譽) - 會計學專修",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2110",
+    "institution": "HKBU"
+  },
+  "JS2120": {
+    "jupas_code": "JS2120",
+    "name_en": "Bachelor of Business Administration (Hons)",
+    "name_zh": "工商管理學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2120",
+    "institution": "HKBU"
+  },
+  "JS2310": {
+    "jupas_code": "JS2310",
+    "name_en": "Bachelor of Communication (Hons) (Journalism and Digital Media / Public Relations and Advertising)",
+    "name_zh": "傳理學學士(榮譽) (新聞與數碼媒體 / 公關及廣告)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2310",
+    "institution": "HKBU"
+  },
+  "JS2330": {
+    "jupas_code": "JS2330",
+    "name_en": "Bachelor of Arts (Hons) in Film and Television",
+    "name_zh": "電影電視文學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2330",
+    "institution": "HKBU"
+  },
+  "JS2340": {
+    "jupas_code": "JS2340",
+    "name_en": "Bachelor of Fine Arts (Hons) in Acting for Global Screen",
+    "name_zh": "環球螢幕演技藝術學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2340",
+    "institution": "HKBU"
+  },
+  "JS2370": {
+    "jupas_code": "JS2370",
+    "name_en": "Bachelor of Communication (Hons) in Game Design and Animation",
+    "name_zh": "傳理學學士(榮譽) - 遊戲設計與動畫主修",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2370",
+    "institution": "HKBU"
+  },
+  "JS2410": {
+    "jupas_code": "JS2410",
+    "name_en": "Bachelor of Chinese Medicine and Bachelor of Science (Hons) in Biomedical Science",
+    "name_zh": "中醫學學士及生物醫學理學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2410",
+    "institution": "HKBU"
+  },
+  "JS2420": {
+    "jupas_code": "JS2420",
+    "name_en": "Bachelor of Pharmacy (Hons) in Chinese Medicine and Pharmaceutical Sciences",
+    "name_zh": "中藥及藥物科學藥學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2420",
+    "institution": "HKBU"
+  },
+  "JS2510": {
+    "jupas_code": "JS2510",
+    "name_en": "Bachelor of Science (Hons)",
+    "name_zh": "理學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2510",
+    "institution": "HKBU"
+  },
+  "JS2620": {
+    "jupas_code": "JS2620",
+    "name_en": "Bachelor of Arts (Hons) in Physical Education and Recreation Management",
+    "name_zh": "體育及康樂管理文學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2620",
+    "institution": "HKBU"
+  },
+  "JS2660": {
+    "jupas_code": "JS2660",
+    "name_en": "Bachelor of Social Work (Hons)",
+    "name_zh": "社會工作學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2660",
+    "institution": "HKBU"
+  },
+  "JS2810": {
+    "jupas_code": "JS2810",
+    "name_en": "Bachelor of Arts (Hons) in Visual Arts",
+    "name_zh": "視覺藝術文學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2810",
+    "institution": "HKBU"
+  },
+  "JS2910": {
+    "jupas_code": "JS2910",
+    "name_en": "Bachelor of Science (Hons) in Business Analytics and Artificial Intelligence",
+    "name_zh": "商業分析及人工智能理學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2910",
+    "institution": "HKBU"
+  },
+  "JS2920": {
+    "jupas_code": "JS2920",
+    "name_en": "Bachelor of Arts and Science (Hons) in Arts and Technology",
+    "name_zh": "藝術及科技文理學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2920",
+    "institution": "HKBU"
+  },
+  "JS2930": {
+    "jupas_code": "JS2930",
+    "name_en": "Bachelor of Arts (Hons) in Business Administration (Global Entertainment)",
+    "name_zh": "工商管理文學士(榮譽)(全球娛樂)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2930",
+    "institution": "HKBU"
+  },
+  "JS2940": {
+    "jupas_code": "JS2940",
+    "name_en": "Bachelor of Social Sciences (Hons) / Bachelor of Science (Hons) in Innovation in Health and Social Well-Being",
+    "name_zh": "創新醫療及社會健康社會科學學士(榮譽) / 理學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2940",
+    "institution": "HKBU"
+  },
+  "JS2950": {
+    "jupas_code": "JS2950",
+    "name_en": "Bachelor of Arts, Science and Technology (Hons) in Individualised Major",
+    "name_zh": "文理及科技學士(榮譽)自訂主修",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2950",
+    "institution": "HKBU"
+  },
+  "JS2960": {
+    "jupas_code": "JS2960",
+    "name_en": "Bachelor of Arts and Science (Hons) in Digital Futures and Humanities",
+    "name_zh": "數位未來與人文學科文理學士(榮譽)",
+    "url": "https://www.jupas.edu.hk/en/programme/hkbu/JS2960",
+    "institution": "HKBU"
+  },
+  "JS7101": {
+    "jupas_code": "JS7101",
+    "name_en": "Bachelor of Arts (Honours) in Chinese (Features: Chinese Language & Literature/Creative Writing/Digital Literature)",
+    "name_zh": "中文(榮譽)文學士(課程特色: 中國語言與文學/創意寫作/數字人文)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7101",
+    "institution": "LingnanU"
+  },
+  "JS7123": {
+    "jupas_code": "JS7123",
+    "name_en": "Bachelor of Liberal Arts (Hons) in Global Development and Sustainability (Concentrations: Policy & Institutions/Culture & Community/Business & Economy/Human-Environment Interactions)",
+    "name_zh": "環球可持續發展(榮譽)博雅學士(專修: 政策和機構/文化及社區/商業及經濟/人類與環境的互動)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7123",
+    "institution": "LingnanU"
+  },
+  "JS7133": {
+    "jupas_code": "JS7133",
+    "name_en": "Bachelor of Arts (Honours) in Animation and Digital Arts (Concentrations: Digital Animation/Arts & Technology)",
+    "name_zh": "動畫及數碼藝術(榮譽)文學士(專修: 數碼動畫/藝術與科技)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7133",
+    "institution": "LingnanU"
+  },
+  "JS7204": {
+    "jupas_code": "JS7204",
+    "name_en": "BA (Hons) in Interlingual Communication and Language Technology (Concentrations: Translation and Cross-cultural Communication / AI and Corporate Communication)",
+    "name_zh": "跨語傳意及語言科技（榮譽）文學士 (專修: 翻譯及跨文化傳意 / 人工智能與企業傳訊)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7204",
+    "institution": "LingnanU"
+  },
+  "JS7211": {
+    "jupas_code": "JS7211",
+    "name_en": "Bachelor of Business Administration (Honours)-Accounting and Corporate Governance (Concentrations: Professional Accounting/Corporate Governance)(Features: Enhancement Programme/Industry Internship)",
+    "name_zh": "工商管理(榮譽)學士-會計與企業管治 (專修: 專業會計/企業管治)(課程特色:學生精進計劃/業內實習)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7211",
+    "institution": "LingnanU"
+  },
+  "JS7212": {
+    "jupas_code": "JS7212",
+    "name_en": "Bachelor of Business Administration (Honours)-Business Analytics & Innovation (Features: e-Business/Information Systems/Operations Management/Data Science/Artificial Intelligence)",
+    "name_zh": "工商管理(榮譽)學士-商業分析與創新 (課程特色: 電子商務/信息系統/運營管理/數據科學/人工智能)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7212",
+    "institution": "LingnanU"
+  },
+  "JS7213": {
+    "jupas_code": "JS7213",
+    "name_en": "Bachelor of Business Administration (Honours)-Finance(Features:CFA Student Scholarship/Diverse Electives: Investment,Corporate Finance,FinTech)",
+    "name_zh": "工商管理(榮譽)學士-金融(課程特色: 特許金融分析師協會學生獎學金/多元選修科目: 投資學、公司財務、金融科技)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7213",
+    "institution": "LingnanU"
+  },
+  "JS7214": {
+    "jupas_code": "JS7214",
+    "name_en": "Bachelor of Business Administration (Honours)-Management and Analytics (Concentration:Global Business Management & Analytics/Human Resource Management & Analytics)(Feature:Professional Membership)",
+    "name_zh": "工商管理(榮譽)學士-管理與分析 (專修:環球商業管理與分析/人力資源管理與分析)(課程特色:專業會員資格/實習與導師計劃)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7214",
+    "institution": "LingnanU"
+  },
+  "JS7215": {
+    "jupas_code": "JS7215",
+    "name_en": "Bachelor of Business Administration (Honours)-Marketing and Social Media(Features: Integrated Marketing/Social Media & Digital Marketing/Consumer Behaviour & Marketing Research)",
+    "name_zh": "工商管理(榮譽)學士-市場學及社交媒體 (課程特色: 綜合行銷/社交媒體與數字行銷/消費者行為與市場調研)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7215",
+    "institution": "LingnanU"
+  },
+  "JS7216": {
+    "jupas_code": "JS7216",
+    "name_en": "Bachelor of Business Administration (Honours) in Risk and Insurance Management (Optional Concentration: Insurance Technology)(Features: Globally Recognised Qualifications/Exclusive Mentorship)",
+    "name_zh": "工商管理(榮譽)學士-風險及保險管理(可選專修: 保險科技)(課程特色: 專業國際資格認證/專屬師友計劃)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7216",
+    "institution": "LingnanU"
+  },
+  "JS7225": {
+    "jupas_code": "JS7225",
+    "name_en": "Bachelor of Science (Honours) in Data Science (Features: Big Data Analytics/Deep Learning/Generative AI)",
+    "name_zh": "數據科學(榮譽)理學士 (課程特色：大數據分析/深度學習/生成式人工智能)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7225",
+    "institution": "LingnanU"
+  },
+  "JS7301": {
+    "jupas_code": "JS7301",
+    "name_en": "Bachelor of Social Sciences (Honours)-Economics (Optional Concentration: Global Economics & Banking)",
+    "name_zh": "社會科學(榮譽)學士-經濟學 (可選專修: 環球經濟與銀行)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7301",
+    "institution": "LingnanU"
+  },
+  "JS7302": {
+    "jupas_code": "JS7302",
+    "name_en": "Bachelor of Social Sciences (Honours) - Government and International Affairs",
+    "name_zh": "社會科學(榮譽)學士 - 政府與國際事務學",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7302",
+    "institution": "LingnanU"
+  },
+  "JS7303": {
+    "jupas_code": "JS7303",
+    "name_en": "Bachelor of Social Sciences (Honours)-Psychology (Optional Concentrations: Counselling Psychology/Industrial & Organisational Psychology)",
+    "name_zh": "社會科學(榮譽)學士-心理學 (可選專修: 輔導心理學/工業與組織心理學)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7303",
+    "institution": "LingnanU"
+  },
+  "JS7304": {
+    "jupas_code": "JS7304",
+    "name_en": "Bachelor of Social Sciences (Honours)-Sociology (Optional Concentration: Social Innovation & Social Studies)",
+    "name_zh": "社會科學(榮譽)學士-社會學 (可選專修: 社會創新與社會研究)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7304",
+    "institution": "LingnanU"
+  },
+  "JS7305": {
+    "jupas_code": "JS7305",
+    "name_en": "Bachelor of Social Sciences (Honours) - Health and Social Services Management",
+    "name_zh": "社會科學(榮譽)學士 - 健康及社會服務管理",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7305",
+    "institution": "LingnanU"
+  },
+  "JS7306": {
+    "jupas_code": "JS7306",
+    "name_en": "Bachelor of Social Sciences (Honours)-Social and Public Policy Studies (Optional Concentration: Smart Cities & Digital Society)",
+    "name_zh": "社會科學(榮譽)學士-社會與公共政策研究 (可選專修: 智慧城市與數碼社會)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7306",
+    "institution": "LingnanU"
+  },
+  "JS7307": {
+    "jupas_code": "JS7307",
+    "name_en": "Bachelor of Social Sciences (Honours)-Social Data Science (Concentrations: Economics/Government and International Affairs/Psychology/Sociology)",
+    "name_zh": "社會科學(榮譽)學士-社會數據科學 (專修: 經濟學/政府與國際事務學 /心理學/社會學)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7307",
+    "institution": "LingnanU"
+  },
+  "JS7503": {
+    "jupas_code": "JS7503",
+    "name_en": "Bachelor of Arts (Honours) in English Studies (Optional Concentrations: Literature/Linguistics)",
+    "name_zh": "英語語言文學課程(榮譽)文學士 (可選專修: 文學/語言學)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7503",
+    "institution": "LingnanU"
+  },
+  "JS7606": {
+    "jupas_code": "JS7606",
+    "name_en": "Bachelor of Arts (Honours) in Cultural Studies (Optional Concentrations: Digital Culture & Media Practices/Cultural Commons, Social Innovation & Creativity)",
+    "name_zh": "文化研究(榮譽)文學士 (可選專修: 數碼文化與媒體實踐/文化共享、社會創新與創造力)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7606",
+    "institution": "LingnanU"
+  },
+  "JS7709": {
+    "jupas_code": "JS7709",
+    "name_en": "Bachelor of Arts (Honours) in History (Optional Concentrations: Asian History/Global History)",
+    "name_zh": "歷史(榮譽)文學士 (可選專修: 亞洲史/全球史)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7709",
+    "institution": "LingnanU"
+  },
+  "JS7802": {
+    "jupas_code": "JS7802",
+    "name_en": "Bachelor of Arts (Honours) in Philosophy (Features: Ethics/Philosophy of AI/Logic)",
+    "name_zh": "哲學(榮譽)文學士 (課程特色:價值論/人工智能哲學/思考方法)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7802",
+    "institution": "LingnanU"
+  },
+  "JS7905": {
+    "jupas_code": "JS7905",
+    "name_en": "Bachelor of Arts (Honours) in Film and Visual Arts (Features: Film Studies/Global Media/Art History/Museum Studies)",
+    "name_zh": "電影與視覺藝術(榮譽)文學士(課程特色: 電影研究/環球媒體/藝術史/博物館學)",
+    "url": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7905",
+    "institution": "LingnanU"
+  },
+  "JS8001": {
+    "jupas_code": "JS8001",
+    "name_en": "Bachelor of Arts (Honours) in Creative and Digital Arts and Bachelor of Education (Honours) (Music)",
+    "name_zh": "創意藝術與數碼藝術榮譽文學士及音樂教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8001",
+    "institution": "EdUHK"
+  },
+  "JS8002": {
+    "jupas_code": "JS8002",
+    "name_en": "Bachelor of Arts (Honours) in Creative and Digital Arts and Bachelor of Education (Honours) (Visual Arts)",
+    "name_zh": "創意藝術與數碼藝術榮譽文學士及視覺藝術教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8002",
+    "institution": "EdUHK"
+  },
+  "JS8003": {
+    "jupas_code": "JS8003",
+    "name_en": "Bachelor of Arts (Honours) in Digital Chinese Culture and Communication and Bachelor of Education (Honours) (Chinese Language)",
+    "name_zh": "數碼中國文化與傳意榮譽文學士及中文教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8003",
+    "institution": "EdUHK"
+  },
+  "JS8004": {
+    "jupas_code": "JS8004",
+    "name_en": "Bachelor of Arts (Honours) in English Studies and Digital Communication and Bachelor of Education (Honours) (English Language)",
+    "name_zh": "英語研究及數碼傳訊榮譽文學士及英文教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8004",
+    "institution": "EdUHK"
+  },
+  "JS8005": {
+    "jupas_code": "JS8005",
+    "name_en": "Bachelor of Arts (Honours) in Heritage Education and Arts Management and Bachelor of Education (Honours) (Chinese History)",
+    "name_zh": "文化傳承教育與藝術管理榮譽文學士及中國歷史教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8005",
+    "institution": "EdUHK"
+  },
+  "JS8006": {
+    "jupas_code": "JS8006",
+    "name_en": "Bachelor of Social Sciences (Honours) in Psychology and Bachelor of Education (Honours) (Early Childhood Education)",
+    "name_zh": "心理學榮譽社會科學學士及幼兒教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8006",
+    "institution": "EdUHK"
+  },
+  "JS8007": {
+    "jupas_code": "JS8007",
+    "name_en": "Bachelor of Arts (Honours) in Personal Finance and Bachelor of Education (Honours) (Business, Accounting and Financial Studies)",
+    "name_zh": "個人理財榮譽文學士及企業、會計與財務概論教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8007",
+    "institution": "EdUHK"
+  },
+  "JS8008": {
+    "jupas_code": "JS8008",
+    "name_en": "Bachelor of Science (Honours) in Artificial Intelligence and Educational Technology and Bachelor of Education (Honours) (Information and Communication Technology and Primary Science)",
+    "name_zh": "人工智能與教育科技榮譽理學士及資訊及通訊科技及小學科學教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8008",
+    "institution": "EdUHK"
+  },
+  "JS8009": {
+    "jupas_code": "JS8009",
+    "name_en": "Bachelor of Science (Honours) in Artificial Intelligence and Educational Technology and Bachelor of Education (Honours) (Primary Mathematics)",
+    "name_zh": "人工智能與教育科技榮譽理學士及小學數學教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8009",
+    "institution": "EdUHK"
+  },
+  "JS8010": {
+    "jupas_code": "JS8010",
+    "name_en": "Bachelor of Science (Honours) in Sports Science and Coaching and Bachelor of Education (Honours) (Physical Education)",
+    "name_zh": "運動科學及教練榮譽理學士及體育教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8010",
+    "institution": "EdUHK"
+  },
+  "JS8011": {
+    "jupas_code": "JS8011",
+    "name_en": "Bachelor of Science (Honours) in Integrated Environmental Management and Bachelor of Education (Honours) (Science)",
+    "name_zh": "綜合環境管理榮譽理學士及科學教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8011",
+    "institution": "EdUHK"
+  },
+  "JS8012": {
+    "jupas_code": "JS8012",
+    "name_en": "Bachelor of Social Sciences (Honours) in Sociology and Community Studies and Bachelor of Education (Honours) (Geography)",
+    "name_zh": "社會學與社區研究榮譽社會科學學士及地理教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8012",
+    "institution": "EdUHK"
+  },
+  "JS8013": {
+    "jupas_code": "JS8013",
+    "name_en": "Bachelor of Social Sciences (Honours) in Sociology and Community Studies and Bachelor of Education (Honours) (Primary Humanities)",
+    "name_zh": "社會學與社區研究榮譽社會科學學士及小學人文科教育榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8013",
+    "institution": "EdUHK"
+  },
+  "JS8507": {
+    "jupas_code": "JS8507",
+    "name_en": "Higher Diploma in Early Childhood Education",
+    "name_zh": "幼兒教育高級文憑",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8507",
+    "institution": "EdUHK"
+  },
+  "JS8651": {
+    "jupas_code": "JS8651",
+    "name_en": "Bachelor of Social Sciences (Honours) in Psychology",
+    "name_zh": "心理學榮譽社會科學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8651",
+    "institution": "EdUHK"
+  },
+  "JS8663": {
+    "jupas_code": "JS8663",
+    "name_en": "Bachelor of Arts (Honours) in Special Education",
+    "name_zh": "特殊教育榮譽文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8663",
+    "institution": "EdUHK"
+  },
+  "JS8674": {
+    "jupas_code": "JS8674",
+    "name_en": "Bachelor of Arts (Honours) in Digital Chinese Culture and Communication",
+    "name_zh": "數碼中國文化與傳意榮譽文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8674",
+    "institution": "EdUHK"
+  },
+  "JS8675": {
+    "jupas_code": "JS8675",
+    "name_en": "Bachelor of Arts (Honours) in English Studies and Digital Communication",
+    "name_zh": "英語研究及數碼傳訊榮譽文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8675",
+    "institution": "EdUHK"
+  },
+  "JS8685": {
+    "jupas_code": "JS8685",
+    "name_en": "Bachelor of Arts (Honours) in Creative and Digital Arts (Music)",
+    "name_zh": "創意藝術與數碼藝術榮譽文學士 (音樂)",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8685",
+    "institution": "EdUHK"
+  },
+  "JS8686": {
+    "jupas_code": "JS8686",
+    "name_en": "Bachelor of Arts (Honours) in Creative and Digital Arts (Visual Arts)",
+    "name_zh": "創意藝術與數碼藝術榮譽文學士 (視覺藝術)",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8686",
+    "institution": "EdUHK"
+  },
+  "JS8687": {
+    "jupas_code": "JS8687",
+    "name_en": "Bachelor of Arts (Honours) in Heritage Education and Arts Management",
+    "name_zh": "文化傳承教育與藝術管理榮譽文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8687",
+    "institution": "EdUHK"
+  },
+  "JS8688": {
+    "jupas_code": "JS8688",
+    "name_en": "Bachelor of Arts (Honours) in Personal Finance",
+    "name_zh": "個人理財榮譽文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8688",
+    "institution": "EdUHK"
+  },
+  "JS8702": {
+    "jupas_code": "JS8702",
+    "name_en": "Bachelor of Science (Honours) in Integrated Environmental Management",
+    "name_zh": "綜合環境管理榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8702",
+    "institution": "EdUHK"
+  },
+  "JS8714": {
+    "jupas_code": "JS8714",
+    "name_en": "Bachelor of Science (Honours) in Artificial Intelligence and Educational Technology",
+    "name_zh": "人工智能與教育科技榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8714",
+    "institution": "EdUHK"
+  },
+  "JS8726": {
+    "jupas_code": "JS8726",
+    "name_en": "Bachelor of Science (Honours) in Sports Science and Coaching",
+    "name_zh": "運動科學及教練榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8726",
+    "institution": "EdUHK"
+  },
+  "JS8727": {
+    "jupas_code": "JS8727",
+    "name_en": "Bachelor of Science (Honours) in Speech Pathology and Rehabilitation",
+    "name_zh": "言語病理學及復康榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/eduhk/JS8727",
+    "institution": "EdUHK"
+  },
+  "JS5101": {
+    "jupas_code": "JS5101",
+    "name_en": "International Research Enrichment",
+    "name_zh": "國際科研",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5101",
+    "institution": "HKUST"
+  },
+  "JS5102": {
+    "jupas_code": "JS5102",
+    "name_en": "Science (Group A)",
+    "name_zh": "理學Ａ組",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5102",
+    "institution": "HKUST"
+  },
+  "JS5103": {
+    "jupas_code": "JS5103",
+    "name_en": "Science (Group B)",
+    "name_zh": "理學Ｂ組",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5103",
+    "institution": "HKUST"
+  },
+  "JS5118": {
+    "jupas_code": "JS5118",
+    "name_en": "BSc in Biomedical and Health Sciences",
+    "name_zh": "理學士（生物醫學及健康科學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5118",
+    "institution": "HKUST"
+  },
+  "JS5181": {
+    "jupas_code": "JS5181",
+    "name_en": "Science (Group A) with Extended Major in Artificial Intelligence",
+    "name_zh": "理學Ａ組– 人工智能延伸主修",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5181",
+    "institution": "HKUST"
+  },
+  "JS5212": {
+    "jupas_code": "JS5212",
+    "name_en": "BEng in Computer Engineering",
+    "name_zh": "工學士（計算機工程學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5212",
+    "institution": "HKUST"
+  },
+  "JS5220": {
+    "jupas_code": "JS5220",
+    "name_en": "Department of Chemical and Biological Engineering",
+    "name_zh": "化學及生物工程學系",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5220",
+    "institution": "HKUST"
+  },
+  "JS5230": {
+    "jupas_code": "JS5230",
+    "name_en": "Department of Civil and Environmental Engineering",
+    "name_zh": "土木及環境工程學系",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5230",
+    "institution": "HKUST"
+  },
+  "JS5240": {
+    "jupas_code": "JS5240",
+    "name_en": "Department of Computer Science and Engineering",
+    "name_zh": "計算機科學及工程學系",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5240",
+    "institution": "HKUST"
+  },
+  "JS5250": {
+    "jupas_code": "JS5250",
+    "name_en": "Department of Electronic and Computer Engineering",
+    "name_zh": "電子及計算機工程學系",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5250",
+    "institution": "HKUST"
+  },
+  "JS5260": {
+    "jupas_code": "JS5260",
+    "name_en": "Department of Industrial Engineering and Decision Analytics",
+    "name_zh": "工業工程及決策分析學系",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5260",
+    "institution": "HKUST"
+  },
+  "JS5270": {
+    "jupas_code": "JS5270",
+    "name_en": "Department of Mechanical and Aerospace Engineering",
+    "name_zh": "機械及航空航天工程學系",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5270",
+    "institution": "HKUST"
+  },
+  "JS5282": {
+    "jupas_code": "JS5282",
+    "name_en": "Engineering with Extended Major in Artificial Intelligence",
+    "name_zh": "工程學 – 人工智能延伸主修",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5282",
+    "institution": "HKUST"
+  },
+  "JS5300": {
+    "jupas_code": "JS5300",
+    "name_en": "Business and Management",
+    "name_zh": "工商管理",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5300",
+    "institution": "HKUST"
+  },
+  "JS5311": {
+    "jupas_code": "JS5311",
+    "name_en": "BBA in Economics",
+    "name_zh": "工商管理學士（經濟學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5311",
+    "institution": "HKUST"
+  },
+  "JS5312": {
+    "jupas_code": "JS5312",
+    "name_en": "BBA in Finance",
+    "name_zh": "工商管理學士（金融學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5312",
+    "institution": "HKUST"
+  },
+  "JS5313": {
+    "jupas_code": "JS5313",
+    "name_en": "BBA in Global Business",
+    "name_zh": "工商管理學士（環球商業管理）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5313",
+    "institution": "HKUST"
+  },
+  "JS5314": {
+    "jupas_code": "JS5314",
+    "name_en": "BBA in Information Systems",
+    "name_zh": "工商管理學士（資訊系統學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5314",
+    "institution": "HKUST"
+  },
+  "JS5315": {
+    "jupas_code": "JS5315",
+    "name_en": "BBA in Management",
+    "name_zh": "工商管理學士（管理學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5315",
+    "institution": "HKUST"
+  },
+  "JS5316": {
+    "jupas_code": "JS5316",
+    "name_en": "BBA in Marketing",
+    "name_zh": "工商管理學士（市場學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5316",
+    "institution": "HKUST"
+  },
+  "JS5317": {
+    "jupas_code": "JS5317",
+    "name_en": "BBA in Operations Management",
+    "name_zh": "工商管理學士（營運管理學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5317",
+    "institution": "HKUST"
+  },
+  "JS5318": {
+    "jupas_code": "JS5318",
+    "name_en": "BBA in Professional Accounting",
+    "name_zh": "工商管理學士（專業會計學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5318",
+    "institution": "HKUST"
+  },
+  "JS5331": {
+    "jupas_code": "JS5331",
+    "name_en": "BSc in Economics and Finance",
+    "name_zh": "理學士（經濟及金融學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5331",
+    "institution": "HKUST"
+  },
+  "JS5332": {
+    "jupas_code": "JS5332",
+    "name_en": "BSc in Quantitative Finance",
+    "name_zh": "理學士（量化金融學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5332",
+    "institution": "HKUST"
+  },
+  "JS5411": {
+    "jupas_code": "JS5411",
+    "name_en": "BSc in Global China Studies",
+    "name_zh": "理學士（環球中國研究）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5411",
+    "institution": "HKUST"
+  },
+  "JS5412": {
+    "jupas_code": "JS5412",
+    "name_en": "BSc in Quantitative Social Analysis",
+    "name_zh": "理學士（定量社會數據分析）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5412",
+    "institution": "HKUST"
+  },
+  "JS5711": {
+    "jupas_code": "JS5711",
+    "name_en": "BSc in Innovation, Design and Technology",
+    "name_zh": "理學士（創新設計與科技）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5711",
+    "institution": "HKUST"
+  },
+  "JS5712": {
+    "jupas_code": "JS5712",
+    "name_en": "BSc in Individualized Interdisciplinary Major",
+    "name_zh": "理學士（跨學科自選主修）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5712",
+    "institution": "HKUST"
+  },
+  "JS5811": {
+    "jupas_code": "JS5811",
+    "name_en": "BSc in Biotechnology and Business",
+    "name_zh": "理學士（生物科技及商學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5811",
+    "institution": "HKUST"
+  },
+  "JS5812": {
+    "jupas_code": "JS5812",
+    "name_en": "BSc in Environmental Management and Technology",
+    "name_zh": "理學士（環境管理及科技）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5812",
+    "institution": "HKUST"
+  },
+  "JS5813": {
+    "jupas_code": "JS5813",
+    "name_en": "BSc in Mathematics and Economics",
+    "name_zh": "理學士（數學與經濟學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5813",
+    "institution": "HKUST"
+  },
+  "JS5814": {
+    "jupas_code": "JS5814",
+    "name_en": "BSc in Risk Management and Business Intelligence",
+    "name_zh": "理學士（風險管理及商業智能學）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5814",
+    "institution": "HKUST"
+  },
+  "JS5822": {
+    "jupas_code": "JS5822",
+    "name_en": "BSc in Sustainable and Green Finance",
+    "name_zh": "理學士（可持續發展及綠色金融）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5822",
+    "institution": "HKUST"
+  },
+  "JS5901": {
+    "jupas_code": "JS5901",
+    "name_en": "BEng/BSc & BBA Dual Degree Program in Technology & Management",
+    "name_zh": "科技及管理學雙學位課程",
+    "url": "https://www.jupas.edu.hk/en/programme/hkust/JS5901",
+    "institution": "HKUST"
+  },
+  "JS3000": {
+    "jupas_code": "JS3000",
+    "name_en": "Bachelor’s Degree Scheme in Interdisciplinary Studies",
+    "name_zh": "跨學科組合學士課程",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3000",
+    "institution": "PolyU"
+  },
+  "JS3003": {
+    "jupas_code": "JS3003",
+    "name_en": "Bachelor’s Degree Scheme in Business Administration",
+    "name_zh": "工商管理組合學士課程",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3003",
+    "institution": "PolyU"
+  },
+  "JS3004": {
+    "jupas_code": "JS3004",
+    "name_en": "Bachelor’s Degree Scheme in Construction and Environment",
+    "name_zh": "建設及環境組合學士課程",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3004",
+    "institution": "PolyU"
+  },
+  "JS3005": {
+    "jupas_code": "JS3005",
+    "name_en": "Bachelor’s Degree Scheme in Engineering",
+    "name_zh": "工程學科組合學士課程",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3005",
+    "institution": "PolyU"
+  },
+  "JS3006": {
+    "jupas_code": "JS3006",
+    "name_en": "Bachelor’s Degree Scheme in Computer and Mathematical Sciences",
+    "name_zh": "計算機及數學科學組合學士課程",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3006",
+    "institution": "PolyU"
+  },
+  "JS3007": {
+    "jupas_code": "JS3007",
+    "name_en": "Bachelor’s Degree Scheme in Humanities",
+    "name_zh": "人文學科組合學士課程",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3007",
+    "institution": "PolyU"
+  },
+  "JS3008": {
+    "jupas_code": "JS3008",
+    "name_en": "Bachelor’s Degree Scheme in Science",
+    "name_zh": "理學組合學士課程",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3008",
+    "institution": "PolyU"
+  },
+  "JS3030": {
+    "jupas_code": "JS3030",
+    "name_en": "BSc (Hons) in Physics with a Secondary Major in Artificial Intelligence & Data Analytics (AIDA) / Innovation and Entrepreneurship (IE)",
+    "name_zh": "物理學(榮譽)理學士副主修人工智能及數據分析 / 創新及創業",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3030",
+    "institution": "PolyU"
+  },
+  "JS3050": {
+    "jupas_code": "JS3050",
+    "name_en": "BA (Hons) Scheme in Fashion (Fashion Design / Knitwear Design / Contour Fashion and Activewear / Fashion Business / Fashion Innovation and Technology)",
+    "name_zh": "時裝(榮譽)文學士組合課程 (時裝設計 / 針織時裝設計 / 內衣及運動服裝 / 時裝商務 / 時裝創新及科技)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3050",
+    "institution": "PolyU"
+  },
+  "JS3060": {
+    "jupas_code": "JS3060",
+    "name_en": "BBA (Hons) Scheme in Accounting and Finance (Accountancy / Accounting and Finance / Digital Finance and Investment)",
+    "name_zh": "會計及金融(榮譽)工商管理學士組合課程 (會計學 / 會計及金融 / 數碼金融及投資學)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3060",
+    "institution": "PolyU"
+  },
+  "JS3070": {
+    "jupas_code": "JS3070",
+    "name_en": "BBA (Hons) Scheme in Global Business and Logistics, Aviation, Maritime, and Supply Chain Management",
+    "name_zh": "環球商業及物流、航空、航運及供應鏈管理(榮譽)工商管理學士組合課程",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3070",
+    "institution": "PolyU"
+  },
+  "JS3080": {
+    "jupas_code": "JS3080",
+    "name_en": "BBA (Hons) Scheme in Management and Marketing (Management / Marketing)",
+    "name_zh": "管理及市場學(榮譽)工商管理學士組合課程 (管理學 / 市場學)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3080",
+    "institution": "PolyU"
+  },
+  "JS3130": {
+    "jupas_code": "JS3130",
+    "name_en": "BSc (Hons) Scheme in Spatial Data Science and Smart Cities (Land Surveying and Geo-Informatics / Urban Informatics and Smart Cities)",
+    "name_zh": "空間數據科學及智慧城市(榮譽)理學士組合課程 (土地測量及地理資訊學 / 城市信息學及智慧城市)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3130",
+    "institution": "PolyU"
+  },
+  "JS3140": {
+    "jupas_code": "JS3140",
+    "name_en": "BEng (Hons) Scheme in Aviation Engineering (Aeronautical Engineering / Air Transport Engineering)",
+    "name_zh": "航空工程學(榮譽)工學士組合課程 (航空工程學 / 民航工程學)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3140",
+    "institution": "PolyU"
+  },
+  "JS3150": {
+    "jupas_code": "JS3150",
+    "name_en": "BSc (Hons) in Biomedical Engineering",
+    "name_zh": "生物醫學工程(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3150",
+    "institution": "PolyU"
+  },
+  "JS3160": {
+    "jupas_code": "JS3160",
+    "name_en": "BSc (Hons) in Sports Science and Technology",
+    "name_zh": "體育科技(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3160",
+    "institution": "PolyU"
+  },
+  "JS3170": {
+    "jupas_code": "JS3170",
+    "name_en": "BEng (Hons) Scheme in Electrical Engineering (Electrical Engineering / Transportation Systems Engineering)",
+    "name_zh": "電機工程學(榮譽)工學士組合課程 (電機工程學 / 運輸系統工程學)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3170",
+    "institution": "PolyU"
+  },
+  "JS3180": {
+    "jupas_code": "JS3180",
+    "name_en": "BEng (Hons)/BSc (Hons) Scheme in Information and Artificial Intelligence Engineering (Internet-of-Things / Artificial Intelligence / Information Security)",
+    "name_zh": "資訊及人工智能工程學(榮譽)工學士/理學士組合課程 (物聯網 / 人工智能 / 資訊安全)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3180",
+    "institution": "PolyU"
+  },
+  "JS3211": {
+    "jupas_code": "JS3211",
+    "name_en": "BEng (Hons) in Building Sciences and Engineering",
+    "name_zh": "建築科學及工程學(榮譽)工學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3211",
+    "institution": "PolyU"
+  },
+  "JS3214": {
+    "jupas_code": "JS3214",
+    "name_en": "BSc (Hons) in Architectural Studies",
+    "name_zh": "建築學(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3214",
+    "institution": "PolyU"
+  },
+  "JS3220": {
+    "jupas_code": "JS3220",
+    "name_en": "BSc (Hons) Scheme in Applied Mathematics and Finance Analytics (Applied Mathematics / Investment Science and Finance Analytics / Quantitative Finance and FinTech)",
+    "name_zh": "應用數學及金融分析(榮譽)理學士組合課程 (應用數學 / 投資科學及金融分析 / 量化金融及金融科技)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3220",
+    "institution": "PolyU"
+  },
+  "JS3223": {
+    "jupas_code": "JS3223",
+    "name_en": "BSc (Hons) Scheme in Data Science and Artificial Intelligence (Artificial Intelligence / Artificial Intelligence with Financial Technology / Data Science and Analytics)",
+    "name_zh": "數據科學及人工智能(榮譽)理學士組合課程 (人工智能 / 人工智能兼金融科技 / 數據科學及分析)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3223",
+    "institution": "PolyU"
+  },
+  "JS3236": {
+    "jupas_code": "JS3236",
+    "name_en": "BEng (Hons) Scheme in Product Innovation and Smart Manufacturing (Product Innovation with Marketing / Smart Manufacturing)",
+    "name_zh": "產品創新及智能製造(榮譽)工學士組合課程 (產品創新兼市場學 / 智能製造)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3236",
+    "institution": "PolyU"
+  },
+  "JS3237": {
+    "jupas_code": "JS3237",
+    "name_en": "BSc (Hons) Scheme in Intelligent Supply Chain and Engineering Management (Intelligent Supply Chain / Engineering Management with Data Analytics / Aviation Operations and Systems)",
+    "name_zh": "智能供應鏈及工程管理(榮譽)理學士組合課程 (智能供應鏈 / 工程管理兼數據分析 / 航空營運及系統學)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3237",
+    "institution": "PolyU"
+  },
+  "JS3240": {
+    "jupas_code": "JS3240",
+    "name_en": "BA (Hons) in English and Applied Linguistics",
+    "name_zh": "英文及應用語言學(榮譽)文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3240",
+    "institution": "PolyU"
+  },
+  "JS3242": {
+    "jupas_code": "JS3242",
+    "name_en": "BSc (Hons) in Speech Therapy",
+    "name_zh": "言語治療(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3242",
+    "institution": "PolyU"
+  },
+  "JS3243": {
+    "jupas_code": "JS3243",
+    "name_en": "BSc (Hons) in Language Science and Technology",
+    "name_zh": "語言科學及技術(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3243",
+    "institution": "PolyU"
+  },
+  "JS3250": {
+    "jupas_code": "JS3250",
+    "name_en": "BA (Hons) Scheme in Applied Social Sciences (Social Work / Social Policy and Social Entrepreneurship)",
+    "name_zh": "應用社會科學(榮譽)文學士組合課程 (社會工作 / 社會政策及社會創業)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3250",
+    "institution": "PolyU"
+  },
+  "JS3255": {
+    "jupas_code": "JS3255",
+    "name_en": "BSc (Hons) Scheme in Food Science and Nutrition (Food Safety and Technology / Human Nutrition and Health)",
+    "name_zh": "食品科學及營養學(榮譽)理學士組合課程 (食品科技與食物安全 / 人類營養學及健康)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3255",
+    "institution": "PolyU"
+  },
+  "JS3290": {
+    "jupas_code": "JS3290",
+    "name_en": "BSc (Hons) in Optometry",
+    "name_zh": "眼科視光學(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3290",
+    "institution": "PolyU"
+  },
+  "JS3310": {
+    "jupas_code": "JS3310",
+    "name_en": "BSc (Hons) Scheme in Hotel and Tourism Management (Hotel Management / Smart Tourism and Hospitality / Event and Experience Management)",
+    "name_zh": "酒店及旅遊管理(榮譽)理學士組合課程 (酒店管理 / 智慧旅遊及酒店產業 / 會展及體驗管理)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3310",
+    "institution": "PolyU"
+  },
+  "JS3320": {
+    "jupas_code": "JS3320",
+    "name_en": "BA (Hons) in Chinese History and Culture",
+    "name_zh": "中國歷史及文化(榮譽)文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3320",
+    "institution": "PolyU"
+  },
+  "JS3337": {
+    "jupas_code": "JS3337",
+    "name_en": "BSc (Hons) in Mental Health Nursing",
+    "name_zh": "精神健康護理學(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3337",
+    "institution": "PolyU"
+  },
+  "JS3375": {
+    "jupas_code": "JS3375",
+    "name_en": "BEng (Hons) in Environmental Engineering and Sustainable Development",
+    "name_zh": "環境工程及可持續發展學(榮譽)工學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3375",
+    "institution": "PolyU"
+  },
+  "JS3478": {
+    "jupas_code": "JS3478",
+    "name_en": "BSc (Hons) in Medical Laboratory Science",
+    "name_zh": "醫療化驗科學(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3478",
+    "institution": "PolyU"
+  },
+  "JS3569": {
+    "jupas_code": "JS3569",
+    "name_en": "BA (Hons) Scheme in Design (Advertising Design/Environmental Design/Immersive Media and Game Design/Information Design/Interaction Design/Interior Design/Product Design/Service Design/Social Design)",
+    "name_zh": "設計學(榮譽)文學士組合課程 (廣告設計/環境設計/沉浸式媒體與遊戲設計/信息設計/交互設計/室内設計/產品設計/服務創新設計/社會創新設計)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3569",
+    "institution": "PolyU"
+  },
+  "JS3612": {
+    "jupas_code": "JS3612",
+    "name_en": "BSc (Hons) in Radiography",
+    "name_zh": "放射學(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3612",
+    "institution": "PolyU"
+  },
+  "JS3624": {
+    "jupas_code": "JS3624",
+    "name_en": "BSc (Hons) in Occupational Therapy",
+    "name_zh": "職業治療學(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3624",
+    "institution": "PolyU"
+  },
+  "JS3636": {
+    "jupas_code": "JS3636",
+    "name_en": "BSc (Hons) in Physiotherapy",
+    "name_zh": "物理治療學(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3636",
+    "institution": "PolyU"
+  },
+  "JS3648": {
+    "jupas_code": "JS3648",
+    "name_en": "BSc (Hons) in Nursing",
+    "name_zh": "護理學(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3648",
+    "institution": "PolyU"
+  },
+  "JS3739": {
+    "jupas_code": "JS3739",
+    "name_en": "BEng (Hons) in Civil Engineering",
+    "name_zh": "土木工程學(榮譽)工學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3739",
+    "institution": "PolyU"
+  },
+  "JS3741": {
+    "jupas_code": "JS3741",
+    "name_en": "BEng (Hons) Scheme in Mechanical Engineering (Intelligent Robotics Engineering / Mechanical Engineering)",
+    "name_zh": "機械工程學(榮譽)工學士組合課程 (智能機械人工程學 / 機械工程學)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3741",
+    "institution": "PolyU"
+  },
+  "JS3789": {
+    "jupas_code": "JS3789",
+    "name_en": "BSc (Hons) in Surveying",
+    "name_zh": "地產及建設測量學(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3789",
+    "institution": "PolyU"
+  },
+  "JS3791": {
+    "jupas_code": "JS3791",
+    "name_en": "BSc (Hons) in Building Engineering and Management",
+    "name_zh": "建築工程及管理學(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3791",
+    "institution": "PolyU"
+  },
+  "JS3868": {
+    "jupas_code": "JS3868",
+    "name_en": "BSc (Hons) Scheme in Computing and AI (Computer Science / Enterprise Information Systems)",
+    "name_zh": "電子計算及人工智能(榮譽)理學士組合課程 (計算機科學 / 企業信息管理)",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3868",
+    "institution": "PolyU"
+  },
+  "JS3923": {
+    "jupas_code": "JS3923",
+    "name_en": "BSc (Hons) in Applied Biology with Biotechnology",
+    "name_zh": "應用生物兼生物科技(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3923",
+    "institution": "PolyU"
+  },
+  "JS3997": {
+    "jupas_code": "JS3997",
+    "name_en": "BSc (Hons) in Chemical Technology",
+    "name_zh": "化學科技(榮譽)理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/polyu/JS3997",
+    "institution": "PolyU"
+  },
+  "JS9009": {
+    "jupas_code": "JS9009",
+    "name_en": "Bachelor of Social Sciences with Honours",
+    "name_zh": "社會科學榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9009",
+    "institution": "HKMU"
+  },
+  "JS9010": {
+    "jupas_code": "JS9010",
+    "name_en": "Bachelor of Social Sciences with Honours in Psychology",
+    "name_zh": "心理學榮譽社會科學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9010",
+    "institution": "HKMU"
+  },
+  "JS9011": {
+    "jupas_code": "JS9011",
+    "name_en": "Bachelor of Arts with Honours in Chinese",
+    "name_zh": "中文榮譽文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9011",
+    "institution": "HKMU"
+  },
+  "JS9013": {
+    "jupas_code": "JS9013",
+    "name_en": "Bachelor of Arts with Honours in Language Studies and Translation",
+    "name_zh": "語言研究與翻譯榮譽文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9013",
+    "institution": "HKMU"
+  },
+  "JS9016": {
+    "jupas_code": "JS9016",
+    "name_en": "Bachelor of Arts with Honours in Creative Advertising and Media Design",
+    "name_zh": "創意廣告及媒體設計榮譽文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9016",
+    "institution": "HKMU"
+  },
+  "JS9019": {
+    "jupas_code": "JS9019",
+    "name_en": "Bachelor of Arts with Honours in English Language and Culture",
+    "name_zh": "英語及文化榮譽文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9019",
+    "institution": "HKMU"
+  },
+  "JS9210": {
+    "jupas_code": "JS9210",
+    "name_en": "Bachelor of Business Administration with Honours in World Business",
+    "name_zh": "全球商業榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9210",
+    "institution": "HKMU"
+  },
+  "JS9220": {
+    "jupas_code": "JS9220",
+    "name_en": "Bachelor of Business Administration with Honours in Professional Accounting",
+    "name_zh": "專業會計榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9220",
+    "institution": "HKMU"
+  },
+  "JS9230": {
+    "jupas_code": "JS9230",
+    "name_en": "Bachelor of Business Administration with Honours in Business Management",
+    "name_zh": "商業管理學榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9230",
+    "institution": "HKMU"
+  },
+  "JS9240": {
+    "jupas_code": "JS9240",
+    "name_en": "Bachelor of Business Administration with Honours in Global Business",
+    "name_zh": "環球商業榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9240",
+    "institution": "HKMU"
+  },
+  "JS9262": {
+    "jupas_code": "JS9262",
+    "name_en": "Bachelor of Business Administration with Honours in Human Resource Management",
+    "name_zh": "人力資源管理學榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9262",
+    "institution": "HKMU"
+  },
+  "JS9266": {
+    "jupas_code": "JS9266",
+    "name_en": "Bachelor of Business Administration with Honours in Marketing",
+    "name_zh": "市場學榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9266",
+    "institution": "HKMU"
+  },
+  "JS9276": {
+    "jupas_code": "JS9276",
+    "name_en": "Bachelor of Business Administration with Honours in Real Estate and Surveying",
+    "name_zh": "房地產及測量學榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9276",
+    "institution": "HKMU"
+  },
+  "JS9280": {
+    "jupas_code": "JS9280",
+    "name_en": "Bachelor of Applied Psychology with Honours, Bachelor of Business Management with Honours",
+    "name_zh": "應用心理學榮譽學士，商業管理榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9280",
+    "institution": "HKMU"
+  },
+  "JS9291": {
+    "jupas_code": "JS9291",
+    "name_en": "Bachelor of Business Administration with Honours in Sustainable Tourism and Hospitality Management",
+    "name_zh": "持續旅遊及款待管理榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9291",
+    "institution": "HKMU"
+  },
+  "JS9294": {
+    "jupas_code": "JS9294",
+    "name_en": "Bachelor of Business Administration with Honours in Sports and eSports Management",
+    "name_zh": "運動及電競運動管理榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9294",
+    "institution": "HKMU"
+  },
+  "JS9520": {
+    "jupas_code": "JS9520",
+    "name_en": "Bachelor of Education with Honours (Putonghua and Chinese Language Education) and Bachelor of Language Studies with Honours (Chinese Linguistic Studies)",
+    "name_zh": "教育榮譽學士（普通話及中文教育）及語言研究榮譽學士（漢語語言學研究）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9520",
+    "institution": "HKMU"
+  },
+  "JS9530": {
+    "jupas_code": "JS9530",
+    "name_en": "Bachelor of Education with Honours in English Language Teaching and Bachelor of English Language Studies with Honours",
+    "name_zh": "英語教學榮譽教育學士及英語研究榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9530",
+    "institution": "HKMU"
+  },
+  "JS9540": {
+    "jupas_code": "JS9540",
+    "name_en": "Bachelor of English Language Studies with Honours",
+    "name_zh": "英語研究榮譽學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9540",
+    "institution": "HKMU"
+  },
+  "JS9550": {
+    "jupas_code": "JS9550",
+    "name_en": "Bachelor of Language Studies with Honours (Applied Chinese Language Studies)",
+    "name_zh": "語言研究榮譽學士（應用中國語言）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9550",
+    "institution": "HKMU"
+  },
+  "JS9560": {
+    "jupas_code": "JS9560",
+    "name_en": "Bachelor of Education with Honours (Chinese Language Teaching) and Bachelor of Language Studies with Honours (Applied Chinese Language Studies)",
+    "name_zh": "教育榮譽學士（中國語文教學）及語言研究榮譽學士（應用中國語言）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9560",
+    "institution": "HKMU"
+  },
+  "JS9580": {
+    "jupas_code": "JS9580",
+    "name_en": "Bachelor of Education with Honours in Early Childhood Education (Leadership and Special Educational Needs)",
+    "name_zh": "教育榮譽學士（幼兒教育：領導及特殊教育需要）",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9580",
+    "institution": "HKMU"
+  },
+  "JS9719": {
+    "jupas_code": "JS9719",
+    "name_en": "Bachelor of Science with Honours in Cyber and Computer Security",
+    "name_zh": "網路及電腦安全榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9719",
+    "institution": "HKMU"
+  },
+  "JS9720": {
+    "jupas_code": "JS9720",
+    "name_en": "Bachelor of Engineering with Honours in Electronic and Computer Engineering",
+    "name_zh": "電子及電腦工程學榮譽工學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9720",
+    "institution": "HKMU"
+  },
+  "JS9731": {
+    "jupas_code": "JS9731",
+    "name_en": "Bachelor of Science with Honours in Environmental Science and Green Management",
+    "name_zh": "環境科學與綠色管理榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9731",
+    "institution": "HKMU"
+  },
+  "JS9732": {
+    "jupas_code": "JS9732",
+    "name_en": "Bachelor of Science with Honours in Biomedical Sciences and Biotechnology",
+    "name_zh": "生物醫學與生物科技榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9732",
+    "institution": "HKMU"
+  },
+  "JS9733": {
+    "jupas_code": "JS9733",
+    "name_en": "Bachelor of Science with Honours in Science (STEAM)",
+    "name_zh": "科學（ＳＴＥＡＭ）榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9733",
+    "institution": "HKMU"
+  },
+  "JS9776": {
+    "jupas_code": "JS9776",
+    "name_en": "Bachelor of Science with Honours in Building Engineering and Management",
+    "name_zh": "建造工程與管理榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/hkmu/JS9776",
+    "institution": "HKMU"
+  },
+  "JSSA01": {
+    "jupas_code": "JSSA01",
+    "name_en": "Offered by SFU: Bachelor of Nursing (Honours)",
+    "name_zh": "由聖方濟各大學開辦：護理學（榮譽）學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA01",
+    "institution": "SSSDP"
+  },
+  "JSSA02": {
+    "jupas_code": "JSSA02",
+    "name_en": "Offered by SFU: Bachelor of Science (Honours) in Artificial Intelligence and Digital Entertainment",
+    "name_zh": "由聖方濟各大學開辦：人工智能及數碼娛樂（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA02",
+    "institution": "SSSDP"
+  },
+  "JSSA03": {
+    "jupas_code": "JSSA03",
+    "name_en": "Offered by SFU: Bachelor of Science (Honours) in Physiotherapy",
+    "name_zh": "由聖方濟各大學開辦：物理治療學（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA03",
+    "institution": "SSSDP"
+  },
+  "JSSA04": {
+    "jupas_code": "JSSA04",
+    "name_en": "Offered by SFU: Bachelor of Science (Honours) in Artificial Intelligence",
+    "name_zh": "由聖方濟各大學開辦：人工智能（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA04",
+    "institution": "SSSDP"
+  },
+  "JSSA05": {
+    "jupas_code": "JSSA05",
+    "name_en": "Offered by SFU: Bachelor of Arts (Honours) in Translation Technology",
+    "name_zh": "由聖方濟各大學開辦：翻譯科技（榮譽）文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA05",
+    "institution": "SSSDP"
+  },
+  "JSSA06": {
+    "jupas_code": "JSSA06",
+    "name_en": "Offered by SFU: Bachelor of Business Administration (Honours) in Applied Hotel and Tourism Management",
+    "name_zh": "由聖方濟各大學開辦：工商管理（榮譽）酒店及旅遊管理應用學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA06",
+    "institution": "SSSDP"
+  },
+  "JSSC02": {
+    "jupas_code": "JSSC02",
+    "name_en": "Offered by HKCHC: Bachelor of Science (Honours) in Architecture",
+    "name_zh": "由香港珠海學院開辦：建築學（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSC02",
+    "institution": "SSSDP"
+  },
+  "JSSH01": {
+    "jupas_code": "JSSH01",
+    "name_en": "Offered by HSUHK: Bachelor of Business Administration (Honours) in Supply Chain Management",
+    "name_zh": "由香港恒生大學開辦：供應鏈管理工商管理（榮譽）學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH01",
+    "institution": "SSSDP"
+  },
+  "JSSH02": {
+    "jupas_code": "JSSH02",
+    "name_en": "Offered by HSUHK: Bachelor of Science (Honours) in Actuarial Studies and Insurance",
+    "name_zh": "由香港恒生大學開辦：精算及保險 （榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH02",
+    "institution": "SSSDP"
+  },
+  "JSSH03": {
+    "jupas_code": "JSSH03",
+    "name_en": "Offered by HSUHK: Bachelor of Science (Honours) in Applied Computing",
+    "name_zh": "由香港恒生大學開辦：計算機應用（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH03",
+    "institution": "SSSDP"
+  },
+  "JSSH04": {
+    "jupas_code": "JSSH04",
+    "name_en": "Offered by HSUHK: Bachelor of Science (Honours) in Data Science and Business Intelligence",
+    "name_zh": "由香港恒生大學開辦：數據科學及商業智能學（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH04",
+    "institution": "SSSDP"
+  },
+  "JSSH05": {
+    "jupas_code": "JSSH05",
+    "name_en": "Offered by HSUHK: Bachelor of Science (Honours) in Business Analytics and Information Management",
+    "name_zh": "由香港恒生大學開辦：商業分析與資訊管理（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH05",
+    "institution": "SSSDP"
+  },
+  "JSSH06": {
+    "jupas_code": "JSSH06",
+    "name_en": "Offered by HSUHK: Bachelor of Arts (Honours) in Art and Design",
+    "name_zh": "由香港恒生大學開辦：藝術設計（榮譽）文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSH06",
+    "institution": "SSSDP"
+  },
+  "JSST01": {
+    "jupas_code": "JSST01",
+    "name_en": "Offered by TWC: Bachelor of Health Science (Honours) in Nursing",
+    "name_zh": "由東華學院開辦：護理學（榮譽）健康科學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSST01",
+    "institution": "SSSDP"
+  },
+  "JSST02": {
+    "jupas_code": "JSST02",
+    "name_en": "Offered by TWC: Bachelor of Science (Honours) in Medical Laboratory Science",
+    "name_zh": "由東華學院開辦：醫療化驗科學（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSST02",
+    "institution": "SSSDP"
+  },
+  "JSST03": {
+    "jupas_code": "JSST03",
+    "name_en": "Offered by TWC: Bachelor of Science (Honours) in Radiation Therapy",
+    "name_zh": "由東華學院開辦：放射治療學（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSST03",
+    "institution": "SSSDP"
+  },
+  "JSST04": {
+    "jupas_code": "JSST04",
+    "name_en": "Offered by TWC: Bachelor of Science (Honours) in Occupational Therapy",
+    "name_zh": "由東華學院開辦：職業治療學（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSST04",
+    "institution": "SSSDP"
+  },
+  "JSST05": {
+    "jupas_code": "JSST05",
+    "name_en": "Offered by TWC: Bachelor of Science (Honours) in Physiotherapy",
+    "name_zh": "由東華學院開辦：物理治療學（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSST05",
+    "institution": "SSSDP"
+  },
+  "JSST06": {
+    "jupas_code": "JSST06",
+    "name_en": "Offered by TWC: Bachelor of Science (Honours) in Applied Gerontology",
+    "name_zh": "由東華學院開辦：應用老年學（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSST06",
+    "institution": "SSSDP"
+  },
+  "JSST07": {
+    "jupas_code": "JSST07",
+    "name_en": "Offered by TWC: Bachelor of Health Information and Services Management (Honours)",
+    "name_zh": "由東華學院開辦：醫療資訊及服務管理（榮譽）學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSST07",
+    "institution": "SSSDP"
+  },
+  "JSST08": {
+    "jupas_code": "JSST08",
+    "name_en": "Offered by TWC: Bachelor of Science (Honours) in Medical Imaging",
+    "name_zh": "由東華學院開辦：醫療影像學（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSST08",
+    "institution": "SSSDP"
+  },
+  "JSSU12": {
+    "jupas_code": "JSSU12",
+    "name_en": "Offered by HKMU: Bachelor of Arts with Honours in Creative Writing and Film Arts",
+    "name_zh": "由香港都會大學開辦：創意寫作與電影藝術榮譽文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU12",
+    "institution": "SSSDP"
+  },
+  "JSSU14": {
+    "jupas_code": "JSSU14",
+    "name_en": "Offered by HKMU: Bachelor of Fine Arts with Honours in Animation and Visual Effects",
+    "name_zh": "由香港都會大學開辦：動畫及視覺特效榮譽藝術學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU14",
+    "institution": "SSSDP"
+  },
+  "JSSU15": {
+    "jupas_code": "JSSU15",
+    "name_en": "Offered by HKMU: Bachelor of Fine Arts with Honours in Imaging Design and Digital Art",
+    "name_zh": "由香港都會大學開辦：影像設計及數碼藝術榮譽藝術學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU15",
+    "institution": "SSSDP"
+  },
+  "JSSU18": {
+    "jupas_code": "JSSU18",
+    "name_en": "Offered by HKMU: Bachelor of Arts with Honours in New Music and Interactive Entertainment",
+    "name_zh": "由香港都會大學開辦：新音樂及互動娛樂榮譽文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU18",
+    "institution": "SSSDP"
+  },
+  "JSSU40": {
+    "jupas_code": "JSSU40",
+    "name_en": "Offered by HKMU: Bachelor of Nursing with Honours in General Health Care",
+    "name_zh": "由香港都會大學開辦：護理學榮譽學士（普通科）",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU40",
+    "institution": "SSSDP"
+  },
+  "JSSU50": {
+    "jupas_code": "JSSU50",
+    "name_en": "Offered by HKMU: Bachelor of Nursing with Honours in Mental Health Care",
+    "name_zh": "由香港都會大學開辦：護理學榮譽學士（精神科）",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU50",
+    "institution": "SSSDP"
+  },
+  "JSSU55": {
+    "jupas_code": "JSSU55",
+    "name_en": "Offered by HKMU: Bachelor of Science with Honours in Physiotherapy",
+    "name_zh": "由香港都會大學開辦：物理治療學榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU55",
+    "institution": "SSSDP"
+  },
+  "JSSU61": {
+    "jupas_code": "JSSU61",
+    "name_en": "Offered by HKMU: Bachelor of Applied Science with Honours in Integrated Testing, Inspection and Certification",
+    "name_zh": "由香港都會大學開辦：綜合檢測和認證榮譽應用理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU61",
+    "institution": "SSSDP"
+  },
+  "JSSU66": {
+    "jupas_code": "JSSU66",
+    "name_en": "Offered by HKMU: Bachelor of Science with Honours in Diagnostic Radiography",
+    "name_zh": "由香港都會大學開辦：放射診斷學榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU66",
+    "institution": "SSSDP"
+  },
+  "JSSU67": {
+    "jupas_code": "JSSU67",
+    "name_en": "Offered by HKMU: Bachelor of Science with Honours in Medical Laboratory Science",
+    "name_zh": "由香港都會大學開辦：醫療化驗科學榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU67",
+    "institution": "SSSDP"
+  },
+  "JSSU69": {
+    "jupas_code": "JSSU69",
+    "name_en": "Offered by HKMU: Bachelor of Science with Honours in Food Testing Science",
+    "name_zh": "由香港都會大學開辦：食品測試科學榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU69",
+    "institution": "SSSDP"
+  },
+  "JSSU70": {
+    "jupas_code": "JSSU70",
+    "name_en": "Offered by HKMU: Bachelor of Science with Honours in Data Science and Artificial Intelligence",
+    "name_zh": "由香港都會大學開辦：數據科學及人工智能榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU70",
+    "institution": "SSSDP"
+  },
+  "JSSU72": {
+    "jupas_code": "JSSU72",
+    "name_en": "Offered by HKMU: Bachelor of Science with Honours in Computer Science",
+    "name_zh": "由香港都會大學開辦：電腦科學榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU72",
+    "institution": "SSSDP"
+  },
+  "JSSU75": {
+    "jupas_code": "JSSU75",
+    "name_en": "Offered by HKMU: Bachelor of Applied Science with Honours in Robotics and Automation Engineering",
+    "name_zh": "由香港都會大學開辦：機器人和自動化工程榮譽應用理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU75",
+    "institution": "SSSDP"
+  },
+  "JSSU77": {
+    "jupas_code": "JSSU77",
+    "name_en": "Offered by HKMU: Bachelor of Science with Honours in Construction Management and Quantity Surveying",
+    "name_zh": "由香港都會大學開辦：建築管理及工料測量學榮譽理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU77",
+    "institution": "SSSDP"
+  },
+  "JSSU78": {
+    "jupas_code": "JSSU78",
+    "name_en": "Offered by HKMU: Bachelor of Engineering with Honours in Building Services Engineering and Sustainable Development",
+    "name_zh": "由香港都會大學開辦：屋宇設備工程及可持續發展榮譽工學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU78",
+    "institution": "SSSDP"
+  },
+  "JSSU79": {
+    "jupas_code": "JSSU79",
+    "name_en": "Offered by HKMU: Bachelor of Engineering with Honours in Civil Engineering",
+    "name_zh": "由香港都會大學開辦：土木工程榮譽工學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU79",
+    "institution": "SSSDP"
+  },
+  "JSSU90": {
+    "jupas_code": "JSSU90",
+    "name_en": "Offered by HKMU: Bachelor of Business Administration with Honours in International Hospitality and Attractions Management",
+    "name_zh": "由香港都會大學開辦：國際款待及景區管理榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU90",
+    "institution": "SSSDP"
+  },
+  "JSSU93": {
+    "jupas_code": "JSSU93",
+    "name_en": "Offered by HKMU: Bachelor of Business Administration with Honours in Aviation Services Management",
+    "name_zh": "由香港都會大學開辦：航空服務管理榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU93",
+    "institution": "SSSDP"
+  },
+  "JSSU95": {
+    "jupas_code": "JSSU95",
+    "name_en": "Offered by HKMU: Bachelor of Business Administration with Honours in Sports and Recreation Management",
+    "name_zh": "由香港都會大學開辦：運動及康樂管理榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU95",
+    "institution": "SSSDP"
+  },
+  "JSSU96": {
+    "jupas_code": "JSSU96",
+    "name_en": "Offered by HKMU: Bachelor of Business Administration with Honours in Finance and Financial Technology",
+    "name_zh": "由香港都會大學開辦：財務及金融科技榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU96",
+    "institution": "SSSDP"
+  },
+  "JSSU97": {
+    "jupas_code": "JSSU97",
+    "name_en": "Offered by HKMU: Bachelor of Business Administration with Honours in Global Marketing and Supply Chain Management",
+    "name_zh": "由香港都會大學開辦：環球市場及供應鏈管理榮譽工商管理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSU97",
+    "institution": "SSSDP"
+  },
+  "JSSV01": {
+    "jupas_code": "JSSV01",
+    "name_en": "Offered by VTC-THEi: Bachelor of Arts (Honours) in Fashion Design",
+    "name_zh": "由高科院開辦：時裝設計（榮譽）文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV01",
+    "institution": "SSSDP"
+  },
+  "JSSV02": {
+    "jupas_code": "JSSV02",
+    "name_en": "Offered by VTC-THEi: Bachelor of Arts (Honours) in Product Design",
+    "name_zh": "由高科院開辦：產品設計（榮譽）文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV02",
+    "institution": "SSSDP"
+  },
+  "JSSV03": {
+    "jupas_code": "JSSV03",
+    "name_en": "Offered by VTC-THEi: Bachelor of Arts (Honours) in Landscape Architecture",
+    "name_zh": "由高科院開辦：園境建築（榮譽）文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV03",
+    "institution": "SSSDP"
+  },
+  "JSSV04": {
+    "jupas_code": "JSSV04",
+    "name_en": "Offered by VTC-THEi: Bachelor of Arts (Honours) in Culinary Arts and Management",
+    "name_zh": "由高科院開辦：廚藝及管理（榮譽）文學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV04",
+    "institution": "SSSDP"
+  },
+  "JSSV05": {
+    "jupas_code": "JSSV05",
+    "name_en": "Offered by VTC-THEi: Bachelor of Engineering (Honours) in Civil Engineering",
+    "name_zh": "由高科院開辦：土木工程（榮譽）工學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV05",
+    "institution": "SSSDP"
+  },
+  "JSSV07": {
+    "jupas_code": "JSSV07",
+    "name_en": "Offered by VTC-THEi: Bachelor of Science (Honours) in Horticulture, Arboriculture and Landscape Management",
+    "name_zh": "由高科院開辦：園藝樹藝及園境管理（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV07",
+    "institution": "SSSDP"
+  },
+  "JSSV08": {
+    "jupas_code": "JSSV08",
+    "name_en": "Offered by VTC-THEi: Bachelor of Science (Honours) in Surveying",
+    "name_zh": "由高科院開辦：測量學（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV08",
+    "institution": "SSSDP"
+  },
+  "JSSV09": {
+    "jupas_code": "JSSV09",
+    "name_en": "Offered by VTC-THEi: Bachelor of Social Sciences (Honours) in Sports and Recreation Management",
+    "name_zh": "由高科院開辦：運動及康樂管理（榮譽）社會科學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV09",
+    "institution": "SSSDP"
+  },
+  "JSSV10": {
+    "jupas_code": "JSSV10",
+    "name_en": "Offered by VTC-THEi: Bachelor of Engineering (Honours) in Building Services Engineering",
+    "name_zh": "由高科院開辦：屋宇設備工程（榮譽）工學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV10",
+    "institution": "SSSDP"
+  },
+  "JSSV13": {
+    "jupas_code": "JSSV13",
+    "name_en": "Offered by VTC-THEi: Bachelor of Social Sciences (Honours) in Sports Coaching",
+    "name_zh": "由高科院開辦：運動教練(榮譽)社會科學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV13",
+    "institution": "SSSDP"
+  },
+  "JSSV14": {
+    "jupas_code": "JSSV14",
+    "name_en": "Offered by VTC-THEi: Bachelor of Social Sciences (Honours) in Sports Therapy",
+    "name_zh": "由高科院開辦：運動治療(榮譽)社會科學學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSV14",
+    "institution": "SSSDP"
+  },
+  "JSSW01": {
+    "jupas_code": "JSSW01",
+    "name_en": "Offered by UOWCHK: Bachelor of Aviation (Honours) in Operations and Management",
+    "name_zh": "由香港伍倫貢學院開辦：營運及管理（榮譽）航空學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSW01",
+    "institution": "SSSDP"
+  },
+  "JSSW02": {
+    "jupas_code": "JSSW02",
+    "name_en": "Offered by UOWCHK: Bachelor of Maritime Services and Operations Management (Honours)",
+    "name_zh": "由香港伍倫貢學院開辦：航運服務及營運管理學士（榮譽）",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSW02",
+    "institution": "SSSDP"
+  },
+  "JSSY01": {
+    "jupas_code": "JSSY01",
+    "name_en": "Offered by HKSYU: Bachelor of Commerce (Honours) in Financial Technology",
+    "name_zh": "由香港樹仁大學開辦： 金融科技（榮譽）商學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSY01",
+    "institution": "SSSDP"
+  },
+  "JSSY02": {
+    "jupas_code": "JSSY02",
+    "name_en": "Offered by HKSYU: Bachelor of Science with Honours in Applied Data Science",
+    "name_zh": "由香港樹仁大學開辦：應用數據科學（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSY02",
+    "institution": "SSSDP"
+  },
+  "JSSY03": {
+    "jupas_code": "JSSY03",
+    "name_en": "Offered by HKSYU: Bachelor of Science with Honours in Digital Solutions for Entertainment and Game Applications",
+    "name_zh": "由香港樹仁大學開辦：娛樂及遊戲應用數碼方案（榮譽）理學士",
+    "url": "https://www.jupas.edu.hk/en/programme/sssdp/JSSY03",
+    "institution": "SSSDP"
+  }
+}

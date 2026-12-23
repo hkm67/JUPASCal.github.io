@@ -2126,6 +2126,18 @@ def unify_data():
                 }
 
                 rem = entry.get('requirement_remarks') or req26.get('remarks')
+                # The cached API still lists the previous intake's rules for
+                # these two programmes. CUHK's 2026 JUPAS booklet (p. 11) and
+                # the 2026 JUPAS detail tables agree on both requirements.
+                if code == "JS4525":
+                    obj["min_requirements_2026"]["elect1"] = build_cuhk_elective(
+                        "", "Chemistry", "ACHEM >= 3"
+                    )
+                    # Drop the superseded "preferred" text from both UI surfaces.
+                    rem = obj["remarks"] = ""
+                elif code == "JS4725":
+                    obj["min_requirements_2026"]["eng"] = "3"
+
                 if rem and rem not in ["--", ""]:
                     rem_clean = clean_raw_string(re.sub(r'<[^>]+>', ' ', rem).strip())
                     rem_clean = rem_clean.replace(" preferred: ", " preferred:\n")

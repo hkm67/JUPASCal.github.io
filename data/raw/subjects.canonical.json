@@ -97,8 +97,24 @@
     "eSports Technology and Management",
     "Tech Basics",
     "Aviation Studies",
-    "Railway Studies"
+    "Railway Studies",
+    "Cultural and Creative Product Design",
+    "Modern Logistics Studies",
+    "Cybersecurity",
+    "Film Production",
+    "Digital Advertising",
+    "Sports Coaching and Management",
+    "KOL Marketing and Generative AI"
   ],
+  "category_b_available_from": {
+    "Cultural and Creative Product Design": 2027,
+    "Modern Logistics Studies": 2027,
+    "Cybersecurity": 2027,
+    "Film Production": 2027,
+    "Digital Advertising": 2027,
+    "Sports Coaching and Management": 2027,
+    "KOL Marketing and Generative AI": 2028
+  },
   "math_extended": {
     "combined": "Mathematics Extended Part (Module 1 or 2)",
     "module_1": "Mathematics Extended Part (Module 1)",

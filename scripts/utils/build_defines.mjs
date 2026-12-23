@@ -5,6 +5,7 @@
 // those globals are `undefined` in a bundled audit and throw at eval time. This
 // mirrors vite.config.ts's `define` so any harness that imports it stays in sync
 // — add a new Vite define here too and every audit keeps working.
+import { runtime } from "./runtime_data.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -14,7 +15,7 @@ const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));
 
 let programmeCount = 0;
 try {
-  programmeCount = JSON.parse(readFileSync(resolve(ROOT, "data/processed/JUPAS_2026_Unified_Data.json"), "utf8")).length;
+  programmeCount = JSON.parse(readFileSync(resolve(ROOT, runtime.programmes), "utf8")).length;
 } catch {
   // Data file absent — leave the count at 0; audits that need it fetch data separately.
 }

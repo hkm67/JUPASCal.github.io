@@ -59,6 +59,19 @@ npm run audit:apl          # Applied Learning (Category B) model consistency
 
 ## Data pipeline
 
+For 2027 entry, see the [rollover plan](docs/manuals/ROLLOVER_2027.md) and
+[public source review](docs/manuals/JUPAS_2027_SOURCE_CHECK.md). Use
+`npm run review:2027` in the configured jupascal environment to reproduce the
+review offline. Run `npm run build:2027` to build a searchable standalone
+preview at `build/preview-2027/index.html`. CityUHK has an experimental scorer.
+Other institutions show published data only.
+
+Run `npm run verify:quick` for a short check of the 2026 calculator. For
+per-programme results, run `npm run verify:standard` followed by
+`npm run verify:report` and open `build/verification/coverage.md`.
+
+The commands below rebuild the 2026 cycle.
+
 The app ships a single processed dataset
 (`data/processed/JUPAS_2026_Unified_Data.json`). It's regenerated from
 per-institution scrapers and source PDFs/Excel under `scripts/` — only needed if

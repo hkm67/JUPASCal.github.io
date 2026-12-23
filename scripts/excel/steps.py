@@ -153,14 +153,57 @@ def _pool_members(subjects):
     return cores, has_m, zh
 
 
+def _slot_winner(r, keys, i):
+    rng = f"${keys[0]}{r}:${keys[-1]}{r}"
+    return f"AND({keys[i]}{r}>0,MATCH(MAX({rng}),{rng},0)={i + 1})"
+
+
+def _emit_named_electives(ws, r, sr, rules):
+    """CityU JS1050–53: claim one science, then one *remaining* elective.
+    JS1053 gives Economics/BAFS priority over the lower-weight fallback.
+    Keep each position in one helper range, with a +100 priority offset
+    (well above 8.5 points). These ranking keys never enter the score.
+    """
+    first, *second = rules
+    if (len(second) not in (1, 2) or any(rule["slot"] != "elective-2" for rule in second)
+            or any(rule["count"] != 1 for rule in rules)):
+        raise ValueError("Unexpected named elective slot layout")
+    cols = ("O", "P", "Q", "R", "S")
+    first_keys, second_keys = [region[3:] for region in BEST_OF_REGIONS]
+
+    def rank(rule, col, priority=0):
+        _, has_m, zh = _pool_members(rule["subjects"])
+        if col == "O":
+            matches = f'G{r}="v"' if has_m else "FALSE"
+        else:
+            matches = "OR(" + ",".join(f'{col}1="{name}"' for name in zh) + ")"
+        # Remove the template's tiny slot offsets. MATCH picks the first tie.
+        return f"IF(AND({matches},{col}${sr}>0.5),{priority}+ROUND({col}${sr},6),0)"
+
+    for i, col in enumerate(cols):
+        ws[f"{first_keys[i]}{r}"] = "=" + rank(first, col)
+        claimed = _slot_winner(r, first_keys, i)
+        key = rank(second[-1], col)
+        weight = f"{second[-1]['weight']:g}"
+        if len(second) == 2:
+            key = f"MAX({rank(second[0], col, 100)},{key})"
+            weight = f"IF({second_keys[i]}{r}>100,{second[0]['weight']:g},{weight})"
+        ws[f"{second_keys[i]}{r}"] = f"=IF({claimed},0,{key})"
+        ws[f"{col}{r}"] = f"=IF({claimed},{first['weight']:g},IF({_slot_winner(r, second_keys, i)},{weight},1))"
+
+
 def emit_best_of(ws, r, prog, sr, warn):
     """weight-step OVERRIDE (best_of_weights): the best `count` subjects of a pool
     get `weight`; the rest keep their default weight. The pool can span cores
     (Chi/Eng/Math), M1/2 and electives. Helper cells hold each candidate slot's
     unweighted converted grade (0 if not in the pool); a slot wins if its helper
     is in the pool's top-`count`. M1/2-only pools are trivial (one module taken)."""
+    rules = prog.raw.get("best_of_weights_2025") or []
+    if rules and rules[0].get("slot") == "elective-1":
+        _emit_named_electives(ws, r, sr, rules)
+        return
     region = 0
-    for rule in (prog.raw.get("best_of_weights_2025") or []):
+    for rule in rules:
         cnt, w = rule.get("count", 1), rule.get("weight", 1)
         cores, has_m, zh = _pool_members(rule.get("subjects", []))
         if not cores and not zh:                    # M1/2-only pool
@@ -249,15 +292,14 @@ MAX_WEIGHT_HELPER = ["CB", "CC", "CD", "CE", "CF", "CG", "CH", "CI", "CJ"]
 
 def emit_max_weighted(ws, r, prog, sr, limit):
     """max_weighted_subjects: only the `limit` highest-weighted PRESENT subjects
-    keep their weight; the rest count at ×1. Rank key = weight×1000 − slot order
-    (higher weight first, ties broken by earlier slot = input order, mirroring
-    calculator.ts). Rewrites V:AE with the capped weights. Runs AFTER emit_weighted
+    keep their weight; the rest count at ×1. Rank by multiplier, then base
+    (larger contribution at equal multiplier), then slot. Runs AFTER emit_weighted
     (and best_of) so it sees the final weights in K:T."""
     rng = f"$CB{r}:$CJ{r}"
     for i, slot in enumerate(SCORING_SLOTS):
         wc = ENGINE_SLOTS[slot][0]
         ws[f"{MAX_WEIGHT_HELPER[i]}{r}"] = (
-            f"=IF(AND({wc}{r}>1,{wc}${sr}>0.5),{wc}{r}*1000-{i},-1)")
+            f"=IF(AND({wc}{r}>1,{wc}${sr}>0.5),{wc}{r}*1000+{wc}${sr}-{i}*0.000001,-1)")
     for i, slot in enumerate(SCORING_SLOTS):
         wc, vc, *_ = ENGINE_SLOTS[slot]
         hk = f"{MAX_WEIGHT_HELPER[i]}{r}"
@@ -306,6 +348,12 @@ def emit_required(ws, r, prog, sr):
         if pool_used or (not zh and not has_m):
             continue
         pool_used = True
+        rules = prog.raw.get("best_of_weights_2025") or []
+        if rules and rules[0].get("slot") == "elective-1" and rules[0]["subjects"] == c["subjects"]:
+            # Require exactly the science already claimed, even when grades tie.
+            for k, col in enumerate(("P", "Q", "R", "S")):
+                force[col].append(_slot_winner(r, BEST_OF_REGIONS[0][3:], k + 1))
+            continue
         cnt = c.get("count", 1)
         rng = f"$CL{r}:$CP{r}"
         ws[f"CL{r}"] = f"=O${sr}" if has_m else 0
@@ -326,14 +374,14 @@ def emit_required(ws, r, prog, sr):
             ws[f"{ENGINE_SLOTS[slot][4]}{r}"] = "=IF(OR(" + ",".join(force[col]) + "),TRUE,FALSE)"
 
 
-def emit_boost(ws, r, m1m2_excluded=False):
+def emit_boost(ws, r, m1m2_excluded=False, polyu_scale_row=None):
     """AF:AO = +99 when the slot is required AND present (score > 0.5), forcing it
     into the Best-N ranking without polluting the sum. An ABSENT required subject
     is NOT force-selected. If m1m2_excluded (half-replacement), M1/2's boost is set
     very low so it never enters the Best-N ranking (its weighted Z is still kept
     for the half-replacement step)."""
     for i, slot in enumerate(SCORING_SLOTS):
-        _, vcol, bcol, _, flagcol = ENGINE_SLOTS[slot]
+        wcol, vcol, bcol, _, flagcol = ENGINE_SLOTS[slot]
         if m1m2_excluded and slot == "m1m2":
             ws[f"{bcol}{r}"] = -999
             continue
@@ -342,8 +390,11 @@ def emit_boost(ws, r, m1m2_excluded=False):
         # calculator.ts's stable sort. 1e-6 is far below any real score granularity
         # and far above the scale's ~1e-10 decimals (which collide after weighting).
         tie = (len(SCORING_SLOTS) - i) * 1e-6
+        # Prefer a bonus-ineligible subject at the cutoff so a tied Level 3+
+        # can earn PolyU's bonus. Bigger than slot offsets, below grade steps.
+        priority = f"+IF({wcol}${polyu_scale_row}<=2.5,0.0001,0)" if polyu_scale_row else ""
         ws[f"{bcol}{r}"] = (f"=IF(AND({flagcol}{r}=TRUE,{vcol}{r}>0.5),"
-                            f"{vcol}{r}+99,{vcol}{r})+{tie:.8f}")
+                            f"{vcol}{r}+99,{vcol}{r})+{tie:.8f}{priority}")
 
 
 def emit_mask(ws, r, n, m1m2_excluded=False):
@@ -409,7 +460,7 @@ def emit_aggregate(ws, r, n, sr, mode=None, rate=None, half_replace=False):
       (N+1)th boosted = best unselected (unselected ⇒ no +99 ⇒ boosted = weighted).
       Avoids MAXIFS (unreliable boolean criteria; needs Excel 2019+).
     - "base" (HKUST): `rate × MAX(base of unselected slots)`. Per slot a helper
-      cell holds the UNWEIGHTED converted grade when the slot is unselected."""
+      cell holds the unweighted points of an unused subject worth at least 3."""
     terms = f"SUMIF(AP{r}:AY{r},TRUE,V{r}:AE{r})"
     if mode == "weighted":
         terms += f"+{rate:g}*LARGE($AF{r}:$AO{r},{n + 1})"
@@ -424,10 +475,10 @@ def emit_aggregate(ws, r, n, sr, mode=None, rate=None, half_replace=False):
             wcol, vcol, _, mcol, _ = ENGINE_SLOTS[slot]
             parts.append(f"IF(AND({mcol}{r}=FALSE,{wcol}${sr}>2.5,{vcol}{r}>0.5),{vcol}{r},0)")
         terms += f"+{rate:g}*MAX({','.join(parts)})"
-    elif mode == "base":   # HKUST — base points of the best-base unselected
+    elif mode == "base":   # HKUST — match UST_BONUS_MIN_BASE in calculator.ts
         for i, slot in enumerate(SCORING_SLOTS):
             wcol, _, _, mcol, _ = ENGINE_SLOTS[slot]
-            ws[f"{BASE_HELPER_COLS[i]}{r}"] = f"=IF({mcol}{r}=FALSE,{wcol}${sr},0)"
+            ws[f"{BASE_HELPER_COLS[i]}{r}"] = f"=IF(AND({mcol}{r}=FALSE,{wcol}${sr}>=3),{wcol}${sr},0)"
         rng = f"{BASE_HELPER_COLS[0]}{r}:{BASE_HELPER_COLS[-1]}{r}"
         terms += f"+{rate:g}*MAX({rng})"
     if half_replace:

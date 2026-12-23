@@ -328,6 +328,28 @@ def parse_uow(pdf):
     return programmes
 
 
+def published_scores_2026(pdf):
+    """Only extract statistics. The legacy parsers' 2025 metadata does not apply."""
+    from hkmu_pdf_extract import published_scores_2026 as hkmu_scores
+
+    yield from hkmu_scores(pdf)
+    for parser in (parse_shue_yan, parse_saint_francis, parse_hang_seng, parse_tung_wah, parse_uow):
+        for row in parser(pdf):
+            # UOW labels the figure "Admission Scores" without naming a statistic.
+            field = "admission_score" if parser is parse_uow else "mean"
+            yield row["code"], {field: row["score_mean"]}
+
+    for page in pdf.pages:
+        for table in page.extract_tables():
+            for row in table:
+                if len(row) == 3 and re.fullmatch(r"JSSV\d\d", row[1] or ""):
+                    yield row[1], {"mean": float(row[2])}
+            # Chu Hai publishes quartiles without a median.
+            if "Total Score" in table[0] and "JSSC02" in page.extract_text():
+                quarters = {r[0]: float(r[1]) for r in table[1:]}
+                yield "JSSC02", {"uq": quarters["Upper Quarter"], "lq": quarters["Lower Quarter"]}
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------

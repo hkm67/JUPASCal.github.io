@@ -164,43 +164,44 @@ def parse_group(rows, faculty):
     }
 
 
-with pdfplumber.open(PDF_PATH) as pdf:
-    print(f"Pages: {len(pdf.pages)}")
-    groups = group_programmes(pdf)
+if __name__ == "__main__":
+    with pdfplumber.open(PDF_PATH) as pdf:
+        print(f"Pages: {len(pdf.pages)}")
+        groups = group_programmes(pdf)
 
-print(f"Programme groups found: {len(groups)}")
+    print(f"Programme groups found: {len(groups)}")
 
-results = []
-for rows, faculty in groups:
-    rec = parse_group(rows, faculty)
-    if rec["jupas_code"]:
-        results.append(rec)
-    else:
-        # Log unmatched groups for debugging
-        print(f"  WARN: group with no JUPAS code, rows={len(rows)}, "
-              f"name={'|'.join(clean(r[COL_NAME]) for r in rows if clean(r[COL_NAME]))}")
+    results = []
+    for rows, faculty in groups:
+        rec = parse_group(rows, faculty)
+        if rec["jupas_code"]:
+            results.append(rec)
+        else:
+            # Log unmatched groups for debugging
+            print(f"  WARN: group with no JUPAS code, rows={len(rows)}, "
+                  f"name={'|'.join(clean(r[COL_NAME]) for r in rows if clean(r[COL_NAME]))}")
 
-# Deduplicate: cross-faculty programmes appear multiple times in the PDF with identical data
-seen = set()
-deduped = []
-for r in results:
-    if r["jupas_code"] not in seen:
-        seen.add(r["jupas_code"])
-        deduped.append(r)
-    # else: silently drop identical duplicate
-results = deduped
+    # Deduplicate: cross-faculty programmes appear multiple times in the PDF with identical data
+    seen = set()
+    deduped = []
+    for r in results:
+        if r["jupas_code"] not in seen:
+            seen.add(r["jupas_code"])
+            deduped.append(r)
+        # else: silently drop identical duplicate
+    results = deduped
 
-print(f"Total extracted: {len(results)} programmes")
+    print(f"Total extracted: {len(results)} programmes")
 
-with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
-    json.dump(results, f, ensure_ascii=False, indent=2)
+    with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
+        json.dump(results, f, ensure_ascii=False, indent=2)
 
-df = pd.DataFrame(results)
-df.to_excel(OUTPUT_EXCEL, index=False)
+    df = pd.DataFrame(results)
+    df.to_excel(OUTPUT_EXCEL, index=False)
 
-print(f"Saved JSON:  {OUTPUT_JSON}")
-print(f"Saved Excel: {OUTPUT_EXCEL}")
+    print(f"Saved JSON:  {OUTPUT_JSON}")
+    print(f"Saved Excel: {OUTPUT_EXCEL}")
 
-print("\nSample:")
-for r in results[:5]:
-    print(f"  {r['jupas_code']} {r['name'][:30]} | UQ={r['score_uq']} M={r['score_median']} LQ={r['score_lq']} | wt={r['subject_weighting'][:40]}")
+    print("\nSample:")
+    for r in results[:5]:
+        print(f"  {r['jupas_code']} {r['name'][:30]} | UQ={r['score_uq']} M={r['score_median']} LQ={r['score_lq']} | wt={r['subject_weighting'][:40]}")

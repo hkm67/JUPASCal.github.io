@@ -166,6 +166,19 @@ def extract_programmes():
     return programmes
 
 
+def published_scores_2026(pdf):
+    """HKMU uses the same two layouts for self-financing and SSSDP programmes."""
+    for page in pdf.pages:
+        for table in page.extract_tables():
+            if len(table[0]) not in (9, 15) or "Catalogue" not in str(table[0][0]):
+                continue
+            for row in table[4:]:
+                # Merged groups can place a value in the middle cell (JSSU55).
+                cells = [x.strip() for x in row if x and x.strip()]
+                if cells and re.fullmatch(r"(?:JS9\d{3}|JSSU\d\d)\^?", cells[0]):
+                    yield cells[0].rstrip("^"), {"median": float(cells[2]), "lq": float(cells[3])}
+
+
 def main():
     programmes = extract_programmes()
 

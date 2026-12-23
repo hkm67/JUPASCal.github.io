@@ -27,7 +27,7 @@ This document is the single source of truth for all AI agents (Gemini, Claude, e
 - `scripts/extraction/`: University-specific scrapers and PDF parsers.
 - `scripts/utils/`: Core data processing, unification, and validation logic.
 - `docs/manuals/`: Detailed technical documentation and phase-specific learnings.
-- `Reference(2026)/`, `Reference(2025)/`: Source PDFs and institutional raw data for each year. Both are tracked in Git on purpose; the owner keeps all past references.
+- `Reference(2027)/`, `Reference(2026)/`, `Reference(2025)/` hold public source PDFs and institutional raw data for each year. They are tracked in Git on purpose; the owner keeps all past references.
 - `Archives/`: Historical project files and legacy Excel versions.
 
 ---
@@ -120,9 +120,9 @@ This document is the single source of truth for all AI agents (Gemini, Claude, e
 
 ### Deployment (auto-deploy on push to `main`)
 - **Pushing `upstream main` deploys production (jupascal.com) and needs the owner's explicit approval each time.** Validate on the local dev server first and batch small changes. Local commits are fine without approval.
-- **`.github/workflows/deploy.yml`** builds the app, copies the runtime data files (`data/processed/JUPAS_2026_Unified_Data.json` + `.version`, `data/raw/subjects.canonical.json`) and `CNAME` into `dist/`, and publishes `dist/` to GitHub Pages. **A push to `main` is a production deploy** — there is no separate build/copy step and no committed bundle.
+- **`.github/workflows/deploy.yml`** runs `npm run build` to bundle the current dataset, version, programme details, canonical subjects and `CNAME`, then publishes `dist/` to GitHub Pages. **A push to `main` is a production deploy** — there is no separate build/copy step and no committed bundle.
 - One-time GitHub setting (already configured): repo **Settings → Pages → Source = "GitHub Actions"**.
-- The app fetches its data at runtime via paths **relative** to `index.html` (`data/processed/…`), so any new runtime-fetched file MUST be added to the workflow's copy step or it will 404 in production.
+- The app fetches its data at runtime via paths **relative** to `index.html` (`data/processed/…`), so any new runtime-fetched file MUST be added to the build allowlist in `scripts/utils/runtime_data.mjs` or it will 404 in production.
 
 ---
 

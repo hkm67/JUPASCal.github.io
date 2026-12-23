@@ -11,10 +11,21 @@ import type {
 } from "../types/jupas";
 import { acceptsCategoryC, categoryCBasePoints, categoryCCanSatisfyElective, isCategoryCGrade, isCategoryCSubject } from "./categoryC";
 import { categoryBAccepted, categoryBAdvisory, categoryBBasePoints, categoryBCanSatisfyElective, isCategoryBSubject } from "./categoryB";
-import { canonicalSubject, CAT_A_SUBJECTS, SUBJECT_EXPANSIONS } from "./subjects";
+import {
+  canonicalSubject, CAT_A_SUBJECTS, CAT_B_SUBJECTS, CAT_C_SUBJECTS, CORE_SUBJECTS,
+  M1_SUBJECT, M2_SUBJECT, M12_SUBJECT, SUBJECT_EXPANSIONS,
+} from "./subjects";
 import { cuhkWorstCaseFactor, HKU_RETAKE_RATE } from "./retake";
 
 const CAT_A_SET = new Set(CAT_A_SUBJECTS);
+const SUBJECT_ORDER = new Map([
+  ...CORE_SUBJECTS, M1_SUBJECT, M2_SUBJECT, M12_SUBJECT, ...CAT_A_SUBJECTS, ...CAT_B_SUBJECTS, ...CAT_C_SUBJECTS,
+].map((subject, index) => [subject, index]));
+
+function bySubjectOrder(a: CandidateScore, b: CandidateScore) {
+  const rank = (subject: string) => SUBJECT_ORDER.get(canonicalSubject(subject)) ?? SUBJECT_ORDER.size;
+  return rank(a.subject) - rank(b.subject) || a.subject.localeCompare(b.subject, "en");
+}
 
 // UI/slot bookkeeping keys whose value is a subject name, not a DSE grade:
 // `elective-1..4:subject`, `cat-c:subject`, `cat-b:subject`, `m12:module`. These
@@ -169,7 +180,8 @@ function scoreHkustSteps(
         // 6th-subject bonus = rate × best base among the still-unused (mirrors the
         // hkust_weighted_best block below, which is best-base of the unused).
         let bonusBase = 0;
-        if (bonusRate > 0) {
+        // An incomplete set of slots cannot receive a bonus in the final sum.
+        if (bonusRate > 0 && selectedSubjects.length + chosen.length === ust?.subject_count) {
           for (const c of avail) if (!inPool.has(c) && c.basePoints >= UST_BONUS_MIN_BASE && c.basePoints > bonusBase) bonusBase = c.basePoints;
         }
         const total = slotSum + bonusRate * bonusBase;
@@ -275,6 +287,11 @@ export function calculateScore(
     });
   }
 
+  const ustBonusConstraint = constraints.find((constraint) => constraint.type === "hkust_weighted_best");
+  // Stable sorts and pool searches retain this order on equal contributions.
+  // HKU applies deductions after selection, so retake flags must not break ties.
+  if (ustBonusConstraint || programme.retake?.scope === "retake_subject") candidates.sort(bySubjectOrder);
+
   // Category B (Applied Learning): at most apl_max ApL subjects may count toward
   // the score (default 1; HKMU/SSSDP allow 2) — keep the highest-scoring ones,
   // exclude the rest from selection.
@@ -314,7 +331,8 @@ export function calculateScore(
 
   const maxWeightedConstraint = constraints.find((constraint) => constraint.type === "max_weighted_subjects");
   if (maxWeightedConstraint) {
-    candidates.sort((a, b) => b.multiplier - a.multiplier);
+    // At the same multiplier keep the larger contribution under the cap.
+    candidates.sort((a, b) => b.multiplier - a.multiplier || b.weightedScore - a.weightedScore);
     let weightedCount = 0;
     for (const candidate of candidates) {
       if (candidate.multiplier > 1) {
@@ -356,6 +374,7 @@ export function calculateScore(
     scoreHkustSteps(hkustSteps!, candidates, selectedSubjects, programme, (points) => { totalScore += points; });
   }
 
+  const bonus6 = getBonusConstraint(constraints, "bonus_6th");
   if (!usingHkustSteps) {
   for (const candidate of candidates.filter((candidate) => candidate.isCompulsory)) {
     candidate.used = true;
@@ -393,7 +412,13 @@ export function calculateScore(
   const m1m2NotElective = constraints.some((constraint) => constraint.type === "m1m2_half_replacement");
   const isExtendedMath = (subject: string) =>
     subject.includes("Module 1") || subject.includes("Module 2") || subject === "Mathematics Extended Part (Module 1 or 2)";
-  const remainingPotentials = candidates.filter((candidate) => !candidate.used).sort((a, b) => b.weightedScore - a.weightedScore);
+  // With equal weighted scores, leave the better sixth-subject bonus
+  // available: Level 3+ for PolyU, highest unweighted points for HKUST.
+  const remainingPotentials = candidates.filter((candidate) => !candidate.used).sort((a, b) =>
+    b.weightedScore - a.weightedScore ||
+    (bonus6?.polyu_style ? Number(qualifiesForPolyUBonus(a)) - Number(qualifiesForPolyUBonus(b)) : 0) ||
+    (ustBonusConstraint ? a.basePoints - b.basePoints : 0)
+  );
   for (const candidate of remainingPotentials) {
     if (selectedSubjects.length >= targetCount) break;
     if (m1m2NotElective && isExtendedMath(candidate.subject)) continue;
@@ -411,14 +436,12 @@ export function calculateScore(
   } // end generic (non-HKUST-steps) selection
 
   let bonusCandidates = candidates.filter((candidate) => !candidate.used).sort((a, b) => b.weightedScore - a.weightedScore);
-  const bonus6 = getBonusConstraint(constraints, "bonus_6th");
   // A reserved (unfilled) slot still counts toward the base for the bonus gate —
   // the "Nth-best" bonus applies once the base slots are accounted for, held or not.
   if (bonus6 && selectedSubjects.length + reservedSlots === 5) {
     let eligible = bonusCandidates;
     if (bonus6.polyu_style) {
-      const gradeToVal: Record<string, number> = { "5**": 7, "5*": 6, "5": 5, "4": 4, "3": 3, "2": 2, "1": 1 };
-      eligible = eligible.filter((candidate) => (gradeToVal[candidate.grade] || 0) >= 3);
+      eligible = eligible.filter(qualifiesForPolyUBonus);
     }
     const bonusSubject = eligible[0];
     if (bonusSubject) {
@@ -447,7 +470,6 @@ export function calculateScore(
     }
   }
 
-  const ustBonusConstraint = constraints.find((constraint) => constraint.type === "hkust_weighted_best");
   if (ustBonusConstraint && selectedSubjects.length === ustBonusConstraint.subject_count) {
     const bonusSubject = candidates.filter((candidate) => !candidate.used && candidate.basePoints >= UST_BONUS_MIN_BASE).sort((a, b) => b.basePoints - a.basePoints)[0];
     if (bonusSubject) {
@@ -624,6 +646,10 @@ function getTargetCount(programme: Programme, year: "2025" | "2026", constraints
   if (formulaId === "best5" || hasBonus6) return 5;
   if (formula.includes("Best 6") || formula.includes("3 Core + 3 Elective") || formula.includes("4 Core + 2 Elective")) return 6;
   return 5;
+}
+
+function qualifiesForPolyUBonus(candidate: CandidateScore): boolean {
+  return ["3", "4", "5", "5*", "5**"].includes(candidate.grade);
 }
 
 function getBonusConstraint(constraints: Constraint[], type: string): (Constraint & { polyu_style?: boolean }) | undefined {

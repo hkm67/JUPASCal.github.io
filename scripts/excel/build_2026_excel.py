@@ -258,10 +258,10 @@ def build_engine(wb, ordered):
         emit_required(ws, r, p, sr)
         half_replace = any(c.get("type") == "m1m2_half_replacement"
                            for c in (p.raw.get("calculation_constraints") or []) if isinstance(c, dict))
-        emit_boost(ws, r, half_replace)
+        mode, rate = get_bonus(p)
+        emit_boost(ws, r, half_replace, polyu_scale_row=sr if mode == "weighted_l3" else None)
         n = get_target_count(p)
         emit_mask(ws, r, n, half_replace)
-        mode, rate = get_bonus(p)
         emit_aggregate(ws, r, n, sr, mode, rate, half_replace)
         for ex in recipe_exceptions(p):
             if ex not in HANDLED_EXCEPTIONS:

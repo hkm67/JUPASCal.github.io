@@ -1,0 +1,87 @@
+[
+  {
+    "code": "JS3004",
+    "expected": 180,
+    "grades": {
+      "Chinese Language": "4",
+      "English Language": "5",
+      "Mathematics (Compulsory Part)": "5",
+      "Citizenship and Social Development": "A",
+      "History": "4",
+      "Music": "4",
+      "Physics": "2"
+    }
+  },
+  {
+    "code": "JS4601",
+    "expected": 45.5,
+    "grades": {
+      "Chinese Language": "5*",
+      "English Language": "3",
+      "Mathematics (Compulsory Part)": "3",
+      "Citizenship and Social Development": "A",
+      "Physics": "5**",
+      "Biology": "4",
+      "Economics": "5*"
+    }
+  },
+  {
+    "code": "JS1053",
+    "case": "science",
+    "also": ["JS1050", "JS1051", "JS1052"],
+    "expected": 47.75,
+    "grades": {
+      "Chinese Language": "3",
+      "English Language": "4",
+      "Mathematics (Compulsory Part)": "5",
+      "Citizenship and Social Development": "A",
+      "Biology": "5",
+      "Chemistry": "5",
+      "Physics": "4"
+    }
+  },
+  {
+    "code": "JS1053",
+    "case": "economics",
+    "expected": 48.5,
+    "grades": {
+      "Chinese Language": "3",
+      "English Language": "4",
+      "Mathematics (Compulsory Part)": "5",
+      "Citizenship and Social Development": "A",
+      "Biology": "5",
+      "Chemistry": "5",
+      "Physics": "4",
+      "Economics": "3"
+    }
+  },
+  {
+    "code": "JS1053",
+    "case": "bafs",
+    "expected": 51,
+    "grades": {
+      "Chinese Language": "3",
+      "English Language": "4",
+      "Mathematics (Compulsory Part)": "5",
+      "Citizenship and Social Development": "A",
+      "Biology": "5",
+      "Chemistry": "5",
+      "Physics": "4",
+      "Business, Accounting and Financial Studies": "4"
+    }
+  },
+  {
+    "code": "JS1053",
+    "case": "m1",
+    "expected": 50,
+    "grades": {
+      "Chinese Language": "3",
+      "English Language": "4",
+      "Mathematics (Compulsory Part)": "5",
+      "Citizenship and Social Development": "A",
+      "Biology": "5",
+      "Geography": "4",
+      "Mathematics Extended Part (Module 1)": "5*"
+    }
+  }
+]

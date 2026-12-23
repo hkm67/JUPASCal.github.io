@@ -1,0 +1,126 @@
+{
+  "fetched": "2026-12-23T05:27:21.789456+00:00",
+  "institutions": {
+    "CityUHK": {
+      "previous": 58,
+      "current": 60,
+      "added": [
+        "JS1063",
+        "JS1120"
+      ],
+      "removed": [],
+      "sample": "https://www.jupas.edu.hk/en/programme/cityuhk/JS1000",
+      "publication": "https://www.jupas.edu.hk/f/page/13806/CityUHK_2026.pdf",
+      "pages": 11
+    },
+    "CUHK": {
+      "previous": 72,
+      "current": 73,
+      "added": [
+        "JS4472"
+      ],
+      "removed": [],
+      "sample": "https://www.jupas.edu.hk/en/programme/cuhk/JS4006",
+      "publication": "https://www.jupas.edu.hk/f/page/13821/CUHK_2026.pdf",
+      "pages": 5
+    },
+    "HKU": {
+      "previous": 57,
+      "current": 60,
+      "added": [
+        "JS6133",
+        "JS6365",
+        "JS6743"
+      ],
+      "removed": [],
+      "sample": "https://www.jupas.edu.hk/en/programme/hku/JS6004",
+      "publication": "https://www.jupas.edu.hk/f/page/13825/HKU_2026.pdf",
+      "pages": 6
+    },
+    "HKBU": {
+      "previous": 22,
+      "current": 22,
+      "added": [
+        "JS2010",
+        "JS2030",
+        "JS2050"
+      ],
+      "removed": [
+        "JS2020",
+        "JS2060",
+        "JS2610"
+      ],
+      "sample": "https://www.jupas.edu.hk/en/programme/hkbu/JS2025",
+      "publication": "https://www.jupas.edu.hk/f/page/13819/HKBU_2026.pdf",
+      "pages": 8
+    },
+    "LingnanU": {
+      "previous": 23,
+      "current": 23,
+      "added": [],
+      "removed": [],
+      "sample": "https://www.jupas.edu.hk/en/programme/lingnanu/JS7101",
+      "publication": "https://www.jupas.edu.hk/f/page/13820/LingnanU_2026.pdf",
+      "pages": 3
+    },
+    "EdUHK": {
+      "previous": 26,
+      "current": 26,
+      "added": [],
+      "removed": [],
+      "sample": "https://www.jupas.edu.hk/en/programme/eduhk/JS8001",
+      "publication": "https://www.jupas.edu.hk/f/page/13822/EdUHK_2026.pdf",
+      "pages": 5
+    },
+    "HKUST": {
+      "previous": 33,
+      "current": 34,
+      "added": [
+        "JS5712"
+      ],
+      "removed": [],
+      "sample": "https://www.jupas.edu.hk/en/programme/hkust/JS5101",
+      "publication": "https://www.jupas.edu.hk/f/page/13824/HKUST_2026.pdf",
+      "pages": 3
+    },
+    "PolyU": {
+      "previous": 46,
+      "current": 47,
+      "added": [
+        "JS3923",
+        "JS3997"
+      ],
+      "removed": [
+        "JS3011"
+      ],
+      "sample": "https://www.jupas.edu.hk/en/programme/polyu/JS3000",
+      "publication": "https://www.jupas.edu.hk/f/page/13823/PolyU_2026.pdf",
+      "pages": 8
+    },
+    "HKMU": {
+      "previous": 28,
+      "current": 28,
+      "added": [
+        "JS9210"
+      ],
+      "removed": [
+        "JS9775"
+      ],
+      "sample": "https://www.jupas.edu.hk/en/programme/hkmu/JS9009",
+      "publication": "https://www.jupas.edu.hk/f/page/13826/HKMU_2026.pdf",
+      "pages": 4
+    },
+    "SSSDP": {
+      "previous": 57,
+      "current": 59,
+      "added": [
+        "JSSU75",
+        "JSSY03"
+      ],
+      "removed": [],
+      "sample": "https://www.jupas.edu.hk/en/programme/sssdp/JSSA01",
+      "publication": "https://www.jupas.edu.hk/f/page/3669/SSSDP_2026.pdf",
+      "pages": 13
+    }
+  }
+}

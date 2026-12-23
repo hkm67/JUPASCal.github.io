@@ -1,0 +1,26 @@
+{
+  "HKU": {
+    "url": "https://admissions.hku.hk/api/hkdse/admission_standard",
+    "listed": 60,
+    "matched": 60,
+    "missing": [],
+    "extra": []
+  },
+  "CUHK": {
+    "url": "https://admission.cuhk.edu.hk/wp-content/uploads/data.json",
+    "listed": 73,
+    "matched": 72,
+    "missing": [
+      "JS4472"
+    ],
+    "extra": []
+  },
+  "PolyU": {
+    "url": "https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-score-calculator",
+    "listed": 47,
+    "matched": 47,
+    "missing": [],
+    "extra": [],
+    "missing_weight_tables": []
+  }
+}

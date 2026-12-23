@@ -1,0 +1,229 @@
+{
+  "source": "https://www.cityu.edu.hk/admo/interview-arrangements-local-jupas-applicants",
+  "retrieved": "2026-12-23",
+  "method": "Programme facts transcribed from indexed official tables, with college filters where needed. Direct HTML retrieval returned an empty shell.",
+  "programmes": {
+    "JS1000": {
+      "status": "selective",
+      "date": "Early/Mid-June 2027",
+      "format": "Interview video"
+    },
+    "JS1001": {
+      "status": "selective",
+      "date": "Tentative: Mid-June 2027",
+      "format": "Group interview"
+    },
+    "JS1002": {
+      "status": "selective",
+      "date": "Mid-June 2027",
+      "format": "Interview"
+    },
+    "JS1005": {
+      "status": "selective",
+      "date": "27-28 May 2027",
+      "format": "Group interview"
+    },
+    "JS1007": {
+      "status": "selective",
+      "date": "early-June 2027",
+      "format": "Group interview"
+    },
+    "JS1012": {
+      "status": "not-required"
+    },
+    "JS1013": {
+      "status": "not-required"
+    },
+    "JS1014": {
+      "status": "not-required"
+    },
+    "JS1017": {
+      "status": "selective",
+      "date": "June/July 2027",
+      "format": "Group interview"
+    },
+    "JS1018": {
+      "status": "selective",
+      "date": "June/July 2027",
+      "format": "Group interview"
+    },
+    "JS1019": {
+      "status": "selective",
+      "date": "June/July 2027",
+      "format": "Group interview"
+    },
+    "JS1026": {
+      "status": "selective",
+      "date": "July 2027",
+      "format": "Group interview"
+    },
+    "JS1027": {
+      "status": "selective",
+      "date": "July 2027",
+      "format": "Group interview"
+    },
+    "JS1040": {
+      "status": "not-required"
+    },
+    "JS1041": {
+      "status": "not-required"
+    },
+    "JS1042": {
+      "status": "not-required"
+    },
+    "JS1043": {
+      "status": "not-required"
+    },
+    "JS1044": {
+      "status": "not-required"
+    },
+    "JS1050": {
+      "status": "selective",
+      "date": "Early to mid-July 2027",
+      "format": "Group interview"
+    },
+    "JS1051": {
+      "status": "selective",
+      "date": "Early to mid-July 2027",
+      "format": "Group interview"
+    },
+    "JS1052": {
+      "status": "selective",
+      "date": "Early to mid-July 2027",
+      "format": "Group interview"
+    },
+    "JS1053": {
+      "status": "selective",
+      "date": "Early to mid-July 2027",
+      "format": "Group interview"
+    },
+    "JS1061": {
+      "status": "when-necessary"
+    },
+    "JS1062": {
+      "status": "when-necessary"
+    },
+    "JS1063": {
+      "status": "when-necessary"
+    },
+    "JS1070": {
+      "status": "when-necessary"
+    },
+    "JS1071": {
+      "status": "when-necessary"
+    },
+    "JS1072": {
+      "status": "when-necessary"
+    },
+    "JS1074": {
+      "status": "when-necessary"
+    },
+    "JS1102": {
+      "status": "not-required"
+    },
+    "JS1103": {
+      "status": "not-required"
+    },
+    "JS1104": {
+      "status": "when-necessary"
+    },
+    "JS1106": {
+      "status": "not-required"
+    },
+    "JS1108": {
+      "status": "when-necessary"
+    },
+    "JS1109": {
+      "status": "not-required"
+    },
+    "JS1111": {
+      "status": "not-required"
+    },
+    "JS1112": {
+      "status": "not-required"
+    },
+    "JS1113": {
+      "status": "selective",
+      "date": "Late July to early August 2027",
+      "format": "Group interview"
+    },
+    "JS1120": {
+      "status": "when-necessary"
+    },
+    "JS1123": {
+      "status": "when-necessary"
+    },
+    "JS1200": {
+      "status": "selective",
+      "date": "June 2027",
+      "format": "Individual interview"
+    },
+    "JS1201": {
+      "status": "selective",
+      "date": "Early to Mid-May 2027",
+      "format": "Group and/or individual interviews"
+    },
+    "JS1202": {
+      "status": "when-necessary"
+    },
+    "JS1204": {
+      "status": "when-necessary"
+    },
+    "JS1205": {
+      "status": "selective",
+      "date": "Early July 2027",
+      "format": "Group interview"
+    },
+    "JS1206": {
+      "status": "selective",
+      "date": "June 2027",
+      "format": "Group interview (40 minutes)"
+    },
+    "JS1207": {
+      "status": "when-necessary"
+    },
+    "JS1208": {
+      "status": "when-necessary"
+    },
+    "JS1210": {
+      "status": "selective",
+      "date": "Mid-July 2027",
+      "format": "Group interview"
+    },
+    "JS1211": {
+      "status": "when-necessary"
+    },
+    "JS1216": {
+      "status": "when-necessary"
+    },
+    "JS1217": {
+      "status": "when-necessary"
+    },
+    "JS1218": {
+      "status": "when-necessary"
+    },
+    "JS1219": {
+      "status": "when-necessary"
+    },
+    "JS1221": {
+      "status": "when-necessary"
+    },
+    "JS1300": {
+      "status": "not-required"
+    },
+    "JS1801": {
+      "status": "selective",
+      "date": "22-25 July 2027",
+      "format": "Multiple mini interview"
+    },
+    "JS1805": {
+      "status": "not-required"
+    },
+    "JS1806": {
+      "status": "not-required"
+    },
+    "JS1807": {
+      "status": "not-required"
+    }
+  }
+}

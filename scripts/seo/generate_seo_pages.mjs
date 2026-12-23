@@ -12,14 +12,15 @@
 // specific sections (your-score, pass/fail eligibility) are reframed for a no-user page:
 // the score card prompts you to open the calculator, and eligibility is shown as the
 // programme's REQUIREMENTS. Every CTA deep-links into the app (/?p=<CODE>).
+import { runtime } from "../utils/runtime_data.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "fs";
 
 const SITE = "https://jupascal.com";
 const OUT = "dist";
-const DATA = "data/processed/JUPAS_2026_Unified_Data.json";
+const DATA = runtime.programmes;
 const data = JSON.parse(readFileSync(DATA, "utf8"));
 let DETAILS = {};
-try { DETAILS = JSON.parse(readFileSync("data/processed/programme_details_2026.json", "utf8")); } catch {}
+try { DETAILS = JSON.parse(readFileSync(runtime.details, "utf8")); } catch {}
 
 // Pull the authoritative score-basis disclaimers STRAIGHT from the app's i18n
 // dictionary (src/lib/strings.ts) instead of paraphrasing them here — so the static
@@ -39,7 +40,7 @@ const APP_CSS = cssFiles.map((f) => `<link rel="stylesheet" href="/assets/${f}" 
 const PREFETCH = (() => {
   try {
     const a = readdirSync(`${OUT}/assets`).filter((f) => /\.(js|css)$/.test(f));
-    return ["/", ...a.map((f) => `/assets/${f}`), "/data/processed/JUPAS_2026_Unified_Data.json"].map((h) => `<link rel="prefetch" href="${h}" />`).join("\n");
+    return ["/", ...a.map((f) => `/assets/${f}`), "/" + DATA].map((h) => `<link rel="prefetch" href="${h}" />`).join("\n");
   } catch { return ""; }
 })();
 

@@ -1040,7 +1040,14 @@ export const SUBJECTS = {
   //   from EDB's ApL course-information page. Re-derive via the area pages on
   //   www.hkeaa.edu.hk/.../category_b_subjects/ if the catalogue changes.
   "Fashion Image Design": { zh: "時裝及形象設計" },
-  "Interior and Exhibition Design": { zh: "室內設計" },
+  "Interior and Exhibition Design": { zh: "室內與展覽設計" },
+  "Cultural and Creative Product Design": { zh: "文創產品設計" },
+  "Modern Logistics Studies": { zh: "現代物流學" },
+  "Cybersecurity": { zh: "網絡安全" },
+  "Film Production": { zh: "電影製作" },
+  "Digital Advertising": { zh: "數碼廣告" },
+  "Sports Coaching and Management": { zh: "運動管理與教練法" },
+  "KOL Marketing and Generative AI": { zh: "意見領袖市場學與生成式人工智能" },
   "Jewellery Design in Digital Age": { zh: "數碼年代—珠寶設計" },
   "Computer Game and Animation Design": { zh: "電腦遊戲及動畫設計" },
   "Digital Comic Design and Production": { zh: "數碼漫畫設計與製作" },

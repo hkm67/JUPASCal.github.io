@@ -15,8 +15,11 @@ export const CAT_A_SUBJECTS = registry.category_a as string[];
 
 export const CAT_C_SUBJECTS = registry.category_c as string[];
 
-// Category B — Applied Learning (ApL) subjects.
-export const CAT_B_SUBJECTS = (registry as { category_b?: string[] }).category_b ?? [];
+// An admissions list may include legacy subjects for repeaters or mention a
+// future course. Only offer subjects available in this calculator cycle.
+const availableFrom: Record<string, number> = registry.category_b_available_from;
+const cycle = typeof __ADMISSION_CYCLE__ === "undefined" ? 2026 : Number(__ADMISSION_CYCLE__);
+export const CAT_B_SUBJECTS = registry.category_b.filter((name) => (availableFrom[name] ?? 0) <= cycle);
 
 // alias spelling -> canonical, and one canonical name -> its family members
 // (M1/M2, Combined Science). Used by the eligibility matcher to compare subject

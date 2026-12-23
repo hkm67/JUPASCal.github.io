@@ -1,3 +1,4 @@
+import { runtime } from "./scripts/utils/runtime_data.mjs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { readFile } from "node:fs/promises";
@@ -20,14 +21,10 @@ const buildDate = new Date().toISOString().slice(0, 10); // YYYY-MM-DD (build ti
 // Single source of truth for the programme count: the unified dataset's length,
 // read at build time and injected as __PROGRAMME_COUNT__. Avoids hardcoding the
 // number in the UI (it changes whenever programmes are added/removed).
-const unifiedData = JSON.parse(readFileSync(new URL("./data/processed/JUPAS_2026_Unified_Data.json", import.meta.url), "utf-8"));
+const unifiedData = JSON.parse(readFileSync(resolve(projectDir, runtime.programmes), "utf-8"));
 const programmeCount = Array.isArray(unifiedData) ? unifiedData.length : 0;
 
-const runtimeDataFiles = new Set([
-  "/data/processed/JUPAS_2026_Unified_Data.json",
-  "/data/processed/JUPAS_2026_Unified_Data.version",
-  "/data/processed/programme_details_2026.json",
-]);
+const runtimeDataFiles = new Set(Object.values(runtime).map((path) => "/" + path));
 
 function serveDataMiddleware() {
   return async (req: any, res: any, next: any) => {

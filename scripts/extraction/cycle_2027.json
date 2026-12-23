@@ -1,0 +1,23 @@
+{
+  "admissionYear": 2027,
+  "benchmarkYear": 2026,
+  "eligibilityYear": 2027,
+  "defaultScoringYear": 2026,
+  "publicationPages": {
+    "CityUHK": 13806, "HKBU": 13819, "LingnanU": 13820, "CUHK": 13821,
+    "EdUHK": 13822, "PolyU": 13823, "HKUST": 13824, "HKU": 13825,
+    "HKMU": 13826, "SSSDP": 3669
+  },
+  "recalculatedInstitutions": {
+    "CityUHK": "https://www.cityu.edu.hk/admo/explore/teachers-corner"
+  },
+  "recalculatedProgrammes": {
+    "JS8012": "https://www.jupas.edu.hk/f/page/13822/EdUHK_2026.pdf#page=3",
+    "JS8702": "https://www.jupas.edu.hk/f/page/13822/EdUHK_2026.pdf#page=4"
+  },
+  "unpublished": {
+    "CUHK": ["JS4111", "JS4858"],
+    "HKU": ["JS6236"],
+    "PolyU": ["JS3000"]
+  }
+}

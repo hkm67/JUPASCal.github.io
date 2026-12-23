@@ -1,0 +1,3581 @@
+[
+  {
+    "jupas_code": "JS1000",
+    "institution": "CityUHK",
+    "source_page": 3,
+    "formula_2027": "Best 5 subjects (include English and Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "4",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 28.0,
+      "lq": 26.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1001",
+    "institution": "CityUHK",
+    "source_page": 3,
+    "formula_2027": "Best 5 subjects",
+    "subject_weights_2027": {
+      "English Language": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 29.5,
+      "lq": 28.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1002",
+    "institution": "CityUHK",
+    "source_page": 3,
+    "formula_2027": "Best 5 subjects (include Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 23.0,
+      "lq": 23.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1005",
+    "institution": "CityUHK",
+    "source_page": 3,
+    "formula_2027": "Best 5 subjects (include English and Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 22.0,
+      "lq": 22.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1007",
+    "institution": "CityUHK",
+    "source_page": 3,
+    "formula_2027": "Best 5 subjects",
+    "subject_weights_2027": {
+      "English Language": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 25.5,
+      "lq": 25.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1012",
+    "institution": "CityUHK",
+    "source_page": 3,
+    "formula_2027": "Best 5 subjects (include Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 24.5,
+      "lq": 24.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1013",
+    "institution": "CityUHK",
+    "source_page": 4,
+    "formula_2027": "Best 5 subjects (include Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 23.5,
+      "lq": 23.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1014",
+    "institution": "CityUHK",
+    "source_page": 4,
+    "formula_2027": "Best 5 subjects (include Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 23.5,
+      "lq": 23.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1017",
+    "institution": "CityUHK",
+    "source_page": 4,
+    "formula_2027": "Best 5 subjects (include Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 23.0,
+      "lq": 23.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1018",
+    "institution": "CityUHK",
+    "source_page": 4,
+    "formula_2027": "Best 5 subjects (include English and Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 24.5,
+      "lq": 23.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1019",
+    "institution": "CityUHK",
+    "source_page": 4,
+    "formula_2027": "Best 5 subjects (include Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 23.5,
+      "lq": 23.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1026",
+    "institution": "CityUHK",
+    "source_page": 4,
+    "formula_2027": "Best 5 subjects (include Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 23.0,
+      "lq": 22.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1027",
+    "institution": "CityUHK",
+    "source_page": 4,
+    "formula_2027": "Best 5 subjects (include Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 22.0,
+      "lq": 22.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1040",
+    "institution": "CityUHK",
+    "source_page": 9,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": {
+        "max_count": 1,
+        "course_clusters": [
+          "Design Studies",
+          "Media Arts",
+          "Performing Arts",
+          "Films, TV and Broadcasting Studies",
+          "Media Production and Public Relations",
+          "Medical Science and Health Care",
+          "Psychology",
+          "Civil, Electrical and Mechanical Engineering",
+          "Information Engineering",
+          "Services Engineering",
+          "Business Studies ('Data Application for Business' course only)"
+        ],
+        "points": {
+          "Distinction I": 3,
+          "Distinction II": 4
+        }
+      }
+    },
+    "scores_2026": {
+      "median": 25.0,
+      "lq": 24.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1041",
+    "institution": "CityUHK",
+    "source_page": 9,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": {
+        "max_count": 1,
+        "course_clusters": [
+          "Design Studies",
+          "Media Arts",
+          "Performing Arts",
+          "Films, TV and Broadcasting Studies",
+          "Media Production and Public Relations",
+          "Medical Science and Health Care",
+          "Psychology",
+          "Civil, Electrical and Mechanical Engineering",
+          "Information Engineering",
+          "Services Engineering",
+          "Business Studies ('Data Application for Business' course only)"
+        ],
+        "points": {
+          "Distinction I": 3,
+          "Distinction II": 4
+        }
+      }
+    },
+    "scores_2026": {
+      "median": 25.0,
+      "lq": 24.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1042",
+    "institution": "CityUHK",
+    "source_page": 9,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": {
+        "max_count": 1,
+        "course_clusters": [
+          "Design Studies",
+          "Media Arts",
+          "Performing Arts",
+          "Films, TV and Broadcasting Studies",
+          "Media Production and Public Relations",
+          "Medical Science and Health Care",
+          "Psychology",
+          "Civil, Electrical and Mechanical Engineering",
+          "Information Engineering",
+          "Services Engineering",
+          "Business Studies ('Data Application for Business' course only)"
+        ],
+        "points": {
+          "Distinction I": 3,
+          "Distinction II": 4
+        }
+      }
+    },
+    "scores_2026": {
+      "median": 25.5,
+      "lq": 23.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1043",
+    "institution": "CityUHK",
+    "source_page": 9,
+    "formula_2027": "Best 5 subjects (include English and Mathematics)",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Mathematics (Compulsory Part)": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": {
+        "max_count": 1,
+        "course_clusters": [
+          "Design Studies",
+          "Media Arts",
+          "Performing Arts",
+          "Films, TV and Broadcasting Studies",
+          "Media Production and Public Relations",
+          "Medical Science and Health Care",
+          "Psychology",
+          "Civil, Electrical and Mechanical Engineering",
+          "Information Engineering",
+          "Services Engineering",
+          "Business Studies ('Data Application for Business' course only)"
+        ],
+        "points": {
+          "Distinction I": 3,
+          "Distinction II": 4
+        }
+      }
+    },
+    "scores_2026": {
+      "median": 25.5,
+      "lq": 25.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1044",
+    "institution": "CityUHK",
+    "source_page": 9,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": {
+        "max_count": 1,
+        "course_clusters": [
+          "Design Studies",
+          "Media Arts",
+          "Performing Arts",
+          "Films, TV and Broadcasting Studies",
+          "Media Production and Public Relations",
+          "Medical Science and Health Care",
+          "Psychology",
+          "Civil, Electrical and Mechanical Engineering",
+          "Information Engineering",
+          "Services Engineering",
+          "Business Studies ('Data Application for Business' course only)"
+        ],
+        "points": {
+          "Distinction I": 3,
+          "Distinction II": 4
+        }
+      }
+    },
+    "scores_2026": {
+      "median": 23.5,
+      "lq": 23.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1050",
+    "institution": "CityUHK",
+    "source_page": 9,
+    "formula_2027": "3 Core Subjects + 2 Elective Subjects (including at least one elective subject in Biology, Chemistry, or Physics)",
+    "subject_weights_2027": {
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "Geography": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "Physics": 1.5,
+      "English Language": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      },
+      {
+        "type": "compulsory_subject_pool",
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "count": 1
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 29.5,
+      "lq": 29.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1051",
+    "institution": "CityUHK",
+    "source_page": 9,
+    "formula_2027": "3 Core Subjects + 2 Elective Subjects (including at least one elective subject in Biology, Chemistry, or Physics)",
+    "subject_weights_2027": {
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "Geography": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "Physics": 1.5,
+      "English Language": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      },
+      {
+        "type": "compulsory_subject_pool",
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "count": 1
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 30.5,
+      "lq": 29.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1052",
+    "institution": "CityUHK",
+    "source_page": 10,
+    "formula_2027": "3 Core Subjects + 2 Elective Subjects (including at least one elective subject in Biology, Chemistry, or Physics)",
+    "subject_weights_2027": {
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "Geography": 1.5,
+      "Physics": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "English Language": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      },
+      {
+        "type": "compulsory_subject_pool",
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "count": 1
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 30.5,
+      "lq": 29.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1053",
+    "institution": "CityUHK",
+    "source_page": 10,
+    "formula_2027": "3 Core Subjects + 2 Elective Subjects (including at least one elective subject in Biology, Chemistry, or Physics)",
+    "subject_weights_2027": {
+      "Biology": 1.5,
+      "Business, Accounting and Financial Studies": 1.5,
+      "Chemistry": 1.5,
+      "Economics": 1.5,
+      "Geography": 1.5,
+      "Physics": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "English Language": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      },
+      {
+        "type": "compulsory_subject_pool",
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "count": 1
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 30.5,
+      "lq": 30.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1061",
+    "institution": "CityUHK",
+    "source_page": 10,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "5",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 24.5,
+      "lq": 24.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1062",
+    "institution": "CityUHK",
+    "source_page": 10,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "5",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 28.5,
+      "lq": 28.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1063",
+    "institution": "CityUHK",
+    "source_page": 10,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "English Language": 1.5,
+      "Information and Communication Technology": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "Physics": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "5",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Information and Communication Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": null,
+    "score_basis": null,
+    "scoring_basis_year": 2027,
+    "benchmark_year": null
+  },
+  {
+    "jupas_code": "JS1070",
+    "institution": "CityUHK",
+    "source_page": 4,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Mathematics (Compulsory Part)": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 30.0,
+      "lq": 29.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1071",
+    "institution": "CityUHK",
+    "source_page": 4,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "Mathematics (Compulsory Part)": 1.5,
+      "English Language": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 28.0,
+      "lq": 27.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1072",
+    "institution": "CityUHK",
+    "source_page": 5,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "Mathematics (Compulsory Part)": 1.5,
+      "English Language": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 27.0,
+      "lq": 26.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1074",
+    "institution": "CityUHK",
+    "source_page": 5,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "Mathematics (Compulsory Part)": 1.5,
+      "English Language": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 27.5,
+      "lq": 27.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1102",
+    "institution": "CityUHK",
+    "source_page": 7,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 25.0,
+      "lq": 25.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1103",
+    "institution": "CityUHK",
+    "source_page": 7,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Chinese Language": 1.5,
+      "Chinese History": 1.25,
+      "Chinese Literature": 1.25,
+      "History": 1.25,
+      "Visual Arts": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 29.0,
+      "lq": 28.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1104",
+    "institution": "CityUHK",
+    "source_page": 7,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Literature in English": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 25.5,
+      "lq": 24.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1106",
+    "institution": "CityUHK",
+    "source_page": 7,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.25,
+      "Chinese Language": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 24.5,
+      "lq": 23.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1108",
+    "institution": "CityUHK",
+    "source_page": 7,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "English Language": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 24.0,
+      "lq": 23.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1109",
+    "institution": "CityUHK",
+    "source_page": 7,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Chinese Language": 1.25,
+      "Mathematics (Compulsory Part)": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 27.0,
+      "lq": 23.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1111",
+    "institution": "CityUHK",
+    "source_page": 7,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 25.0,
+      "lq": 24.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1112",
+    "institution": "CityUHK",
+    "source_page": 7,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 30.0,
+      "lq": 26.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1113",
+    "institution": "CityUHK",
+    "source_page": 7,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 24.5,
+      "lq": 24.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1120",
+    "institution": "CityUHK",
+    "source_page": 8,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "Chinese Language": 1.5,
+      "English Language": 1.5,
+      "Mathematics (Compulsory Part)": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": null,
+    "score_basis": null,
+    "scoring_basis_year": 2027,
+    "benchmark_year": null
+  },
+  {
+    "jupas_code": "JS1123",
+    "institution": "CityUHK",
+    "source_page": 10,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "5",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 24.5,
+      "lq": 24.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1200",
+    "institution": "CityUHK",
+    "source_page": 8,
+    "formula_2027": "Best 5 subjects",
+    "subject_weights_2027": {
+      "Chemistry": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "Physics": 1.5,
+      "English Language": 1.25,
+      "Mathematics (Compulsory Part)": 1.25,
+      "Mathematics Extended Part (Module 1)": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Economics",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Economics",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": false,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 29.5,
+      "lq": 29.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1201",
+    "institution": "CityUHK",
+    "source_page": 5,
+    "formula_2027": "Best 5 subjects (include English)",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.25,
+      "Mathematics Extended Part (Module 2)": 1.25,
+      "Physics": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Design and Applied Technology",
+          "Information and Communication Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": false,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 28.5,
+      "lq": 27.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1202",
+    "institution": "CityUHK",
+    "source_page": 8,
+    "formula_2027": "Best 5 subjects",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Chemistry": 1.5,
+      "Mathematics (Compulsory Part)": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Chemistry"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Business, Accounting and Financial Studies",
+          "Design and Applied Technology",
+          "Information and Communication Technology",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "alternatives": [
+        {
+          "eng": "3",
+          "chi": "3",
+          "math": "3",
+          "csd": "A",
+          "elect1": {
+            "count": 1,
+            "subjects": [
+              "Chemistry"
+            ],
+            "grade": "3",
+            "note": ""
+          },
+          "elect2": {
+            "count": 1,
+            "subjects": [
+              "Any"
+            ],
+            "grade": "3",
+            "note": ""
+          }
+        }
+      ]
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 29.0,
+      "lq": 28.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1204",
+    "institution": "CityUHK",
+    "source_page": 5,
+    "formula_2027": "Best 5 subjects",
+    "subject_weights_2027": {
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "English Language": 1.5,
+      "Information and Communication Technology": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "Physics": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Information and Communication Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 35.0,
+      "lq": 34.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1205",
+    "institution": "CityUHK",
+    "source_page": 5,
+    "formula_2027": "Best 5 subjects (include English and Mathematics)",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Information and Communication Technology": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "Physics": 1.5,
+      "Biology": 1.25,
+      "Chemistry": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Information and Communication Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 32.5,
+      "lq": 32.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1206",
+    "institution": "CityUHK",
+    "source_page": 8,
+    "formula_2027": "Best 5 subjects",
+    "subject_weights_2027": {
+      "Mathematics (Compulsory Part)": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "English Language": 1.25,
+      "Physics": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Business, Accounting and Financial Studies",
+          "Chemistry",
+          "Information and Communication Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 32.0,
+      "lq": 30.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1207",
+    "institution": "CityUHK",
+    "source_page": 6,
+    "formula_2027": "Best 5 subjects (include Mathematics)",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Physics": 1.5,
+      "Chemistry": 1.25,
+      "Design and Applied Technology": 1.25,
+      "Mathematics Extended Part (Module 1)": 1.25,
+      "Mathematics Extended Part (Module 2)": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Chemistry",
+          "Design and Applied Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 31.0,
+      "lq": 30.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1208",
+    "institution": "CityUHK",
+    "source_page": 8,
+    "formula_2027": "Best 5 subjects (include Mathematics)",
+    "subject_weights_2027": {
+      "Physics": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "English Language": 1.25,
+      "Mathematics (Compulsory Part)": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Chemistry",
+          "Design and Applied Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 29.5,
+      "lq": 28.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1210",
+    "institution": "CityUHK",
+    "source_page": 6,
+    "formula_2027": "Best 5 subjects (include Mathematics)",
+    "subject_weights_2027": {
+      "Mathematics (Compulsory Part)": 1.5,
+      "Physics": 1.5,
+      "English Language": 1.25,
+      "Biology": 1.25,
+      "Chemistry": 1.25,
+      "Mathematics Extended Part (Module 1)": 1.25,
+      "Mathematics Extended Part (Module 2)": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Chemistry",
+          "Design and Applied Technology",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 30.0,
+      "lq": 30.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1211",
+    "institution": "CityUHK",
+    "source_page": 2,
+    "formula_2027": "Best 5 subjects",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "Physics": 1.5
+    },
+    "best_of_weights_2027": [
+      {
+        "count": 1,
+        "subjects": [
+          "Mathematics (Compulsory Part)",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)"
+        ],
+        "weight": 1.5
+      }
+    ],
+    "calculation_constraints": [],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 32.5,
+      "lq": 31.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1216",
+    "institution": "CityUHK",
+    "source_page": 6,
+    "formula_2027": "Best 5 subjects (include English and Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Design and Applied Technology",
+          "Economics",
+          "Information and Communication Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 23.0,
+      "lq": 22.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1217",
+    "institution": "CityUHK",
+    "source_page": 6,
+    "formula_2027": "Best 5 subjects (include English and Mathematics)",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "Physics": 1.5,
+      "Biology": 1.25,
+      "Chemistry": 1.25,
+      "Information and Communication Technology": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Design and Applied Technology",
+          "Information and Communication Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Design and Applied Technology",
+          "Information and Communication Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": false,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 33.5,
+      "lq": 31.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1218",
+    "institution": "CityUHK",
+    "source_page": 5,
+    "formula_2027": "Best 5 subjects",
+    "subject_weights_2027": {
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "English Language": 1.5,
+      "Information and Communication Technology": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "Physics": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Information and Communication Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 33.0,
+      "lq": 32.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1219",
+    "institution": "CityUHK",
+    "source_page": 6,
+    "formula_2027": "Best 5 subjects (include English and Mathematics)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "2",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Design and Applied Technology",
+          "Economics",
+          "Information and Communication Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 22.5,
+      "lq": 22.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1221",
+    "institution": "CityUHK",
+    "source_page": 10,
+    "formula_2027": "Best 5 subjects",
+    "subject_weights_2027": {
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "English Language": 1.5,
+      "Information and Communication Technology": 1.5,
+      "Mathematics (Compulsory Part)": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "Physics": 1.5
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "4",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Information and Communication Technology",
+          "Mathematics Extended Part (Module 1)",
+          "Mathematics Extended Part (Module 2)",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": true,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 32.0,
+      "lq": 31.0
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1300",
+    "institution": "CityUHK",
+    "source_page": 2,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "Mathematics Extended Part (Module 1)": 1.5,
+      "Mathematics Extended Part (Module 2)": 1.5,
+      "Physics": 1.5,
+      "Mathematics (Compulsory Part)": 1.25,
+      "Business, Accounting and Financial Studies": 1.25,
+      "Design and Applied Technology": 1.25,
+      "Information and Communication Technology": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": false,
+      "apl": {
+        "max_count": 1,
+        "subjects": [
+          "Medical Laboratory Science"
+        ],
+        "points": {
+          "Distinction II": 4
+        }
+      }
+    },
+    "scores_2026": {
+      "median": 43.0,
+      "lq": 34.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1801",
+    "institution": "CityUHK",
+    "source_page": 9,
+    "formula_2027": "Best 5 subjects (include English, Mathematics, Biology and Chemistry)",
+    "subject_weights_2027": {},
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "English Language",
+          "Mathematics (Compulsory Part)",
+          "Biology",
+          "Chemistry"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "5",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Chemistry"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": false,
+      "max_math_extended": 1,
+      "allow_category_c": false,
+      "apl": null
+    },
+    "scores_2026": {
+      "median": 35.0,
+      "lq": 33.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1805",
+    "institution": "CityUHK",
+    "source_page": 3,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "Mathematics (Compulsory Part)": 1.25,
+      "Business, Accounting and Financial Studies": 1.25,
+      "Design and Applied Technology": 1.25,
+      "Information and Communication Technology": 1.25,
+      "Mathematics Extended Part (Module 1)": 1.25,
+      "Mathematics Extended Part (Module 2)": 1.25,
+      "Physics": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": false,
+      "apl": {
+        "max_count": 1,
+        "subjects": [
+          "Medical Laboratory Science"
+        ],
+        "points": {
+          "Distinction II": 4
+        }
+      }
+    },
+    "scores_2026": {
+      "median": 33.0,
+      "lq": 32.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1806",
+    "institution": "CityUHK",
+    "source_page": 3,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "Mathematics (Compulsory Part)": 1.25,
+      "Business, Accounting and Financial Studies": 1.25,
+      "Design and Applied Technology": 1.25,
+      "Information and Communication Technology": 1.25,
+      "Mathematics Extended Part (Module 1)": 1.25,
+      "Mathematics Extended Part (Module 2)": 1.25,
+      "Physics": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": false,
+      "apl": {
+        "max_count": 1,
+        "subjects": [
+          "Medical Laboratory Science"
+        ],
+        "points": {
+          "Distinction II": 4
+        }
+      }
+    },
+    "scores_2026": {
+      "median": 30.0,
+      "lq": 29.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  },
+  {
+    "jupas_code": "JS1807",
+    "institution": "CityUHK",
+    "source_page": 3,
+    "formula_2027": "3 core + 2 elective subjects",
+    "subject_weights_2027": {
+      "English Language": 1.5,
+      "Biology": 1.5,
+      "Chemistry": 1.5,
+      "Mathematics (Compulsory Part)": 1.25,
+      "Business, Accounting and Financial Studies": 1.25,
+      "Design and Applied Technology": 1.25,
+      "Information and Communication Technology": 1.25,
+      "Mathematics Extended Part (Module 1)": 1.25,
+      "Mathematics Extended Part (Module 2)": 1.25,
+      "Physics": 1.25
+    },
+    "best_of_weights_2027": [],
+    "calculation_constraints": [
+      {
+        "type": "compulsory_subjects",
+        "subjects": [
+          "Chinese Language",
+          "English Language",
+          "Mathematics (Compulsory Part)"
+        ]
+      }
+    ],
+    "min_requirements_2027": {
+      "eng": "3",
+      "chi": "3",
+      "math": "3",
+      "csd": "A",
+      "elect1": {
+        "count": 1,
+        "subjects": [
+          "Biology",
+          "Chemistry"
+        ],
+        "grade": "3",
+        "note": ""
+      },
+      "elect2": {
+        "count": 1,
+        "subjects": [
+          "Any"
+        ],
+        "grade": "3",
+        "note": ""
+      }
+    },
+    "elective_policy": {
+      "allow_m1_m2": true,
+      "max_math_extended": 1,
+      "allow_category_c": false,
+      "apl": {
+        "max_count": 1,
+        "subjects": [
+          "Medical Laboratory Science"
+        ],
+        "points": {
+          "Distinction II": 4
+        }
+      }
+    },
+    "scores_2026": {
+      "median": 34.5,
+      "lq": 33.5
+    },
+    "score_basis": "cityu_2027_recalculated",
+    "scoring_basis_year": 2027,
+    "benchmark_year": 2026
+  }
+]

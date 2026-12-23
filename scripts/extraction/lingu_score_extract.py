@@ -189,6 +189,26 @@ def process_page(page, carry_faculty=""):
     return programmes, current_faculty
 
 
+def published_scores_2026(pdf):
+    """Match each median/LQ pair to its code immediately to the left of the table."""
+    for page in pdf.pages:
+        codes = [w for w in page.extract_words() if CODE_RE.fullmatch(w["text"])]
+        for table in page.find_tables():
+            rows = table.extract()
+            if rows[0][0] != "Median":
+                continue
+            for i in range(0, len(rows), 2):
+                top = table.rows[i].bbox[1]
+                bottom = table.rows[i + 1].bbox[3]
+                # Two independent panels share the same y coordinates.
+                matches = [w["text"] for w in codes if top <= w["top"] < bottom
+                           and 0 < table.bbox[0] - w["x0"] < 180]
+                if (len(matches) != 1 or rows[i][0] != "Median"
+                        or rows[i + 1][0].split() != ["Lower", "Quartile"]):
+                    raise ValueError(f"LingnanU: ambiguous score pair on page {page.page_number}")
+                yield matches[0], {"median": float(rows[i][1]), "lq": float(rows[i+1][1])}
+
+
 def main():
     all_programmes = []
 
