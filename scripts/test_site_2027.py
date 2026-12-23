@@ -100,6 +100,29 @@ def check_details(browser, base, width, language):
     print(f"Checked {language} detail and entry scores at {width}px.")
 
 
+def check_grade_summary(page):
+    """Catch clipped labels even when the page itself still fits the screen."""
+    cells = page.locator(".grade-panel .grade-title-summary .grade-summary-cell")
+    for width in (1370, 921, 390, 320):
+        page.set_viewport_size({"width": width, "height": 720})
+        expect(page.locator("main.layout-" + ("desktop" if width >= 921 else "mobile"))).to_be_visible()
+        expect(cells).to_have_count(14)
+        assert {"5**", "Grade 5", "D1", "D2"} <= set(cells.locator("em").all_text_contents())
+        page.evaluate("document.fonts.ready")
+        clipped = cells.evaluate_all("""cells => cells.filter(cell => {
+            const box = cell.getBoundingClientRect();
+            const row = cell.parentElement.getBoundingClientRect();
+            if (box.left < row.left - 1 || box.right > row.right + 1) return true;
+            return [...cell.querySelectorAll("b,em")].some(label => {
+                const range = document.createRange();
+                range.selectNodeContents(label);
+                const text = range.getBoundingClientRect();
+                return !text.width || text.left < box.left - 1 || text.right > box.right + 1;
+            });
+        }).map(cell => cell.textContent)""")
+        assert not clipped, (width, clipped)
+
+
 def check_grade_inputs(browser, base):
     page = profile_page(browser, 1370, previous=True)
     page.goto(base + "/?p=JSSU66", wait_until="domcontentloaded")
@@ -121,6 +144,8 @@ def check_grade_inputs(browser, base):
         button.click()
         expect(button).to_have_attribute("aria-checked", "true")
 
+    chinese = page.locator(".grade-panel-body .grade-buttons").first
+    chinese.get_by_role("radio", name="5**", exact=True).click()
     languages = json.loads(read("data/raw/subjects.canonical.json"))["category_c"]
     for idx, (subject, grade) in enumerate([(languages[0], "C1"), (languages[2], "N1"),
                                             (languages[3], "Grade 5"), (languages[5], "D")]):
@@ -141,6 +166,7 @@ def check_grade_inputs(browser, base):
     assert grades["Health Care Practice"] == "Attained with Distinction (I)"
     assert grades["Film and Transmedia"] == "Attained with Distinction (II)"
     assert grades["Citizenship and Social Development"] == "A"
+    check_grade_summary(page)
     assert not page.page_errors(), page.page_errors()
     page.close()
     print("Checked 2026 plan migration, sparse choices, four languages, two ApL results and LS/CSD.")

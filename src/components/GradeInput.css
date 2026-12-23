@@ -531,12 +531,14 @@
 
     .grade-title-summary {
       grid-column: 1 / -1;
+      gap: 3px;
       margin-top: var(--space-2);
       max-width: 100%;
     }
 
 
     .grade-summary-cell {
+      flex-basis: 1.75rem;
       border-radius: 10px;
       padding: var(--space-1) 2px;
     }
