@@ -1,0 +1,5 @@
+
+> jupas-cal@1.2.0 prepare:workbook:2027
+> node scripts/utils/workbook_2027.mjs prepare
+
+Prepared downloads/2027/2027-JUPAS-Cal.xlsx and verified.json for 552b339131b7

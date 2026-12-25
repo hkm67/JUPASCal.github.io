@@ -1,0 +1,53 @@
+
+> jupas-cal@1.2.0 audit:workbook:2027
+> node scripts/utils/workbook_2027.mjs verify --all-levels --jobs=4
+
+(node:28805) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Sampling 143/143 subjects and 37/37 language results.
+The sample covers 703/703 individual subject and grade pairs.
+Workbook 552b339131b7 contains 93670 formulas on 27 sheets.
+Checking 405 profiles × 432 programmes in /home/user/JUPASCal.github.io/build/2027-qa/excel/qa-PHjXhP
+10/405 recalculated
+20/405 recalculated
+30/405 recalculated
+40/405 recalculated
+50/405 recalculated
+60/405 recalculated
+70/405 recalculated
+80/405 recalculated
+90/405 recalculated
+100/405 recalculated
+110/405 recalculated
+120/405 recalculated
+130/405 recalculated
+140/405 recalculated
+150/405 recalculated
+160/405 recalculated
+170/405 recalculated
+180/405 recalculated
+190/405 recalculated
+200/405 recalculated
+210/405 recalculated
+220/405 recalculated
+230/405 recalculated
+240/405 recalculated
+250/405 recalculated
+260/405 recalculated
+270/405 recalculated
+280/405 recalculated
+290/405 recalculated
+300/405 recalculated
+310/405 recalculated
+320/405 recalculated
+330/405 recalculated
+340/405 recalculated
+350/405 recalculated
+360/405 recalculated
+370/405 recalculated
+380/405 recalculated
+390/405 recalculated
+400/405 recalculated
+Passed 169776 comparisons of both scores, eligibility and published gaps. Seed 2027.
+Checked 12 invalid profiles across all programme views.
+Verified 2027-JUPAS-Cal.xlsx for data version 552b339131b7
