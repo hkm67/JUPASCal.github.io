@@ -1,0 +1,7 @@
+
+> jupas-cal@1.2.0 test:rollover
+> ~/miniconda3/envs/jupascal/bin/python scripts/test_cycle_switch.py
+
+Testing chromium 159.0.8154.112
+The same origin kept both years' choices, grades, retakes and active profile after rollback.
+Start fresh removed both sets of synthetic profiles.

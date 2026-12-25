@@ -1,0 +1,3 @@
+$ git status --short
+$ git status --short data/processed/
+(end; blank = no changes)

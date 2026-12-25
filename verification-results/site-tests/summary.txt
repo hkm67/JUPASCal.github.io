@@ -1,0 +1,17 @@
+commit 3fdfd307859924b28cac97e86a8c8df99a3961ba
+
+step	exit	duration
+test:verification	0	3.2s
+test:dev	0	1.9s
+build	0	8.0s
+test:site:2026	0	21.0s
+build:2027	0	44.4s
+test:site:2027	0	27.1s
+test:rollover	0	4.0s
+
+Browser: Chromium only (159.0.8154.112, preinstalled in the environment).
+Firefox, WebKit: NOT TESTED. Downloads from cdn.playwright.dev were blocked (HTTP 403, network policy).
+Python playwright pinned to 1.63.0 to match that Chromium; requirements.txt alone resolved to 1.66.1, whose Chromium download was also blocked.
+The env directory ~/miniconda3/envs/jupascal is a symlink to the venv (symlinking only bin/python did not see the venv packages).
+Steps ran concurrently within groups: a+b+c, then d+e, then f+g. Durations reflect that.
+No other test:site* or test:browser* scripts exist in package.json.

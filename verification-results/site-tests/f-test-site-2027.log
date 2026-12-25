@@ -1,0 +1,18 @@
+
+> jupas-cal@1.2.0 test:site:2027
+> ~/miniconda3/envs/jupascal/bin/python scripts/test_site_2027.py
+
+Checked 434 sitemap URLs, programme links and year-specific bundle.
+Testing chromium 159.0.8154.112
+Checked 2027 mobile header spacing, long profile names and touch selection.
+desktop: programme link passed
+Checked a 2026 advisor link and saved a separate 2027 profile at 1370px.
+Checked en detail and entry scores at 1370px.
+Checked zh detail and entry scores at 1370px.
+mobile: programme link passed
+Checked a 2026 advisor link and saved a separate 2027 profile at 390px.
+Checked en detail and entry scores at 390px.
+Checked zh detail and entry scores at 390px.
+Checked 2026 plan migration, sparse choices, four languages, two ApL results and LS/CSD.
+Checked saved 2027 grades, alternative routes and Medicine scores at the cutoff.
+Checked fallback without a verified workbook.

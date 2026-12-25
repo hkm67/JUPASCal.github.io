@@ -1,0 +1,5 @@
+node v22.24.0
+npm 10.9.9
+Python 3.13.18
+Version 1.63.0
+chromium 159.0.8154.112

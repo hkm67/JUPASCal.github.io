@@ -1,0 +1,206 @@
+
+> jupas-cal@1.2.0 test:verification
+> node --test scripts/test_student_profiles.mjs scripts/test_verify_profiles.mjs scripts/test_verification_report.mjs scripts/test_cycle_links.mjs scripts/test_cycle_benchmarks.mjs scripts/test_selection_notes_i18n.mjs scripts/utils/test_hkust_weight_coverage.mjs scripts/utils/test_workbook_download.mjs
+
+TAP version 13
+# Subtest: CUHK JS4018 only recognizes a listed Applied Learning distinction as a possible bonus
+ok 1 - CUHK JS4018 only recognizes a listed Applied Learning distinction as a possible bonus
+  ---
+  duration_ms: 122.397449
+  type: 'test'
+  ...
+# Subtest: non-monotonic rankings retain their original profiles but compare only the published mean
+ok 2 - non-monotonic rankings retain their original profiles but compare only the published mean
+  ---
+  duration_ms: 1.113081
+  type: 'test'
+  ...
+# Subtest: annual change notices distinguish real formula revisions from equivalent module pools
+ok 3 - annual change notices distinguish real formula revisions from equivalent module pools
+  ---
+  duration_ms: 0.386313
+  type: 'test'
+  ...
+# Subtest: HKUST cent rounding applies before the comparison with the published median
+ok 4 - HKUST cent rounding applies before the comparison with the published median
+  ---
+  duration_ms: 1.563713
+  type: 'test'
+  ...
+# Subtest: HKU language footnotes restrict scoring before Best Five and bonuses
+ok 5 - HKU language footnotes restrict scoring before Best Five and bonuses
+  ---
+  duration_ms: 19.290333
+  type: 'test'
+  ...
+# Subtest: CSD Attained and A give the same result when Liberal Studies is also present
+ok 6 - CSD Attained and A give the same result when Liberal Studies is also present
+  ---
+  duration_ms: 192.369284
+  type: 'test'
+  ...
+# Subtest: legacy links keep grades, retakes, retired programmes and order
+ok 7 - legacy links keep grades, retakes, retired programmes and order
+  ---
+  duration_ms: 3.924474
+  type: 'test'
+  ...
+# Subtest: 2027 reads every 2026 subject and grade from a link without changing the result
+ok 8 - 2027 reads every 2026 subject and grade from a link without changing the result
+  ---
+  duration_ms: 34.518309
+  type: 'test'
+  ...
+# Subtest: 2027 reads every 2027 subject and grade from a link without changing the result
+ok 9 - 2027 reads every 2027 subject and grade from a link without changing the result
+  ---
+  duration_ms: 50.570937
+  type: 'test'
+  ...
+# Subtest: older core results survive sharing without using an elective slot
+ok 10 - older core results survive sharing without using an elective slot
+  ---
+  duration_ms: 1.564397
+  type: 'test'
+  ...
+# Subtest: older language grades upgrade to exact levels without changing Urdu A–E
+ok 11 - older language grades upgrade to exact levels without changing Urdu A–E
+  ---
+  duration_ms: 0.378172
+  type: 'test'
+  ...
+# Subtest: four distinct languages survive a link with their corresponding results and retakes
+ok 12 - four distinct languages survive a link with their corresponding results and retakes
+  ---
+  duration_ms: 0.436252
+  type: 'test'
+  ...
+# Subtest: two Applied Learning subjects and long retake records survive a share
+ok 13 - two Applied Learning subjects and long retake records survive a share
+  ---
+  duration_ms: 5.835627
+  type: 'test'
+  ...
+# Subtest: all 43 distinct formula and comparison caveats are bilingual
+ok 14 - all 43 distinct formula and comparison caveats are bilingual
+  ---
+  duration_ms: 7.969873
+  type: 'test'
+  ...
+# Subtest: all 51 distinct 2027 selection notes have Chinese text and keep the original English
+ok 15 - all 51 distinct 2027 selection notes have Chinese text and keep the original English
+  ---
+  duration_ms: 0.313829
+  type: 'test'
+  ...
+# Subtest: all 204 dates, formats and instructions are covered, retaining shared translations
+ok 16 - all 204 dates, formats and instructions are covered, retaining shared translations
+  ---
+  duration_ms: 1.565389
+  type: 'test'
+  ...
+# Subtest: combined schedules retain both phases and the actual dates
+ok 17 - combined schedules retain both phases and the actual dates
+  ---
+  duration_ms: 0.249989
+  type: 'test'
+  ...
+# Subtest: dates, durations and submission limits keep their original months and numbers
+ok 18 - dates, durations and submission limits keep their original months and numbers
+  ---
+  duration_ms: 3.23198
+  type: 'test'
+  ...
+# Subtest: unreviewed wording is preserved in full, including changed dates in a combined notice
+ok 19 - unreviewed wording is preserved in full, including changed dates in a combined notice
+  ---
+  duration_ms: 0.177197
+  type: 'test'
+  ...
+# Subtest: seed 0 reproduces the fixed and random profile sequence for the selected cycle
+ok 20 - seed 0 reproduces the fixed and random profile sequence for the selected cycle
+  ---
+  duration_ms: 1039.249148
+  type: 'test'
+  ...
+# Subtest: stratified coverage is reproducible and counts each profile once
+ok 21 - stratified coverage is reproducible and counts each profile once
+  ---
+  duration_ms: 1770.459087
+  type: 'test'
+  ...
+# Subtest: allow repeated samples across groups and reject impossible counts
+ok 22 - allow repeated samples across groups and reject impossible counts
+  ---
+  duration_ms: 1.24292
+  type: 'test'
+  ...
+# Subtest: keep genuine failures reportable and reject a false pass
+ok 23 - keep genuine failures reportable and reject a false pass
+  ---
+  duration_ms: 0.310882
+  type: 'test'
+  ...
+# Subtest: check the actual 2026 comparison codes, explanations and row totals
+ok 24 - check the actual 2026 comparison codes, explanations and row totals
+  ---
+  duration_ms: 1.425488
+  type: 'test'
+  ...
+# Subtest: list missing checks for the requested cycle with one shared cohort command
+ok 25 - list missing checks for the requested cycle with one shared cohort command
+  ---
+  duration_ms: 0.800497
+  type: 'test'
+  ...
+# Subtest: combines both outcomes per programme, counts pairs once and retains gaps
+ok 26 - combines both outcomes per programme, counts pairs once and retains gaps
+  ---
+  duration_ms: 2.271343
+  type: 'test'
+  ...
+# Subtest: reject incomplete coverage, stale or duplicate reports
+ok 27 - reject incomplete coverage, stale or duplicate reports
+  ---
+  duration_ms: 0.588692
+  type: 'test'
+  ...
+# Subtest: each observed contribution is assigned only to its own position
+ok 28 - each observed contribution is assigned only to its own position
+  ---
+  duration_ms: 1.928659
+  type: 'test'
+  ...
+# Subtest: a one-way subject match cannot establish a two-way exchange
+ok 29 - a one-way subject match cannot establish a two-way exchange
+  ---
+  duration_ms: 2.461912
+  type: 'test'
+  ...
+# Subtest: a single winner never credits both alternatives
+ok 30 - a single winner never credits both alternatives
+  ---
+  duration_ms: 1.779698
+  type: 'test'
+  ...
+# Subtest: both 2026 and 2027 use the alternative slot recipes
+ok 31 - both 2026 and 2027 use the alternative slot recipes
+  ---
+  duration_ms: 0.30888
+  type: 'test'
+  ...
+# Subtest: a clean site build can use only a matching workbook and receipt
+ok 32 - a clean site build can use only a matching workbook and receipt
+  ---
+  duration_ms: 247.433196
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3115.239404

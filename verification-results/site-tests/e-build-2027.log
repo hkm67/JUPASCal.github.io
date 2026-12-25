@@ -1,0 +1,65 @@
+
+> jupas-cal@1.2.0 build:2027
+> npm run data:2027 && JUPAS_CYCLE=2027 npm run build
+
+
+> jupas-cal@1.2.0 data:2027
+> npm run review:2027 && JUPAS_OFFLINE=1 ~/miniconda3/envs/jupascal/bin/python scripts/utils/unify_2027_data.py
+
+
+> jupas-cal@1.2.0 review:2027
+> ~/miniconda3/envs/jupascal/bin/python scripts/extraction/rollover.py
+
+CityUHK: 58/58
+CUHK: 70/72
+HKBU: 22/22
+HKU: 56/57
+HKUST: 33/33
+PolyU: 45/46
+EdUHK: 26/26
+LingnanU: 23/23
+HKMU: 28/28
+SSSDP: 57/57
+2027 roster: 413/432 exact code matches
+No direct match: JS1063, JS1120, JS2010, JS2030, JS2050, JS3000, JS3923, JS3997, JS4111, JS4472, JS4858, JS5712, JS6133, JS6236, JS6365, JS6743, JS9210, JSSU75, JSSY03
+Staged 418 score records for review in /home/user/JUPASCal.github.io/build/jupas-2027-offline/published_scores_2026.json
+CityUHK 2027: 60 programmes, 58 benchmarks
+Staged 73 CUHK programmes from the 2027 handbook
+JS4361 Calculator weight discrepancy
+JS4472 Missing from CUHK calculator feed
+JS4898 Calculator weight discrepancy
+HKU 60 changes {'other_requirements': 8, 'new': 3, 'formula': 2, 'weights': 2, 'minimum': 1} review [] no longer listed []
+PolyU 47 changes {'new': 2, 'weights': 10, 'relevant_subjects': 8, 'preferred_subjects': 5, 'formula': 1} review [] no longer listed ['JS3011']
+JUPAS code matching found 432 programmes and 5 removals. 353 original scores, 60 recalculated, 19 without a direct match before institution checks.
+The standalone 2027 catalogue lists 432 programmes and scores 60 CityUHK programmes. Use npm run build:2027 for the full app.
+Review only. See /home/user/JUPASCal.github.io/build/jupas-2027-offline/REVIEW.md and /home/user/JUPASCal.github.io/build/jupas-2027-offline/review.json
+  detected column thresholds (A|B, B|C, C|D): (111.9, 270.1, 335.3)
+Full 2027 dataset after institution checks includes 432 programmes, 414 benchmarks, 18 without a comparable score and 63 separate entry scores. Version 552b339131b7.
+Selection {'verified': 320, 'unpublished': 106, 'review': 6}
+
+> jupas-cal@1.2.0 build
+> tsc -b && vite build && npm run build:seo && npm run build:runtime
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 108 modules transformed.
+rendering chunks...
+computing gzip size...
+build/site-2027/index.html                       9.40 kB │ gzip:   3.34 kB
+build/site-2027/assets/dataWorker-BTQJ1T7y.js   38.66 kB
+build/site-2027/assets/index-CVZ-GfzT.css       54.44 kB │ gzip:  10.70 kB
+build/site-2027/assets/App-BW2sbkEK.css        177.04 kB │ gzip:  28.21 kB
+build/site-2027/assets/App-CCvLB5wz.js         312.92 kB │ gzip:  90.68 kB
+build/site-2027/assets/index-CkcrAomf.js       328.73 kB │ gzip: 104.13 kB
+✓ built in 1.47s
+
+> jupas-cal@1.2.0 build:seo
+> node scripts/seo/generate_seo_pages.mjs
+
+SEO: 432 programme pages + index + sitemap (434 urls) [app CSS: index-CVZ-GfzT.css, App-BW2sbkEK.css]
+
+> jupas-cal@1.2.0 build:runtime
+> node scripts/utils/runtime_data.mjs
+
+No verified workbook for this build.
+Bundled 432 programmes for 2027 entry, data version 552b339131b7

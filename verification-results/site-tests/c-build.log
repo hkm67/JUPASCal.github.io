@@ -1,0 +1,26 @@
+
+> jupas-cal@1.2.0 build
+> tsc -b && vite build && npm run build:seo && npm run build:runtime
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 108 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                       9.40 kB │ gzip:   3.34 kB
+dist/assets/dataWorker-Cu-Jj7Z4.js   38.66 kB
+dist/assets/index-CVZ-GfzT.css       54.44 kB │ gzip:  10.70 kB
+dist/assets/App-BW2sbkEK.css        177.04 kB │ gzip:  28.21 kB
+dist/assets/App-B-AItIQe.js         312.92 kB │ gzip:  90.69 kB
+dist/assets/index-D0tgXZP2.js       328.73 kB │ gzip: 104.14 kB
+✓ built in 1.56s
+
+> jupas-cal@1.2.0 build:seo
+> node scripts/seo/generate_seo_pages.mjs
+
+SEO: 422 programme pages + index + sitemap (424 urls) [app CSS: index-CVZ-GfzT.css, App-BW2sbkEK.css]
+
+> jupas-cal@1.2.0 build:runtime
+> node scripts/utils/runtime_data.mjs
+
+Bundled 422 programmes for 2026 entry, data version c1e62885865a

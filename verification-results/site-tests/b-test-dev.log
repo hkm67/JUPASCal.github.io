@@ -1,0 +1,26 @@
+
+> jupas-cal@1.2.0 test:dev
+> node --test scripts/test_vite_cycles.mjs
+
+TAP version 13
+# Subtest: Vite serves the 2026 Excel page and current data
+ok 1 - Vite serves the 2026 Excel page and current data
+  ---
+  duration_ms: 864.786608
+  type: 'test'
+  ...
+# Subtest: Vite serves the 2027 Excel page and current data
+ok 2 - Vite serves the 2027 Excel page and current data
+  ---
+  duration_ms: 580.419744
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1793.739206
