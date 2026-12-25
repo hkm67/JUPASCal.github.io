@@ -1,0 +1,126 @@
+
+> jupas-cal@1.2.0 audit:workbook:full
+> bash scripts/excel/revalidate.sh --jobs 4
+
+Oracle scores and eligibility for 64 students × 422 programmes.
+Loading template: Archives/2025 JUPAS 計分器/下載嚟用 (v1.0.3) 2025 JUPAS Cal.xlsx
+Loaded 422 programmes across 10 institutions
+    CityU      58  engine block @ row 36
+    HKBU       22  engine block @ row 96
+    PolyU      46  engine block @ row 120
+    CUHK       72  engine block @ row 168
+    HKUST      33  engine block @ row 242
+    HKU        57  engine block @ row 277
+    LingU      23  engine block @ row 336
+    EdUHK      26  engine block @ row 361
+    HKMU       28  engine block @ row 389
+    SSSDP      57  engine block @ row 419
+Rebuilding regions:
+  [stamp] 主頁!B2 + 8 year labels swept on 主頁/All in One
+  [patch] 計分版!O11 (HKMU M1/2 conversion) filled from O13
+  [patch] 主頁!D12 M1/M2 module selector added (default M1)
+  [dropdown] 選單 electives repaired: slot-1/4 lists fixed, T&L split into 2 strands, all 4 slot dropdowns wired
+  [RSC] wrote 422 rows (13-434); identity/benchmarks/quota + offer V/W/X/Y
+  [計分版] wrote 422 engine rows (36-457) via default step pipeline
+  [入學要求] wrote 422 rows (22-443); reqs L:Q, checks S:X, verdict Z, gates AB/AC/AD
+  [A123] resolver kept as-is — shell offsets match the dense layout
+  [data] Offer Statistics / Programme List — stale rows cleared (reference-only; source = unified JSON)
+  [per-school] rebuilt 10 institution sheets
+Saved: /tmp/jupas-2026-hqv92h74/calculator.xlsx
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 13/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 14/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 15/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 17/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 28/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 30/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 31/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 33/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 44/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 45/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 46/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 51/64 workbooks
+Warning: failed to launch javaldx - java may not function correctly
+Recalculated 60/64 workbooks
+Recalculated 61/64 workbooks
+Recalculated 62/64 workbooks
+Recalculated 64/64 workbooks
+sci-strong  422/422 matched  {}
+arts  422/422 matched  {}
+mixed-6subj  422/422 matched  {}
+weak  422/422 matched  {}
+m2-sci  422/422 matched  {}
+business  422/422 matched  {}
+humanities  422/422 matched  {}
+seven-subj  422/422 matched  {}
+borderline  422/422 matched  {}
+edge-5subj  422/422 matched  {}
+edge-8top  422/422 matched  {}
+edge-all1  422/422 matched  {}
+edge-6th-L3  422/422 matched  {}
+edge-6th-L2  422/422 matched  {}
+edge-m2  422/422 matched  {}
+fuzz00  422/422 matched  {}
+fuzz01  422/422 matched  {}
+fuzz02  422/422 matched  {}
+fuzz03  422/422 matched  {}
+fuzz04  422/422 matched  {}
+fuzz05  422/422 matched  {}
+fuzz06  422/422 matched  {}
+fuzz07  422/422 matched  {}
+fuzz08  422/422 matched  {}
+fuzz09  422/422 matched  {}
+fuzz10  422/422 matched  {}
+fuzz11  422/422 matched  {}
+fuzz12  422/422 matched  {}
+fuzz13  422/422 matched  {}
+fuzz14  422/422 matched  {}
+fuzz15  422/422 matched  {}
+fuzz16  422/422 matched  {}
+fuzz17  422/422 matched  {}
+fuzz18  422/422 matched  {}
+fuzz19  422/422 matched  {}
+French-C2  422/422 matched  {}
+French-C1  422/422 matched  {}
+French-B2  422/422 matched  {}
+French-B1  422/422 matched  {}
+French-A2  422/422 matched  {}
+German-C2  422/422 matched  {}
+German-C1  422/422 matched  {}
+German-B2  422/422 matched  {}
+German-B1  422/422 matched  {}
+German-A2  422/422 matched  {}
+Spanish-C2  422/422 matched  {}
+Spanish-C1  422/422 matched  {}
+Spanish-B2  422/422 matched  {}
+Spanish-B1  422/422 matched  {}
+Spanish-A2  422/422 matched  {}
+Japanese-N1  422/422 matched  {}
+Japanese-N2  422/422 matched  {}
+Japanese-N3  422/422 matched  {}
+Korean-Grade6  422/422 matched  {}
+Korean-Grade5  422/422 matched  {}
+Korean-Grade4  422/422 matched  {}
+Korean-Grade3  422/422 matched  {}
+Urdu-A  422/422 matched  {}
+Urdu-B++  422/422 matched  {}
+Urdu-B+  422/422 matched  {}
+Urdu-B  422/422 matched  {}
+Urdu-C  422/422 matched  {}
+Urdu-D  422/422 matched  {}
+Urdu-E  422/422 matched  {}
+0 mismatches across 27008 comparisons of score and entry verdict
